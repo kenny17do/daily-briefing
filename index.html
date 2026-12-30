@@ -96,6 +96,10 @@
   .mgroup{padding:18px 20px}
   .mgroup h3{margin:0 0 8px;font-size:.95rem;font-weight:800;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
   .mgroup h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .msub{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+  .msub:first-of-type{margin-top:0;padding-top:0;border-top:none}
+  .msub h4{margin:0 0 6px;font-size:.84rem;font-weight:800;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .msub h4::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.75}
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:340px}
   th,td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:baseline}
@@ -334,33 +338,52 @@
     return p;
   }
 
+  function marketTableHtml(rowsData) {
+    var pcts = (rowsData || []).map(rowPct);
+    var maxAbs = Math.max.apply(null, pcts.map(function (p) {
+      return p == null ? 0 : Math.abs(p);
+    }).concat([0.01]));
+    var rows = (rowsData || []).map(function (r, i) {
+      var cls = toneClass(r.tone), p = pcts[i], bar = "";
+      if (p != null && p !== 0) {
+        var w = Math.max(Math.abs(p) / maxAbs * 100, 3).toFixed(1);
+        var bg = p > 0 ? "var(--up)" : "var(--down)";
+        bar = '<span class="bar-bg" style="width:' + w + '%;background:' + bg + '"></span>';
+      }
+      return "<tr><td>" + esc(r.label) + '</td><td class="val ' + cls + '">' + esc(r.value) +
+        '</td><td class="chg ' + cls + '">' + bar + '<span class="chg-txt">' +
+        (r.change ? esc(toneArrow(r.tone) + r.change) : "—") +
+        '</span></td><td class="asof">' + esc(r.asOf) + "</td></tr>";
+    }).join("");
+    return '<div class="table-scroll"><table>' +
+      "<thead><tr><th>項目</th><th>數值</th><th>漲跌</th><th>行情日期</th></tr></thead><tbody>" +
+      rows + "</tbody></table></div>";
+  }
+
   function renderMarket(edition) {
-    return (edition.marketTables || []).filter(function (g) { return g.title.indexOf("CMS") < 0; }).map(function (g) {
-      var wide = (g.rows || []).length >= 8 ? " wide" : "";
-      var pcts = (g.rows || []).map(rowPct);
-      var maxAbs = Math.max.apply(null, pcts.map(function (p) {
-        return p == null ? 0 : Math.abs(p);
-      }).concat([0.01]));
-      var rows = (g.rows || []).map(function (r, i) {
-        var cls = toneClass(r.tone), p = pcts[i], bar = "";
-        if (p != null && p !== 0) {
-          var w = Math.max(Math.abs(p) / maxAbs * 100, 3).toFixed(1);
-          var bg = p > 0 ? "var(--up)" : "var(--down)";
-          bar = '<span class="bar-bg" style="width:' + w + '%;background:' + bg + '"></span>';
+    var groups = (edition.marketTables || []).filter(function (g) { return g.title.indexOf("CMS") < 0; });
+    // Merge FX + commodities into one card (sub-headed sections) so the
+    // desktop 2-column grid has no orphan card / empty slot.
+    var fx = groups.filter(function (g) { return g.title.indexOf("匯率") >= 0; })[0];
+    var cmd = groups.filter(function (g) { return g.title.indexOf("商品") >= 0; })[0];
+    var cards = [];
+    groups.forEach(function (g) {
+      if (fx && cmd && (g === fx || g === cmd)) {
+        if (g === fx) {
+          cards.push('<div class="card mgroup"><h3>匯率與商品</h3>' +
+            '<div class="msub"><h4>' + esc(fx.title) + "</h4>" + marketTableHtml(fx.rows) + "</div>" +
+            '<div class="msub"><h4>' + esc(cmd.title) + "</h4>" + marketTableHtml(cmd.rows) + "</div></div>");
         }
-        return "<tr><td>" + esc(r.label) + '</td><td class="val ' + cls + '">' + esc(r.value) +
-          '</td><td class="chg ' + cls + '">' + bar + '<span class="chg-txt">' +
-          (r.change ? esc(toneArrow(r.tone) + r.change) : "—") +
-          '</span></td><td class="asof">' + esc(r.asOf) + "</td></tr>";
-      }).join("");
+        return;
+      }
+      var wide = (g.rows || []).length >= 8 ? " wide" : "";
       var mini = "";
       if (g.title.indexOf("債券") >= 0) mini = yieldCurveHtml(edition);
       if (g.title.indexOf("指數") >= 0) mini = trendHtml();
-      return '<div class="card mgroup' + wide + '"><h3>' + esc(g.title) + "</h3>" + mini +
-        '<div class="table-scroll"><table>' +
-        "<thead><tr><th>項目</th><th>數值</th><th>漲跌</th><th>行情日期</th></tr></thead><tbody>" +
-        rows + "</tbody></table></div></div>";
-    }).join("");
+      cards.push('<div class="card mgroup' + wide + '"><h3>' + esc(g.title) + "</h3>" + mini +
+        marketTableHtml(g.rows) + "</div>");
+    });
+    return cards.join("");
   }
 
   function renderArticles(articles, edition) {
