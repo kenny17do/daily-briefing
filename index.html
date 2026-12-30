@@ -17,7 +17,7 @@
   :root{
     --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
     --num:"SF Mono",ui-monospace,"Roboto Mono",Menlo,Consolas,monospace;
-    --radius:18px; --radius-s:12px;
+    --radius:12px; --radius-s:8px;
   }
   html[data-theme="dark"]{
     color-scheme:dark;
@@ -41,7 +41,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);background-image:var(--bg-grad);background-repeat:no-repeat;color:var(--text);
+  body{margin:0;background:var(--bg);color:var(--text);
     font-family:var(--font);line-height:1.7;-webkit-text-size-adjust:100%;font-feature-settings:"tnum" 1;
     transition:background-color .35s ease,color .35s ease}
   .wrap{max-width:1040px;margin:0 auto;padding:0 18px 64px}
@@ -62,22 +62,27 @@
   nav.anchors a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:600;padding:5px 13px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
   nav.anchors a:hover{background:var(--accent-soft);color:var(--accent)}
   /* sections */
-  section{margin-top:40px;scroll-margin-top:118px}
-  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 2px 16px}
-  .sec-head h2{font-size:1.28rem;margin:0;font-weight:800;letter-spacing:.02em}
+  section{margin-top:26px;scroll-margin-top:118px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px;border-left:4px solid var(--accent);padding-left:10px}
+  .sec-head h2{font-size:1.08rem;margin:0;font-weight:800;letter-spacing:.02em}
   .sec-head .en{font-size:.64rem;letter-spacing:.3em;color:var(--faint);font-weight:700;text-transform:uppercase}
   .sec-head::after{content:"";flex:1;height:1px;background:var(--border)}
   .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:22px 24px;box-shadow:var(--shadow);transition:border-color .25s,transform .25s}
+    padding:16px 18px;transition:border-color .25s}
   /* hero */
-  .hero{margin-top:34px;background:var(--hero-grad),var(--surface);border:1px solid var(--border-strong);
-    border-radius:24px;padding:34px 32px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero{margin-top:22px;background:var(--hero-grad),var(--surface);border:1px solid var(--border-strong);
+    border-radius:14px;padding:22px 24px 18px;position:relative;overflow:hidden}
   .hero .kicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
   .date-badge{font-family:var(--num);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);
     border:1px solid var(--border);padding:4px 12px;border-radius:999px;letter-spacing:.06em}
   .hero .kicker .en{font-size:.64rem;letter-spacing:.3em;color:var(--faint);font-weight:700}
-  .hero .headline{font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:800;line-height:1.5;letter-spacing:.01em;margin:0}
+  .hero .headline{font-size:clamp(1.3rem,3.2vw,1.72rem);font-weight:800;line-height:1.5;letter-spacing:.01em;margin:0}
   .cutoff{color:var(--faint);font-size:.82rem;margin-top:16px}
+  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin-top:16px}
+  .hero-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-s);padding:9px 12px}
+  .hero-stat .k{font-size:.72rem;color:var(--muted);font-weight:700}
+  .hero-stat .v{font-family:var(--num);font-size:1.12rem;font-weight:800;line-height:1.4}
+  .hero-stat .c{font-family:var(--num);font-size:.8rem;font-weight:700}
   /* analysis + checkpoints */
   .duo{display:grid;grid-template-columns:1fr;gap:16px}
   @media(min-width:820px){.duo{grid-template-columns:1.55fr 1fr}}
@@ -93,7 +98,7 @@
   .mgroup h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:340px}
-  th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:baseline}
+  th,td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:baseline}
   tbody tr{transition:background .15s}
   tbody tr:hover{background:var(--accent-soft)}
   tbody tr:last-child td{border-bottom:none}
@@ -121,8 +126,8 @@
   .stat .v{font-family:var(--num);font-size:1.05rem;font-weight:800;line-height:1.35;white-space:nowrap}
   .stat .d{font-size:.72rem;color:var(--faint)}
   /* news */
-  .news{display:grid;gap:16px}
-  article.card{padding:24px 26px;position:relative}
+  .news{display:grid;gap:10px}
+  article.card{padding:16px 18px;position:relative}
   article.card:hover{border-color:var(--border-strong)}
   .art-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
   .art-num{font-family:var(--num);font-size:1.5rem;font-weight:800;color:var(--accent);opacity:.9;line-height:1}
@@ -330,7 +335,7 @@
   }
 
   function renderMarket(edition) {
-    return (edition.marketTables || []).map(function (g) {
+    return (edition.marketTables || []).filter(function (g) { return g.title.indexOf("CMS") < 0; }).map(function (g) {
       var wide = (g.rows || []).length >= 8 ? " wide" : "";
       var pcts = (g.rows || []).map(rowPct);
       var maxAbs = Math.max.apply(null, pcts.map(function (p) {
@@ -387,11 +392,24 @@
     }).join("") + "</ul>";
   }
 
+  function heroStatsHtml(edition) {
+    var picks = [["指數", "台股加權", "台股加權"], ["指數", "費城半導體", "費城半導體"],
+      ["債券", "美國10年", "美債 10Y"], ["匯率", "USD/TWD", "美元／台幣"], ["商品", "Brent", "Brent 原油"]];
+    var cells = picks.map(function (p) {
+      var r = groupRows(edition, p[0]).filter(function (x) { return x.label.indexOf(p[1]) >= 0; })[0];
+      if (!r) return "";
+      var cls = toneClass(r.tone);
+      return '<div class="hero-stat"><div class="k">' + p[2] + '</div><div class="v ' + cls + '">' +
+        esc(r.value) + '</div><div class="c ' + cls + '">' + esc(toneArrow(r.tone) + (r.change || "")) + "</div></div>";
+    }).join("");
+    return cells ? '<div class="hero-stats">' + cells + "</div>" : "";
+  }
+
   function render(edition) {
     var html = "";
     html += '<section class="hero" id="focus"><div class="kicker">' +
       '<span class="date-badge">' + esc(edition.date) + '</span><span class="en">TODAY\'S FOCUS</span></div>' +
-      '<p class="headline">' + esc(edition.headline) + "</p>" +
+      '<p class="headline">' + esc(edition.headline) + "</p>" + heroStatsHtml(edition) +
       '<div class="cutoff">' + esc(edition.dataCutoff) + "</div></section>";
 
     if (edition.analysis || (edition.checkpoints && edition.checkpoints.length)) {
