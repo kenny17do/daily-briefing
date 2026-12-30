@@ -104,6 +104,24 @@
   td.asof{color:var(--faint);font-size:.78rem;font-family:var(--num)}
   .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
   .note{color:var(--faint);font-size:.8rem;margin:14px 2px 0}
+  /* charts */
+  .charts-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:820px){.charts-grid{grid-template-columns:1fr 1fr}.charts-grid .wide{grid-column:1/-1}}
+  .chart-card{padding:18px 20px}
+  .chart-card h3{margin:0 0 2px;font-size:.98rem;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+  .chart-card h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .chart-sub{color:var(--faint);font-size:.78rem;margin:0 0 10px}
+  .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-scroll svg{display:block;width:100%;min-width:320px;height:auto}
+  .chart-scroll text{font-family:var(--font);fill:var(--muted)}
+  .chart-scroll text.num{font-family:var(--num);font-weight:700}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+  .legend .sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:6px}
+  .stat{background:var(--surface-2);border-radius:var(--radius-s);padding:12px 14px}
+  .stat .k{font-size:.74rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
+  .stat .v{font-family:var(--num);font-size:1.18rem;font-weight:800;line-height:1.35}
+  .stat .d{font-size:.76rem;color:var(--faint)}
   /* news */
   .news{display:grid;gap:16px}
   article.card{padding:24px 26px;position:relative}
@@ -146,7 +164,7 @@
     </div>
   </div>
   <nav class="anchors" aria-label="章節導覽">
-    <a href="#focus">核心焦點</a><a href="#analysis">今日判讀</a><a href="#market">市場表格</a>
+    <a href="#focus">核心焦點</a><a href="#analysis">今日判讀</a><a href="#charts">圖表</a><a href="#market">市場表格</a>
     <a href="#news">五則新聞</a><a href="#practice">金融實務</a><a href="#watch">今日觀察</a>
   </nav>
 </div>
@@ -181,6 +199,195 @@
   function toneArrow(t) { return t === "up" ? "▲ " : t === "down" ? "▼ " : ""; }
   function secHead(zh, en) {
     return '<div class="sec-head"><h2>' + zh + '</h2><span class="en">' + en + "</span></div>";
+  }
+
+  /* ---------- charts (pure SVG, rendered from edition data) ---------- */
+  var ALL_EDITIONS = [];
+  function parsePct(change) {
+    if (!change) return null;
+    var m = String(change).match(/([+-]?\d+(?:\.\d+)?)\s*%/g);
+    if (!m) return null;
+    return parseFloat(m[m.length - 1]);
+  }
+  function parseNum(s) {
+    if (s == null) return null;
+    var m = String(s).replace(/,/g, "").match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+  function groupRows(edition, titlePart) {
+    var g = (edition.marketTables || []).filter(function (x) {
+      return x.title && x.title.indexOf(titlePart) >= 0;
+    })[0];
+    return g ? (g.rows || []) : [];
+  }
+  function fmtPct(p) { return (p > 0 ? "+" : "") + p.toFixed(2) + "%"; }
+
+  function barChart(items, unit) {
+    // items: [{label, value}] sorted desc; horizontal bars around zero axis
+    var W = 520, rowH = 27, labelW = 118, valW = 66;
+    var H = items.length * rowH + 14;
+    var max = Math.max.apply(null, items.map(function (i) { return Math.abs(i.value); }).concat([0.1]));
+    var plotW = W - labelW - valW, zeroX = labelW + plotW / 2, half = plotW / 2 - 4;
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="漲跌長條圖">';
+    s += '<line x1="' + zeroX + '" y1="4" x2="' + zeroX + '" y2="' + (H - 6) +
+      '" stroke="var(--border-strong)" stroke-width="1"/>';
+    items.forEach(function (it, i) {
+      var y = 8 + i * rowH, w = Math.abs(it.value) / max * half;
+      var x = it.value >= 0 ? zeroX : zeroX - w;
+      var color = it.value > 0 ? "var(--up)" : it.value < 0 ? "var(--down)" : "var(--flat)";
+      var vx = it.value >= 0 ? zeroX + w + 6 : zeroX - w - 6;
+      var anchor = it.value >= 0 ? "start" : "end";
+      s += '<text x="' + (labelW - 8) + '" y="' + (y + 13) + '" font-size="12" text-anchor="end">' + esc(it.label) + "</text>";
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(w, 1.5).toFixed(1) +
+        '" height="15" rx="3" fill="' + color + '"><title>' + esc(it.label) + " " + fmtPct(it.value) + "</title></rect>";
+      s += '<text class="num" x="' + vx.toFixed(1) + '" y="' + (y + 13) + '" font-size="11.5" fill="' +
+        color + '" text-anchor="' + anchor + '">' + (unit === "%" ? fmtPct(it.value) : it.value) + "</text>";
+    });
+    return s + "</svg>";
+  }
+
+  function lineChart(series, yUnit) {
+    // series: [{name,color,points:[{x label,y}]}] categorical x
+    var W = 520, H = 240, padL = 44, padR = 18, padT = 22, padB = 30;
+    var all = [];
+    series.forEach(function (s) { s.points.forEach(function (p) { if (p.y != null) all.push(p.y); }); });
+    if (!all.length) return "";
+    var min = Math.min.apply(null, all), max = Math.max.apply(null, all);
+    var span = (max - min) || 1; min -= span * 0.18; max += span * 0.18;
+    var labels = series[0].points.map(function (p) { return p.x; });
+    function X(i) { return padL + (W - padL - padR) * (labels.length === 1 ? 0.5 : i / (labels.length - 1)); }
+    function Y(v) { return padT + (H - padT - padB) * (1 - (v - min) / (max - min)); }
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="折線圖">';
+    for (var g = 0; g <= 3; g++) {
+      var gv = min + (max - min) * g / 3, gy = Y(gv);
+      s += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) +
+        '" stroke="var(--border)" stroke-width="1"/>';
+      s += '<text class="num" x="' + (padL - 6) + '" y="' + (gy + 4).toFixed(1) +
+        '" font-size="10.5" text-anchor="end">' + gv.toFixed(2) + "</text>";
+    }
+    labels.forEach(function (lb, i) {
+      s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" font-size="11.5" text-anchor="middle">' + esc(lb) + "</text>";
+    });
+    series.forEach(function (ser) {
+      var pts = ser.points.map(function (p, i) { return p.y == null ? null : [X(i), Y(p.y), p]; })
+        .filter(Boolean);
+      if (pts.length > 1) {
+        s += '<polyline fill="none" stroke="' + ser.color + '" stroke-width="2.4" stroke-linejoin="round" points="' +
+          pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+      }
+      pts.forEach(function (p) {
+        s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + ser.color +
+          '"><title>' + esc(ser.name) + " " + esc(p[2].x) + " " + p[2].y + yUnit + "</title></circle>";
+        s += '<text class="num" x="' + p[0].toFixed(1) + '" y="' + (p[1] - 9).toFixed(1) +
+          '" font-size="11" text-anchor="middle" fill="' + ser.color + '">' + p[2].y + "</text>";
+      });
+    });
+    return s + "</svg>";
+  }
+
+  function chartCard(title, sub, body, wide) {
+    return '<div class="card chart-card' + (wide ? " wide" : "") + '"><h3>' + esc(title) +
+      '</h3><p class="chart-sub">' + esc(sub) + '</p><div class="chart-scroll">' + body + "</div></div>";
+  }
+
+  function renderCharts(edition) {
+    var cards = [];
+    var asOf = function (rows) {
+      var seen = {};
+      rows.forEach(function (r) { if (r.asOf) seen[r.asOf] = 1; });
+      return Object.keys(seen).join("、");
+    };
+    // 1) index bars
+    var idx = groupRows(edition, "指數").map(function (r) {
+      return { label: r.label.replace("指數", ""), value: parsePct(r.change) };
+    }).filter(function (i) { return i.value != null; })
+      .sort(function (a, b) { return b.value - a.value; });
+    if (idx.length) cards.push(chartCard("全球指數漲跌幅", "當日漲跌幅 %・紅漲綠跌・" + asOf(groupRows(edition, "指數")), barChart(idx, "%"), true));
+    // 2) yield curve
+    var bonds = groupRows(edition, "債券"), cms = groupRows(edition, "CMS");
+    function pick(rows, label) {
+      var r = rows.filter(function (x) { return x.label.indexOf(label) >= 0; })[0];
+      return r ? parseNum(r.value) : null;
+    }
+    var tenors = ["2年", "5年", "10年", "30年"], cmsTenors = ["2Y", "5Y", "10Y", "30Y"];
+    var usPts = tenors.map(function (t, i) { return { x: ["2Y", "5Y", "10Y", "30Y"][i], y: pick(bonds, "美國" + t) }; });
+    var cmsPts = cmsTenors.map(function (t) { return { x: t, y: pick(cms, "CMS " + t) }; });
+    if (usPts.some(function (p) { return p.y != null; })) {
+      var series = [{ name: "美債殖利率", color: "var(--accent)", points: usPts }];
+      var legend = '<div class="legend"><span><span class="sw" style="background:var(--accent)"></span>美債殖利率</span>';
+      if (cmsPts.some(function (p) { return p.y != null; })) {
+        series.push({ name: "USD CMS", color: "var(--up)", points: cmsPts });
+        legend += '<span><span class="sw" style="background:var(--up)"></span>USD CMS（' +
+          esc((cms[0] || {}).asOf || "") + "）</span>";
+      }
+      var tw10 = pick(bonds, "台灣10年");
+      if (tw10 != null) legend += "<span>台債10Y " + tw10 + "%（" +
+        esc((bonds.filter(function (r) { return r.label.indexOf("台灣") >= 0; })[0] || {}).asOf || "") + "）</span>";
+      legend += "</div>";
+      cards.push(chartCard("殖利率曲線", "殖利率 %・" + asOf(bonds), lineChart(series, "%") + legend, false));
+    }
+    // 3) FX + commodities
+    var fxRows = groupRows(edition, "匯率").concat(groupRows(edition, "商品"));
+    var fx = fxRows.map(function (r) {
+      var p = parsePct(r.change);
+      if (p == null && r.change && /持平/.test(r.change)) p = 0;
+      if (p == null && r.change) { // derive % from absolute change + value (e.g. USD/TWD -0.006)
+        var d = parseNum(r.change), v = parseNum(r.value);
+        if (d != null && v) p = d / (v - d) * 100;
+      }
+      return { label: r.label.replace("（COMEX）", "").replace("期貨", ""), value: p };
+    }).filter(function (i) { return i.value != null; })
+      .sort(function (a, b) { return b.value - a.value; });
+    if (fx.length) cards.push(chartCard("匯率與商品漲跌幅", "當日漲跌幅 %・紅漲綠跌・" + asOf(fxRows), barChart(fx, "%"), false));
+    // 4) news key numbers: institutional flows / futures short
+    var text = (edition.analysis || "") + " " + (edition.articles || []).map(function (a) {
+      return a.title + " " + a.summary;
+    }).join(" ");
+    function grab(re) { var m = text.match(re); return m ? parseFloat(m[1].replace(/,/g, "")) : null; }
+    var inst = grab(/三大法人合計買超([\d,]+(?:\.\d+)?)億/), foreign = grab(/外資買超([\d,]+(?:\.\d+)?)億/);
+    var short = grab(/淨空單[^0-9]{0,6}([\d,]+)口/), turnover = grab(/成交值([\d,]+(?:\.\d+)?)億/);
+    var night = grab(/夜盤下跌([\d,]+)點/);
+    if (inst != null || foreign != null || short != null) {
+      var stats = "";
+      if (inst != null) stats += '<div class="stat"><div class="k">三大法人買超</div><div class="v up">' + inst + ' 億</div><div class="d">台股現貨</div></div>';
+      if (foreign != null) stats += '<div class="stat"><div class="k">外資買超</div><div class="v up">' + foreign + ' 億</div><div class="d">台股現貨</div></div>';
+      if (short != null) stats += '<div class="stat"><div class="k">外資台指期淨空</div><div class="v down">' + short.toLocaleString() + ' 口</div><div class="d">避險部位</div></div>';
+      if (turnover != null) stats += '<div class="stat"><div class="k">台股成交值</div><div class="v">' + turnover.toLocaleString() + ' 億</div><div class="d">上市</div></div>';
+      if (night != null) stats += '<div class="stat"><div class="k">台指期夜盤</div><div class="v down">-' + night + ' 點</div><div class="d">美股收黑後</div></div>';
+      var flowBar = "";
+      if (inst != null && foreign != null) {
+        flowBar = barChart([
+          { label: "三大法人買超（億）", value: inst },
+          { label: "外資買超（億）", value: foreign }
+        ], "億").replace(/\+(\d+\.\d+)%/g, "$1 億");
+      }
+      cards.push(chartCard("台股籌碼焦點", "新聞關鍵數字・" + edition.date,
+        '<div class="stat-grid">' + stats + "</div>" + flowBar, true));
+    }
+    // 5) multi-day trend from accumulated editions
+    var hist = ALL_EDITIONS.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    function histSeries(titlePart, labelPart) {
+      return hist.map(function (e) {
+        var rows = groupRows(e, titlePart);
+        var r = rows.filter(function (x) { return x.label.indexOf(labelPart) >= 0; })[0];
+        return { x: e.date.slice(5), y: r ? parseNum(r.value) : null };
+      }).filter(function (p) { return p.y != null; });
+    }
+    var taiex = histSeries("指數", "台股加權"), us10 = histSeries("債券", "美國10年");
+    if (taiex.length >= 2 || us10.length >= 2) {
+      var body = "";
+      if (taiex.length >= 2) body += lineChart([{ name: "台股加權", color: "var(--accent)", points: taiex }], "");
+      if (us10.length >= 2) body += lineChart([{ name: "美債10Y", color: "var(--up)", points: us10 }], "%");
+      cards.push(chartCard("多日走勢", "台股加權指數／美債10年殖利率・歷日期數累積", body, true));
+    } else {
+      cards.push(chartCard("多日走勢", "台股／美債10Y",
+        '<p class="note" style="margin:4px 0">歷史期數累積中（目前 ' + hist.length +
+        ' 期），累積 2 期以上後自動顯示多日走勢折線。</p>', true));
+    }
+    if (!cards.length) return "";
+    return '<section id="charts">' + secHead("圖表總覽", "Charts") +
+      '<div class="charts-grid">' + cards.join("") + "</div>" +
+      '<p class="note">圖表由當日期數市場表格與新聞數字自動生成，數值與上方表格一致。</p></section>';
   }
 
   function renderMarket(groups) {
@@ -243,6 +450,8 @@
       html += "</div></section>";
     }
 
+    html += renderCharts(edition);
+
     html += '<section id="market">' + secHead("市場表格", "Markets") +
       '<div class="market-grid">' + renderMarket(edition.marketTables) + "</div>" +
       '<p class="note">漲跌顏色採台灣慣例：紅漲、綠跌；行情日期為各列標示之收盤／盤中時點。</p></section>';
@@ -268,6 +477,7 @@
     .then(function (editions) {
       if (!Array.isArray(editions) || editions.length === 0) throw new Error("尚無期數資料");
       editions.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      ALL_EDITIONS = editions;
       var select = document.getElementById("date-select");
       editions.forEach(function (e) {
         var opt = document.createElement("option");
