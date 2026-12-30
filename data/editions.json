@@ -1,0 +1,366 @@
+[
+  {
+    "date": "2026-12-30",
+    "headline": "美債10年期殖利率升至5.06%、美股連二跌；台股昨反彈904點後，今面臨夜盤拉回與美國晶片管制法生效倒數。",
+    "dataCutoff": "資料截至2026-12-30 08:15（Asia/Taipei）；台股與亞股為12/29收盤，美股、美債、匯率與商品為12/29紐約收盤；USD CMS為12/24公開值。",
+    "analysis": "台股昨大漲904點、外資連4買近600億，資金有回流跡象；但外資台指期淨空單同日增至101,994口、重破10萬口，避險並未撤掉，現貨與期貨方向不一致。外部壓力主要來自兩處：美債10年殖利率升至5.06%，以及荷姆茲海峽船隻連續遇襲。明天封關前，盤勢比較像有買盤承接、但沒人敢把避險拿掉。",
+    "checkpoints": [
+      "外資台指期淨空單降回10萬口以下，避險降溫、判讀轉偏多",
+      "Brent站穩90美元上方或UKMTO再有船隻遇襲通報，能源風險升級",
+      "今晚FOMC會議紀要偏鷹、美債10年殖利率續升，估值壓力加大"
+    ],
+    "practiceNotes": [
+      "跨年資金調度：年底最後兩個交易日，比較跨年與非跨年天期FX Swap換匯點及隱含資金成本，區分短期流動性溢酬與一般利差因素",
+      "企業外匯避險：美元強勢、日圓162.7附近干預預期升高，檢視收付款與外幣負債曝險及避險期間，波動成本可能上升"
+    ],
+    "marketTables": [
+      {
+        "rows": [
+          {
+            "asOf": "12/29收盤",
+            "change": "+904.10（+2.39%）",
+            "label": "台股加權指數",
+            "tone": "up",
+            "value": "38,774.44"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "+4.11%",
+            "label": "櫃買指數",
+            "tone": "up",
+            "value": "300.75"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "-25.98（-0.05%）",
+            "label": "道瓊工業指數",
+            "tone": "down",
+            "value": "50,455.94"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "-25.57（-0.34%）",
+            "label": "S&P 500",
+            "tone": "down",
+            "value": "7,393.40"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "-154.30（-0.61%）",
+            "label": "Nasdaq綜合指數",
+            "tone": "down",
+            "value": "24,936.33"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "-190.28（-1.94%）",
+            "label": "費城半導體指數",
+            "tone": "down",
+            "value": "9,634.80"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "+808.54（+1.35%）",
+            "label": "日經225",
+            "tone": "up",
+            "value": "60,755.81"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "+99.35（+1.93%）",
+            "label": "南韓KOSPI",
+            "tone": "up",
+            "value": "5,238.44"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "+112.54（+0.50%）",
+            "label": "香港恆生指數",
+            "tone": "up",
+            "value": "22,496.09"
+          },
+          {
+            "asOf": "12/29收盤",
+            "change": "+8.83（+0.25%）",
+            "label": "上證綜合指數",
+            "tone": "up",
+            "value": "3,562.50"
+          }
+        ],
+        "title": "股價指數"
+      },
+      {
+        "rows": [
+          {
+            "asOf": "12/29紐約",
+            "change": "+0.3bp",
+            "label": "美國2年期公債",
+            "tone": "up",
+            "value": "4.868%"
+          },
+          {
+            "asOf": "12/29紐約",
+            "change": "+2.5bp",
+            "label": "美國5年期公債",
+            "tone": "up",
+            "value": "4.898%"
+          },
+          {
+            "asOf": "12/29紐約",
+            "change": "+2.8bp",
+            "label": "美國10年期公債",
+            "tone": "up",
+            "value": "5.064%"
+          },
+          {
+            "asOf": "12/29紐約",
+            "change": null,
+            "label": "美國30年期公債",
+            "tone": "flat",
+            "value": "5.460%"
+          },
+          {
+            "asOf": "12/29",
+            "change": "約+4bp",
+            "label": "德國10年期公債",
+            "tone": "up",
+            "value": "3.40%"
+          },
+          {
+            "asOf": "12/29",
+            "change": "約+7bp",
+            "label": "日本10年期公債",
+            "tone": "up",
+            "value": "2.80%"
+          },
+          {
+            "asOf": "12/28",
+            "change": "+0.5bp",
+            "label": "台灣10年期公債",
+            "tone": "up",
+            "value": "1.93%"
+          }
+        ],
+        "title": "債券殖利率"
+      },
+      {
+        "rows": [
+          {
+            "asOf": "12/24公開值",
+            "change": null,
+            "label": "USD CMS 2Y",
+            "tone": "flat",
+            "value": "4.715%"
+          },
+          {
+            "asOf": "12/24公開值",
+            "change": null,
+            "label": "USD CMS 5Y",
+            "tone": "flat",
+            "value": "4.592%"
+          },
+          {
+            "asOf": "12/24公開值",
+            "change": null,
+            "label": "USD CMS 10Y",
+            "tone": "flat",
+            "value": "4.665%"
+          },
+          {
+            "asOf": "12/24公開值",
+            "change": null,
+            "label": "USD CMS 30Y",
+            "tone": "flat",
+            "value": "4.806%"
+          }
+        ],
+        "title": "USD CMS（SOFR Swap）"
+      },
+      {
+        "rows": [
+          {
+            "asOf": "12/29收盤",
+            "change": "-0.006（新台幣連4升）",
+            "label": "USD/TWD",
+            "tone": "down",
+            "value": "33.025"
+          },
+          {
+            "asOf": "12/29紐約",
+            "change": "+0.36%",
+            "label": "美元指數DXY",
+            "tone": "up",
+            "value": "106.76"
+          },
+          {
+            "asOf": "12/29紐約",
+            "change": "約持平",
+            "label": "USD/JPY",
+            "tone": "flat",
+            "value": "162.76"
+          },
+          {
+            "asOf": "12/29紐約",
+            "change": "-0.36%",
+            "label": "EUR/USD",
+            "tone": "down",
+            "value": "1.063"
+          }
+        ],
+        "title": "匯率"
+      },
+      {
+        "rows": [
+          {
+            "asOf": "12/29結算",
+            "change": "-0.78（-0.87%）",
+            "label": "Brent原油",
+            "tone": "down",
+            "value": "89.37美元/桶"
+          },
+          {
+            "asOf": "12/29結算",
+            "change": "-0.96（-1.20%）",
+            "label": "WTI原油",
+            "tone": "down",
+            "value": "78.93美元/桶"
+          },
+          {
+            "asOf": "12/29結算",
+            "change": "-1.1%",
+            "label": "黃金期貨",
+            "tone": "down",
+            "value": "3,564.20美元/盎司"
+          },
+          {
+            "asOf": "12/29",
+            "change": "約-1.4%",
+            "label": "白銀（COMEX）",
+            "tone": "down",
+            "value": "41.31美元/盎司"
+          }
+        ],
+        "title": "商品"
+      }
+    ],
+    "articles": [
+      {
+        "category": "國際市場",
+        "flipCondition": "美債10年殖利率回落至4.9%下方且FOMC紀要未釋鷹派訊號，估值壓力緩解、判讀轉中性；若殖利率續升並站穩5.1%上方，壓力升級",
+        "importance": "殖利率站穩5%上方提高折現率與企業融資成本，對高評價科技股的壓力較明顯；市場同時等待FOMC紀要確認政策路徑。",
+        "judgmentLong": "中性：取決於殖利率是否長期站穩5%上方，及企業獲利能否抵銷折現率上升",
+        "judgmentShort": "中性偏空：殖利率站上5%、紀要公布前高評價股估值壓力未消",
+        "sources": [
+          {
+            "date": "2026-12-30",
+            "publisher": "中央社",
+            "url": "https://www.cna.com.tw/news/afe/202612300017.aspx"
+          },
+          {
+            "date": "2026-12-29",
+            "publisher": "Reuters",
+            "url": "https://www.reuters.com/jp/opinion/JMRAJQM2QFPPTEJIA6J6VJX22E-2026-12-29/"
+          },
+          {
+            "date": "2026-12-29",
+            "publisher": "The Wall Street Journal",
+            "url": "https://www.wsj.com/finance/stocks/u-s-stocks-fall-amid-higher-treasury-yields-light-trading-5c830d1b"
+          }
+        ],
+        "summary": "美國12月FOMC會議紀要公布前夕，10年期美債殖利率升至5.064%、盤中觸及5.105%，為12月4日以來高點。12/29道瓊跌0.05%收50,455.94點，S&P 500跌0.34%收7,393.40點，Nasdaq跌0.61%收24,936.33點，費半跌1.94%收9,634.80點；台積電ADR跌1.56%、輝達跌1.23%。",
+        "title": "美債殖利率攀升、AI疑慮未消，美股連二跌、費半重挫近2%"
+      },
+      {
+        "category": "台灣市場",
+        "flipCondition": "外資台指期淨空單降回10萬口以下且封關日成交值維持5,000億元上方，判讀轉偏多；若外資轉賣超且淨空單續增，反彈視為技術性",
+        "importance": "亞股與晶片股反彈顯示晶片管制賣壓暫緩，但夜盤拉回與量能不足使封關前走勢仍待確認。",
+        "judgmentLong": "中性：法人買盤能否延續，及出口管制對供應鏈的實際影響仍待確認",
+        "judgmentShort": "中性偏多：外資連4買、資金回流，但台指期淨空單重破10萬口、避險未撤",
+        "sources": [
+          {
+            "date": "2026-12-29",
+            "publisher": "中央社",
+            "url": "https://www.cna.com.tw/news/afe/202612290253.aspx"
+          },
+          {
+            "date": "2026-12-30",
+            "publisher": "中央社",
+            "url": "https://www.cna.com.tw/news/ahel/202612305001.aspx"
+          },
+          {
+            "date": "2026-12-30",
+            "publisher": "中央社",
+            "url": "https://www.cna.com.tw/news/afe/202612300017.aspx"
+          }
+        ],
+        "summary": "台股12/29上漲904.10點（+2.39%）收38,774.44點，成交值5,271.72億元，三大法人合計買超378.41億元、外資買超224.44億元、連4買；惟外資台指期淨空單增至101,994口、重破10萬口，避險未撤。新台幣收33.025元、微升0.6分。美股收黑後台指期夜盤下跌370點，法人提醒留意年線約40,595點反壓與反彈量能。",
+        "title": "台股反彈904點收38,774點、新台幣連4升，台指期夜盤拉回370點"
+      },
+      {
+        "category": "半導體政策",
+        "flipCondition": "執行細則確認南京、上海廠設備例外與年度許可範圍，判讀轉中性；若例外縮小或許可條件趨嚴，轉偏空",
+        "importance": "法案把設備、維修與產能配置納入更嚴格管制，影響將依執行細則與許可制度逐步顯現，而非生效日一次定案。",
+        "judgmentLong": "中性偏空：管制擴及設備與產能配置，許可制度決定實際合規成本",
+        "judgmentShort": "中性：生效時點已明、短期直接衝擊有限，消息面波動仍在",
+        "sources": [
+          {
+            "date": "2026-12-29",
+            "publisher": "聯合新聞網",
+            "url": "https://udn.com/news/story/6811/9969114"
+          }
+        ],
+        "summary": "美國《2026年出口管制現代化法案》（ECMA）預定美東時間2027年1月2日凌晨自動成為法律。報導指出台積電先進製程短期直接衝擊可能有限，南京與上海既有晶圓廠有機會適用特定設備管制例外，但實際豁免仍取決於後續執行細則；部分設備商與AI伺服器代工廠面臨訂單與庫存壓力，先進封測可能受惠轉單。",
+        "title": "美國晶片管制法將於1月2日成為法律，台積電南京、上海廠有望有條件豁免"
+      },
+      {
+        "category": "AI與資安",
+        "flipCondition": "公司證實未涉及模型權重與訓練資料且無後續外洩，判讀回中性；若證實權重外流，轉偏空",
+        "importance": "這是大型AI公司首批公開揭露的模型技術竊取事件之一，市場關注被竊內容是否涉及模型權重及後續資安支出。",
+        "judgmentLong": "中性：資安投入增加為成本面壓力，競爭影響取決於被竊內容",
+        "judgmentShort": "中性偏空：重大資安事件壓抑AI類股情緒，竊取範圍未明",
+        "sources": [
+          {
+            "date": "2026-12-30",
+            "publisher": "Reuters（GMA News轉載）",
+            "url": "https://www.gmanetwork.com/news_b1zd3v/scitech/technology/1014083/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach/story/?amp"
+          },
+          {
+            "date": "2026-12-30",
+            "publisher": "Reuters（Nikkei Asia轉載）",
+            "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach"
+          }
+        ],
+        "summary": "Google表示，攻擊者12月24至25日利用涉及員工憑證的漏洞，進入雲端測試環境，取得Gemini 4 Hydrogen與Gemini 4 Carbon兩個版本的程式碼副本；公司稱未見客戶、使用者或訓練資料遭未授權存取跡象，產品運作正常。Alphabet已向美國SEC申報為重大網路安全事件，竊取範圍尚未公布。",
+        "title": "Google證實駭客竊取兩款Gemini模型程式碼，Alphabet列重大資安事件"
+      },
+      {
+        "category": "地緣政治",
+        "flipCondition": "出現進一步軍事行動或能源供應受擾，避險與油價風險升級；若啟動談判並鬆綁禁運，風險降溫",
+        "importance": "事件推升美國軍事支出與債務疑慮，成為美債殖利率上行與避險情緒的背景因素之一；油價反應相對有限。",
+        "judgmentLong": "中性：禁運解除條件門檻高，談判進展有限",
+        "judgmentShort": "中性：安理會外交交鋒未改變油價與避險定價",
+        "sources": [
+          {
+            "date": "2026-12-30",
+            "publisher": "中央社（TVBS轉載）",
+            "url": "https://news.tvbs.com.tw/world/4072505"
+          },
+          {
+            "date": "2026-12-30",
+            "publisher": "The Daily Star",
+            "url": "https://www.thedailystar.net/news/world/news/world-powers-urge-us-not-strike-cuba-again-4373306"
+          }
+        ],
+        "summary": "聯合國安理會就美國空襲古巴召開緊急會議，秘書長呼籲停止進一步軍事衝突，中俄等國譴責攻擊；美國駐聯合國大使為行動辯護，並表示古巴須滿足允許自由政治活動、釋放政治犯、撤除壓迫性安全機構及承諾自由公正選舉等條件，才能結束貿易禁運。",
+        "title": "美軍空襲古巴後安理會緊急會議，美大使提出解除禁運4項要求"
+      }
+    ],
+    "watchlist": [
+      "12/31凌晨（台北時間）美國12月FOMC會議紀要公布，留意政策路徑與美債殖利率反應。",
+      "美國晶片管制法預定2027/1/2成為法律，留意執行細則、設備管制例外與年度許可消息。",
+      "台股12/31封關，觀察反彈量能、法人買盤與新台幣匯率。",
+      "中研院上修2026年台灣經濟成長預測至13.62%、估2027年7.16%，CPI估連兩年略高於2%。"
+    ],
+    "updatedAt": "2026-12-30T00:15:50.091000Z"
+  }
+]

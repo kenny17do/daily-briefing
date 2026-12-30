@@ -1,0 +1,50 @@
+# 每日重點新聞摘要（GitHub Pages 靜態站）
+
+單頁靜態晨報站：繁體中文、手機優先、深色預設（可切換淺色，選擇以 `localStorage` 記住），漲跌採台灣慣例紅漲綠跌，附歷史日期選單。
+
+## 檔案結構
+
+```
+index.html            # 單頁版面（讀取 data/editions.json 渲染）
+data/editions.json    # 期數陣列，每個元素為一期完整晨報
+README.md             # 本說明
+```
+
+## 資料格式
+
+`data/editions.json` 為 JSON 陣列，每期欄位：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `date` | 期數日期 `YYYY-MM-DD`（Asia/Taipei） |
+| `headline` | 今日核心焦點 |
+| `dataCutoff` | 資料截止說明 |
+| `analysis` | 今日判讀 |
+| `checkpoints` | 檢驗點（字串陣列） |
+| `practiceNotes` | 金融實務觀察（字串陣列） |
+| `marketTables` | 市場表格：`[{title, rows:[{label, value, change, tone, asOf}]}]`，`tone` 為 `up`（紅）／`down`（綠）／`flat`，`asOf` 為行情日期 |
+| `articles` | 五則新聞：`category`、`title`、`summary`、`importance`、`judgmentShort`、`judgmentLong`、`flipCondition`、`sources:[{publisher, url, date}]` |
+| `watchlist` | 今日觀察（字串陣列） |
+| `updatedAt` | 期數更新時間（ISO 8601 UTC） |
+
+## 每日同步方式
+
+1. 取得當日新期數（與晨報 Space `mei-ri-zhong-dian-xin-wen-zhai-yao` 的 `getEdition` 回傳之 `edition` 相同結構）。
+2. 將新期數物件**附加**到 `data/editions.json` 陣列（同日期已存在則取代該筆，避免重複日期）。順序不限，頁面會自動依日期新到舊排序並預設顯示最新一期；也可用 `?date=YYYY-MM-DD` 直接開啟指定期數。
+3. 檢查 JSON 合法：`python3 -m json.tool data/editions.json > /dev/null`
+4. 將 `index.html`、`data/editions.json`（及本 README）推送到 GitHub Pages 來源分支／目錄，等待 Pages 部署完成後開啟站台確認最新一期與日期選單。
+
+## 本地預覽
+
+```bash
+cd github-pages
+python3 -m http.server 8000
+# 開啟 http://localhost:8000/
+```
+
+（直接以 `file://` 開啟 `index.html` 會因瀏覽器限制無法 `fetch` JSON，請用上面的本地伺服器或 GitHub Pages。）
+
+## 注意
+
+- 本站只放公開新聞整理與市場資料，不得放入私人資訊（帳號、信箱、個人檔案等）。
+- 頁面含非投資建議聲明；判讀屬研究判斷，非價格預測或交易建議。
