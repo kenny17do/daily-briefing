@@ -96,8 +96,14 @@
   .mgroup{padding:18px 20px}
   .mgroup h3{margin:0 0 8px;font-size:.95rem;font-weight:800;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
   .mgroup h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+  .msub-grid{display:grid;grid-template-columns:1fr;gap:0}
   .msub{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
-  .msub:first-of-type{margin-top:0;padding-top:0;border-top:none}
+  .msub:first-child{margin-top:0;padding-top:0;border-top:none}
+  @media(min-width:820px){
+    .msub-grid{grid-template-columns:1fr 1fr;gap:28px}
+    .msub{margin-top:0;padding-top:0;border-top:none}
+    .msub+.msub{border-left:1px solid var(--border);padding-left:28px}
+  }
   .msub h4{margin:0 0 6px;font-size:.84rem;font-weight:800;letter-spacing:.08em;color:var(--muted);display:flex;align-items:center;gap:7px}
   .msub h4::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.75}
   .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -370,13 +376,13 @@
     groups.forEach(function (g) {
       if (fx && cmd && (g === fx || g === cmd)) {
         if (g === fx) {
-          cards.push('<div class="card mgroup"><h3>匯率與商品</h3>' +
+          cards.push('<div class="card mgroup wide"><h3>匯率與商品</h3><div class="msub-grid">' +
             '<div class="msub"><h4>' + esc(fx.title) + "</h4>" + marketTableHtml(fx.rows) + "</div>" +
-            '<div class="msub"><h4>' + esc(cmd.title) + "</h4>" + marketTableHtml(cmd.rows) + "</div></div>");
+            '<div class="msub"><h4>' + esc(cmd.title) + "</h4>" + marketTableHtml(cmd.rows) + "</div></div></div>");
         }
         return;
       }
-      var wide = (g.rows || []).length >= 8 ? " wide" : "";
+      var wide = "";
       var mini = "";
       if (g.title.indexOf("債券") >= 0) mini = yieldCurveHtml(edition);
       if (g.title.indexOf("指數") >= 0) mini = trendHtml();
