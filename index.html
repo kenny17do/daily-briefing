@@ -104,24 +104,22 @@
   td.asof{color:var(--faint);font-size:.78rem;font-family:var(--num)}
   .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
   .note{color:var(--faint);font-size:.8rem;margin:14px 2px 0}
-  /* charts */
-  .charts-grid{display:grid;grid-template-columns:1fr;gap:16px}
-  @media(min-width:820px){.charts-grid{grid-template-columns:1fr 1fr}.charts-grid .wide{grid-column:1/-1}}
-  .chart-card{padding:18px 20px}
-  .chart-card h3{margin:0 0 2px;font-size:.98rem;font-weight:800;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
-  .chart-card h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
-  .chart-sub{color:var(--faint);font-size:.78rem;margin:0 0 10px}
-  .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .chart-scroll svg{display:block;width:100%;min-width:320px;height:auto}
-  .chart-scroll text{font-family:var(--font);fill:var(--muted)}
-  .chart-scroll text.num{font-family:var(--num);font-weight:700}
-  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:8px}
+  /* in-table charts (merged into market cards) */
+  .mini-chart{margin:2px 0 10px}
+  .mini-chart svg{display:block;width:100%;height:auto}
+  .mini-chart text{font-family:var(--font);fill:var(--muted)}
+  .mini-chart text.num{font-family:var(--num);font-weight:700}
+  .mini-sub{color:var(--faint);font-size:.76rem;margin:0 0 4px}
+  td.chg{position:relative}
+  td.chg .bar-bg{position:absolute;right:2px;top:50%;transform:translateY(-50%);height:72%;border-radius:4px;opacity:.20;pointer-events:none}
+  td.chg .chg-txt{position:relative}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:4px}
   .legend .sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
-  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:6px}
-  .stat{background:var(--surface-2);border-radius:var(--radius-s);padding:12px 14px}
-  .stat .k{font-size:.74rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
-  .stat .v{font-family:var(--num);font-size:1.18rem;font-weight:800;line-height:1.35}
-  .stat .d{font-size:.76rem;color:var(--faint)}
+  .stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .stat{background:var(--surface-2);border-radius:var(--radius-s);padding:8px 13px;min-width:104px;flex:1}
+  .stat .k{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.06em}
+  .stat .v{font-family:var(--num);font-size:1.05rem;font-weight:800;line-height:1.35;white-space:nowrap}
+  .stat .d{font-size:.72rem;color:var(--faint)}
   /* news */
   .news{display:grid;gap:16px}
   article.card{padding:24px 26px;position:relative}
@@ -164,7 +162,7 @@
     </div>
   </div>
   <nav class="anchors" aria-label="章節導覽">
-    <a href="#focus">核心焦點</a><a href="#analysis">今日判讀</a><a href="#charts">圖表</a><a href="#market">市場表格</a>
+    <a href="#focus">核心焦點</a><a href="#analysis">今日判讀</a><a href="#market">市場表格</a>
     <a href="#news">五則新聞</a><a href="#practice">金融實務</a><a href="#watch">今日觀察</a>
   </nav>
 </div>
@@ -220,35 +218,10 @@
     })[0];
     return g ? (g.rows || []) : [];
   }
-  function fmtPct(p) { return (p > 0 ? "+" : "") + p.toFixed(2) + "%"; }
 
-  function barChart(items, unit) {
-    // items: [{label, value}] sorted desc; horizontal bars around zero axis
-    var W = 520, rowH = 27, labelW = 118, valW = 66;
-    var H = items.length * rowH + 14;
-    var max = Math.max.apply(null, items.map(function (i) { return Math.abs(i.value); }).concat([0.1]));
-    var plotW = W - labelW - valW, zeroX = labelW + plotW / 2, half = plotW / 2 - 4;
-    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="漲跌長條圖">';
-    s += '<line x1="' + zeroX + '" y1="4" x2="' + zeroX + '" y2="' + (H - 6) +
-      '" stroke="var(--border-strong)" stroke-width="1"/>';
-    items.forEach(function (it, i) {
-      var y = 8 + i * rowH, w = Math.abs(it.value) / max * half;
-      var x = it.value >= 0 ? zeroX : zeroX - w;
-      var color = it.value > 0 ? "var(--up)" : it.value < 0 ? "var(--down)" : "var(--flat)";
-      var vx = it.value >= 0 ? zeroX + w + 6 : zeroX - w - 6;
-      var anchor = it.value >= 0 ? "start" : "end";
-      s += '<text x="' + (labelW - 8) + '" y="' + (y + 13) + '" font-size="12" text-anchor="end">' + esc(it.label) + "</text>";
-      s += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(w, 1.5).toFixed(1) +
-        '" height="15" rx="3" fill="' + color + '"><title>' + esc(it.label) + " " + fmtPct(it.value) + "</title></rect>";
-      s += '<text class="num" x="' + vx.toFixed(1) + '" y="' + (y + 13) + '" font-size="11.5" fill="' +
-        color + '" text-anchor="' + anchor + '">' + (unit === "%" ? fmtPct(it.value) : it.value) + "</text>";
-    });
-    return s + "</svg>";
-  }
-
-  function lineChart(series, yUnit) {
+  function lineChart(series, yUnit, height) {
     // series: [{name,color,points:[{x label,y}]}] categorical x
-    var W = 520, H = 240, padL = 44, padR = 18, padT = 22, padB = 30;
+    var W = 520, H = height || 240, padL = 44, padR = 18, padT = 22, padB = 30;
     var all = [];
     series.forEach(function (s) { s.points.forEach(function (p) { if (p.y != null) all.push(p.y); }); });
     if (!all.length) return "";
@@ -285,61 +258,50 @@
     return s + "</svg>";
   }
 
-  function chartCard(title, sub, body, wide) {
-    return '<div class="card chart-card' + (wide ? " wide" : "") + '"><h3>' + esc(title) +
-      '</h3><p class="chart-sub">' + esc(sub) + '</p><div class="chart-scroll">' + body + "</div></div>";
-  }
-
-  function renderCharts(edition) {
-    var cards = [];
-    var asOf = function (rows) {
-      var seen = {};
-      rows.forEach(function (r) { if (r.asOf) seen[r.asOf] = 1; });
-      return Object.keys(seen).join("、");
-    };
-    // 1) index bars
-    var idx = groupRows(edition, "指數").map(function (r) {
-      return { label: r.label.replace("指數", ""), value: parsePct(r.change) };
-    }).filter(function (i) { return i.value != null; })
-      .sort(function (a, b) { return b.value - a.value; });
-    if (idx.length) cards.push(chartCard("全球指數漲跌幅", "當日漲跌幅 %・紅漲綠跌・" + asOf(groupRows(edition, "指數")), barChart(idx, "%"), true));
-    // 2) yield curve
+  function yieldCurveHtml(edition) {
     var bonds = groupRows(edition, "債券"), cms = groupRows(edition, "CMS");
     function pick(rows, label) {
       var r = rows.filter(function (x) { return x.label.indexOf(label) >= 0; })[0];
       return r ? parseNum(r.value) : null;
     }
     var tenors = ["2年", "5年", "10年", "30年"], cmsTenors = ["2Y", "5Y", "10Y", "30Y"];
-    var usPts = tenors.map(function (t, i) { return { x: ["2Y", "5Y", "10Y", "30Y"][i], y: pick(bonds, "美國" + t) }; });
+    var usPts = tenors.map(function (t, i) { return { x: cmsTenors[i], y: pick(bonds, "美國" + t) }; });
     var cmsPts = cmsTenors.map(function (t) { return { x: t, y: pick(cms, "CMS " + t) }; });
-    if (usPts.some(function (p) { return p.y != null; })) {
-      var series = [{ name: "美債殖利率", color: "var(--accent)", points: usPts }];
-      var legend = '<div class="legend"><span><span class="sw" style="background:var(--accent)"></span>美債殖利率</span>';
-      if (cmsPts.some(function (p) { return p.y != null; })) {
-        series.push({ name: "USD CMS", color: "var(--up)", points: cmsPts });
-        legend += '<span><span class="sw" style="background:var(--up)"></span>USD CMS（' +
-          esc((cms[0] || {}).asOf || "") + "）</span>";
-      }
-      var tw10 = pick(bonds, "台灣10年");
-      if (tw10 != null) legend += "<span>台債10Y " + tw10 + "%（" +
-        esc((bonds.filter(function (r) { return r.label.indexOf("台灣") >= 0; })[0] || {}).asOf || "") + "）</span>";
-      legend += "</div>";
-      cards.push(chartCard("殖利率曲線", "殖利率 %・" + asOf(bonds), lineChart(series, "%") + legend, false));
+    if (!usPts.some(function (p) { return p.y != null; })) return "";
+    var series = [{ name: "美債殖利率", color: "var(--accent)", points: usPts }];
+    var legend = '<div class="legend"><span><span class="sw" style="background:var(--accent)"></span>美債殖利率</span>';
+    if (cmsPts.some(function (p) { return p.y != null; })) {
+      series.push({ name: "USD CMS", color: "var(--up)", points: cmsPts });
+      legend += '<span><span class="sw" style="background:var(--up)"></span>USD CMS（' +
+        esc((cms[0] || {}).asOf || "") + "）</span>";
     }
-    // 3) FX + commodities
-    var fxRows = groupRows(edition, "匯率").concat(groupRows(edition, "商品"));
-    var fx = fxRows.map(function (r) {
-      var p = parsePct(r.change);
-      if (p == null && r.change && /持平/.test(r.change)) p = 0;
-      if (p == null && r.change) { // derive % from absolute change + value (e.g. USD/TWD -0.006)
-        var d = parseNum(r.change), v = parseNum(r.value);
-        if (d != null && v) p = d / (v - d) * 100;
-      }
-      return { label: r.label.replace("（COMEX）", "").replace("期貨", ""), value: p };
-    }).filter(function (i) { return i.value != null; })
-      .sort(function (a, b) { return b.value - a.value; });
-    if (fx.length) cards.push(chartCard("匯率與商品漲跌幅", "當日漲跌幅 %・紅漲綠跌・" + asOf(fxRows), barChart(fx, "%"), false));
-    // 4) news key numbers: institutional flows / futures short
+    var tw10 = pick(bonds, "台灣10年");
+    if (tw10 != null) legend += "<span>台債10Y " + tw10 + "%（" +
+      esc((bonds.filter(function (r) { return r.label.indexOf("台灣") >= 0; })[0] || {}).asOf || "") + "）</span>";
+    legend += "</div>";
+    return '<div class="mini-chart"><p class="mini-sub">殖利率曲線（%）</p>' +
+      lineChart(series, "%", 168) + legend + "</div>";
+  }
+
+  function trendHtml() {
+    var hist = ALL_EDITIONS.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (hist.length < 2) return "";
+    function histSeries(titlePart, labelPart) {
+      return hist.map(function (e) {
+        var r = groupRows(e, titlePart).filter(function (x) { return x.label.indexOf(labelPart) >= 0; })[0];
+        return { x: e.date.slice(5), y: r ? parseNum(r.value) : null };
+      }).filter(function (p) { return p.y != null; });
+    }
+    var taiex = histSeries("指數", "台股加權"), us10 = histSeries("債券", "美國10年");
+    var body = "";
+    if (taiex.length >= 2) body += '<p class="mini-sub">台股加權多日走勢</p>' +
+      lineChart([{ name: "台股加權", color: "var(--accent)", points: taiex }], "", 128);
+    if (us10.length >= 2) body += '<p class="mini-sub">美債10Y多日走勢（%）</p>' +
+      lineChart([{ name: "美債10Y", color: "var(--up)", points: us10 }], "%", 128);
+    return body ? '<div class="mini-chart">' + body + "</div>" : "";
+  }
+
+  function chipsHtml(edition) {
     var text = (edition.analysis || "") + " " + (edition.articles || []).map(function (a) {
       return a.title + " " + a.summary;
     }).join(" ");
@@ -347,65 +309,56 @@
     var inst = grab(/三大法人合計買超([\d,]+(?:\.\d+)?)億/), foreign = grab(/外資買超([\d,]+(?:\.\d+)?)億/);
     var short = grab(/淨空單[^0-9]{0,6}([\d,]+)口/), turnover = grab(/成交值([\d,]+(?:\.\d+)?)億/);
     var night = grab(/夜盤下跌([\d,]+)點/);
-    if (inst != null || foreign != null || short != null) {
-      var stats = "";
-      if (inst != null) stats += '<div class="stat"><div class="k">三大法人買超</div><div class="v up">' + inst + ' 億</div><div class="d">台股現貨</div></div>';
-      if (foreign != null) stats += '<div class="stat"><div class="k">外資買超</div><div class="v up">' + foreign + ' 億</div><div class="d">台股現貨</div></div>';
-      if (short != null) stats += '<div class="stat"><div class="k">外資台指期淨空</div><div class="v down">' + short.toLocaleString() + ' 口</div><div class="d">避險部位</div></div>';
-      if (turnover != null) stats += '<div class="stat"><div class="k">台股成交值</div><div class="v">' + turnover.toLocaleString() + ' 億</div><div class="d">上市</div></div>';
-      if (night != null) stats += '<div class="stat"><div class="k">台指期夜盤</div><div class="v down">-' + night + ' 點</div><div class="d">美股收黑後</div></div>';
-      var flowBar = "";
-      if (inst != null && foreign != null) {
-        flowBar = barChart([
-          { label: "三大法人買超（億）", value: inst },
-          { label: "外資買超（億）", value: foreign }
-        ], "億").replace(/\+(\d+\.\d+)%/g, "$1 億");
-      }
-      cards.push(chartCard("台股籌碼焦點", "新聞關鍵數字・" + edition.date,
-        '<div class="stat-grid">' + stats + "</div>" + flowBar, true));
-    }
-    // 5) multi-day trend from accumulated editions
-    var hist = ALL_EDITIONS.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    function histSeries(titlePart, labelPart) {
-      return hist.map(function (e) {
-        var rows = groupRows(e, titlePart);
-        var r = rows.filter(function (x) { return x.label.indexOf(labelPart) >= 0; })[0];
-        return { x: e.date.slice(5), y: r ? parseNum(r.value) : null };
-      }).filter(function (p) { return p.y != null; });
-    }
-    var taiex = histSeries("指數", "台股加權"), us10 = histSeries("債券", "美國10年");
-    if (taiex.length >= 2 || us10.length >= 2) {
-      var body = "";
-      if (taiex.length >= 2) body += lineChart([{ name: "台股加權", color: "var(--accent)", points: taiex }], "");
-      if (us10.length >= 2) body += lineChart([{ name: "美債10Y", color: "var(--up)", points: us10 }], "%");
-      cards.push(chartCard("多日走勢", "台股加權指數／美債10年殖利率・歷日期數累積", body, true));
-    } else {
-      cards.push(chartCard("多日走勢", "台股／美債10Y",
-        '<p class="note" style="margin:4px 0">歷史期數累積中（目前 ' + hist.length +
-        ' 期），累積 2 期以上後自動顯示多日走勢折線。</p>', true));
-    }
-    if (!cards.length) return "";
-    return '<section id="charts">' + secHead("圖表總覽", "Charts") +
-      '<div class="charts-grid">' + cards.join("") + "</div>" +
-      '<p class="note">圖表由當日期數市場表格與新聞數字自動生成，數值與上方表格一致。</p></section>';
+    if (inst == null && foreign == null && short == null) return "";
+    var stats = "";
+    if (inst != null) stats += '<div class="stat"><div class="k">三大法人買超</div><div class="v up">' + inst + ' 億</div></div>';
+    if (foreign != null) stats += '<div class="stat"><div class="k">外資買超</div><div class="v up">' + foreign + ' 億</div></div>';
+    if (short != null) stats += '<div class="stat"><div class="k">外資台指期淨空</div><div class="v down">' + short.toLocaleString() + ' 口</div></div>';
+    if (turnover != null) stats += '<div class="stat"><div class="k">台股成交值</div><div class="v">' + turnover.toLocaleString() + ' 億</div></div>';
+    if (night != null) stats += '<div class="stat"><div class="k">台指期夜盤</div><div class="v down">-' + night + ' 點</div></div>';
+    return '<div class="stat-row" aria-label="台股籌碼焦點">' + stats + "</div>";
   }
 
-  function renderMarket(groups) {
-    return (groups || []).map(function (g) {
+  function rowPct(r) {
+    var p = parsePct(r.change);
+    if (p == null && r.change && /持平/.test(r.change)) p = 0;
+    if (p == null && r.change && /^-?[\d.,]+$/.test(String(r.change).trim())) {
+      var d = parseNum(r.change), v = parseNum(r.value);
+      if (d != null && v) p = d / (v - d) * 100;
+    }
+    return p;
+  }
+
+  function renderMarket(edition) {
+    return (edition.marketTables || []).map(function (g) {
       var wide = (g.rows || []).length >= 8 ? " wide" : "";
-      var rows = (g.rows || []).map(function (r) {
-        var cls = toneClass(r.tone);
+      var pcts = (g.rows || []).map(rowPct);
+      var maxAbs = Math.max.apply(null, pcts.map(function (p) {
+        return p == null ? 0 : Math.abs(p);
+      }).concat([0.01]));
+      var rows = (g.rows || []).map(function (r, i) {
+        var cls = toneClass(r.tone), p = pcts[i], bar = "";
+        if (p != null && p !== 0) {
+          var w = Math.max(Math.abs(p) / maxAbs * 100, 3).toFixed(1);
+          var bg = p > 0 ? "var(--up)" : "var(--down)";
+          bar = '<span class="bar-bg" style="width:' + w + '%;background:' + bg + '"></span>';
+        }
         return "<tr><td>" + esc(r.label) + '</td><td class="val ' + cls + '">' + esc(r.value) +
-          '</td><td class="chg ' + cls + '">' + (r.change ? esc(toneArrow(r.tone) + r.change) : "—") +
-          '</td><td class="asof">' + esc(r.asOf) + "</td></tr>";
+          '</td><td class="chg ' + cls + '">' + bar + '<span class="chg-txt">' +
+          (r.change ? esc(toneArrow(r.tone) + r.change) : "—") +
+          '</span></td><td class="asof">' + esc(r.asOf) + "</td></tr>";
       }).join("");
-      return '<div class="card mgroup' + wide + '"><h3>' + esc(g.title) + '</h3><div class="table-scroll"><table>' +
+      var mini = "";
+      if (g.title.indexOf("債券") >= 0) mini = yieldCurveHtml(edition);
+      if (g.title.indexOf("指數") >= 0) mini = trendHtml();
+      return '<div class="card mgroup' + wide + '"><h3>' + esc(g.title) + "</h3>" + mini +
+        '<div class="table-scroll"><table>' +
         "<thead><tr><th>項目</th><th>數值</th><th>漲跌</th><th>行情日期</th></tr></thead><tbody>" +
         rows + "</tbody></table></div></div>";
     }).join("");
   }
 
-  function renderArticles(articles) {
+  function renderArticles(articles, edition) {
     return (articles || []).map(function (a, i) {
       var sources = (a.sources || []).map(function (s) {
         return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -416,6 +369,8 @@
         '<span class="chip">' + esc(a.category) + "</span></div>" +
         "<h3>" + esc(a.title) + "</h3>" +
         "<p>" + esc(a.summary) + "</p>" +
+        ((a.category && a.category.indexOf("台灣") >= 0) || (a.title && a.title.indexOf("台股") >= 0)
+          ? chipsHtml(edition) : "") +
         '<p><span class="label">為何重要　</span>' + esc(a.importance) + "</p>" +
         '<div class="judgments">' +
           '<div class="judgment"><span class="label">短線判讀</span>' + esc(a.judgmentShort) + "</div>" +
@@ -450,14 +405,12 @@
       html += "</div></section>";
     }
 
-    html += renderCharts(edition);
-
     html += '<section id="market">' + secHead("市場表格", "Markets") +
-      '<div class="market-grid">' + renderMarket(edition.marketTables) + "</div>" +
-      '<p class="note">漲跌顏色採台灣慣例：紅漲、綠跌；行情日期為各列標示之收盤／盤中時點。</p></section>';
+      '<div class="market-grid">' + renderMarket(edition) + "</div>" +
+      '<p class="note">漲跌顏色採台灣慣例：紅漲、綠跌，漲跌欄底色長條依同表漲跌幅比例；行情日期為各列標示之收盤／盤中時點。</p></section>';
 
     html += '<section id="news">' + secHead("今日五則重點新聞", "Top Stories") +
-      '<div class="news">' + renderArticles(edition.articles) + "</div></section>";
+      '<div class="news">' + renderArticles(edition.articles, edition) + "</div></section>";
 
     if (edition.practiceNotes && edition.practiceNotes.length) {
       html += '<section id="practice">' + secHead("金融實務觀察", "Practice Notes") +
