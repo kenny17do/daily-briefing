@@ -82,25 +82,26 @@ footer{color:var(--muted);font-size:.85rem;margin:18px 0;text-align:center}
 
 <script>
 const DEFAULTS=[
- {name:"中天新聞",note:"CTi News",cat:"news",kind:"channel",id:"UCpu3bemTQwAU8PqM4kJdoEQ",color:"#1a9e4b",short:"中天"},
- {name:"TVBS NEWS",note:"55台 · 24小時直播",cat:"news",kind:"channel",id:"UC5nwNW4KdC0SzrhF9BXEYOQ",color:"#b03a2e",short:"TV"},
- {name:"東森新聞",note:"51頻道 · 24小時直播",cat:"news",kind:"channel",id:"UCR3asjvr_WAaxwJYEDV_Bfw",color:"#a020a0",short:"東森"},
- {name:"三立LIVE新聞",note:"CH54 · 24小時即時新聞",cat:"news",kind:"channel",id:"UC2TuODJhC03pLgd6MpWP0iw",color:"#a020a0",short:"三立"},
- {name:"民視新聞",note:"FTV · 24小時直播",cat:"news",kind:"channel",id:"UC2VmWn8dAqkzlQqvy02E1PA",color:"#0b7a55",short:"民視"},
- {name:"壹電視",note:"NEXT TV · 節目與活動直播",cat:"news",kind:"channel",id:"UC6hWBu1hfbNNk8Yeokd5aZQ",color:"#333",short:"壹"},
- {name:"寰宇新聞",note:"Global News · 24小時直播",cat:"news",kind:"channel",id:"UCp2f7tGJGN6R9Muxipem8Nw",color:"#0b4ea2",short:"寰宇"},
- {name:"東森財經新聞",note:"57台 · 24小時線上直播",cat:"finance",kind:"channel",id:"UCuzqko_GKcj9922M1gUo__w",color:"#8e44ad",short:"東財"},
- {name:"非凡商業台",note:"投資看非凡 · 24小時直播",cat:"finance",kind:"channel",id:"UCLHsQL4YChylDX-06BCuNQA",color:"#c0392b",short:"非凡"},
- {name:"Bloomberg Television",note:"全球財經直播",cat:"finance",kind:"channel",id:"UCIALMKvObZNtJ6AmdCLP7Lg",color:"#111",short:"BBG"},
- {name:"Sky News",note:"英國24小時新聞",cat:"intl",kind:"channel",id:"UCoMdktPbSTixAyNGwb-UYkQ",color:"#7d1f8d",short:"Sky"},
- {name:"Al Jazeera English",note:"半島電視台英文台",cat:"intl",kind:"channel",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",color:"#c8a415",short:"AJ"},
- {name:"DW News",note:"德國之聲英文新聞",cat:"intl",kind:"channel",id:"UCknLrEdhRCp1aegoMqRaCZg",color:"#005ea5",short:"DW"}
+ {name:"中天新聞",note:"CTi News",cat:"news",kind:"channel",id:"UCpu3bemTQwAU8PqM4kJdoEQ",vid:"mPAY6-jDr8k",color:"#1a9e4b",short:"中天"},
+ {name:"TVBS NEWS",note:"55台 · 24小時直播",cat:"news",kind:"channel",id:"UC5nwNW4KdC0SzrhF9BXEYOQ",vid:"_5nTNII09fs",color:"#b03a2e",short:"TV"},
+ {name:"東森新聞",note:"51頻道 · 24小時直播",cat:"news",kind:"channel",id:"UCR3asjvr_WAaxwJYEDV_Bfw",vid:"gPkW6v9b_Uk",color:"#a020a0",short:"東森"},
+ {name:"三立LIVE新聞",note:"CH54 · 24小時即時新聞",cat:"news",kind:"channel",id:"UC2TuODJhC03pLgd6MpWP0iw",vid:"Z0-mPC0pBpo",color:"#a020a0",short:"三立"},
+ {name:"民視新聞",note:"FTV · 24小時直播",cat:"news",kind:"channel",id:"UC2VmWn8dAqkzlQqvy02E1PA",vid:"U0OeTaEZrAY",color:"#0b7a55",short:"民視"},
+ {name:"壹電視",note:"NEXT TV · 節目與活動直播",cat:"news",kind:"channel",id:"UC6hWBu1hfbNNk8Yeokd5aZQ",vid:"QpAJGpK2OU0",color:"#333",short:"壹"},
+ {name:"寰宇新聞",note:"Global News · 24小時直播",cat:"news",kind:"channel",id:"UCp2f7tGJGN6R9Muxipem8Nw",vid:"QPfLvgJzj4Q",color:"#0b4ea2",short:"寰宇"},
+ {name:"東森財經新聞",note:"57台 · 24小時線上直播",cat:"finance",kind:"channel",id:"UCuzqko_GKcj9922M1gUo__w",vid:"1I2iq41Akmo",color:"#8e44ad",short:"東財"},
+ {name:"非凡商業台",note:"投資看非凡 · 24小時直播",cat:"finance",kind:"channel",id:"UCLHsQL4YChylDX-06BCuNQA",vid:"xLqt2p6Dowo",color:"#c0392b",short:"非凡"},
+ {name:"Bloomberg Television",note:"全球財經直播",cat:"finance",kind:"channel",id:"UCIALMKvObZNtJ6AmdCLP7Lg",vid:"QB5BNdBFujE",color:"#111",short:"BBG"},
+ {name:"Sky News",note:"英國24小時新聞",cat:"intl",kind:"channel",id:"UCoMdktPbSTixAyNGwb-UYkQ",vid:"q4VMCe9NDug",color:"#7d1f8d",short:"Sky"},
+ {name:"Al Jazeera English",note:"半島電視台英文台",cat:"intl",kind:"channel",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",vid:"gCNeDWCI0vo",color:"#c8a415",short:"AJ"},
+ {name:"DW News",note:"德國之聲英文新聞",cat:"intl",kind:"channel",id:"UCknLrEdhRCp1aegoMqRaCZg",vid:"LuKwFajn37U",color:"#005ea5",short:"DW"}
 ];
 const CATS=[["all","全部"],["news","新聞"],["finance","財經"],["intl","國際"],["other","其他"],["fav","我的最愛"]];
 const LS="channelWall.v1";
 let state;
 try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
 if(!state||!Array.isArray(state.channels)){state={channels:DEFAULTS.map(c=>({...c,fav:false})),last:null,theme:"light",unmuted:false}}
+else{let changed=false;state.channels.forEach(c=>{const d=DEFAULTS.find(x=>x.id===c.id);if(d&&d.vid&&c.vid!==d.vid){c.vid=d.vid;changed=true}});if(changed)localStorage.setItem(LS,JSON.stringify(state))}
 let curCat="all",curIdx=-1,switchToken=0;
 const $=s=>document.querySelector(s);
 function save(){localStorage.setItem(LS,JSON.stringify(state))}
@@ -109,12 +110,14 @@ $("#themeBtn").textContent=state.theme==="dark"?"☀️":"🌙";
 $("#themeBtn").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=state.theme;$("#themeBtn").textContent=state.theme==="dark"?"☀️":"🌙";save()};
 $("#editBtn").onclick=()=>{document.body.classList.toggle("editing");$("#editBtn").textContent=document.body.classList.contains("editing")?"完成":"編輯"};
 
+let liveMap={};
+fetch("live.json?t="+Date.now()).then(r=>r.ok?r.json():{}).then(d=>{liveMap=d.videos||{}}).catch(()=>{});
 function embedUrl(c){
   const mute=state.unmuted?0:1;
-  const base=c.kind==="channel"
-    ?"https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(c.id)
-    :"https://www.youtube.com/embed/"+encodeURIComponent(c.id);
-  return base+(base.includes("?")?"&":"?")+"autoplay=1&mute="+mute+"&playsinline=1&rel=0";
+  const vid=c.kind==="channel"?(liveMap[c.id]||c.vid):c.id;
+  const base=vid?"https://www.youtube.com/embed/"+encodeURIComponent(vid)
+    :"https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(c.id);
+  return base+"?autoplay=1&mute="+mute+"&playsinline=1&rel=0";
 }
 function watchUrl(c){return c.kind==="channel"?"https://www.youtube.com/channel/"+c.id+"/live":"https://www.youtube.com/watch?v="+c.id}
 
