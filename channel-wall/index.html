@@ -71,8 +71,8 @@ footer{color:var(--muted);font-size:.85rem;margin:18px 0;text-align:center}
 <dialog id="addDlg">
   <h2>新增頻道</h2>
   <label>YouTube 連結</label>
-  <input id="fUrl" placeholder="頻道連結 youtube.com/channel/UC… 或影片/直播連結">
-  <div class="hint">頻道直播請貼 /channel/UC 開頭的連結（@帳號連結無法直接解析）；影片或直播連結也可以。</div>
+  <input id="fUrl" placeholder="頻道連結（/channel/、/c/、@handle）或影片/直播連結">
+  <div class="hint">支援 /channel/UC…、/c/名稱、@handle、/user/名稱、影片與直播連結，系統會自動解析。</div>
   <label>名稱</label>
   <input id="fName" placeholder="例如：我的頻道">
   <label>分類</label>
@@ -94,6 +94,7 @@ const DEFAULTS=[
  {name:"Bloomberg Television",note:"全球財經直播",cat:"finance",kind:"channel",id:"UCIALMKvObZNtJ6AmdCLP7Lg",vid:"QB5BNdBFujE",color:"#111",short:"BBG"},
  {name:"Sky News",note:"英國24小時新聞",cat:"intl",kind:"channel",id:"UCoMdktPbSTixAyNGwb-UYkQ",vid:"q4VMCe9NDug",color:"#7d1f8d",short:"Sky"},
  {name:"Al Jazeera English",note:"半島電視台英文台",cat:"intl",kind:"channel",id:"UCNye-wNBqNL5ZzHSJj3l8Bg",vid:"gCNeDWCI0vo",color:"#c8a415",short:"AJ"},
+ {name:"The DoDo Men",note:"嘟嘟人 · 最新影片",cat:"other",kind:"channel",id:"UCfq75-6J5seC82CmtLSFxXw",vid:"VPzJ9phLVbc",color:"#e67e22",short:"DoDo",live:false},
  {name:"DW News",note:"德國之聲英文新聞",cat:"intl",kind:"channel",id:"UCknLrEdhRCp1aegoMqRaCZg",vid:"LuKwFajn37U",color:"#005ea5",short:"DW"}
 ];
 const CATS=[["all","全部"],["news","新聞"],["finance","財經"],["intl","國際"],["other","其他"],["fav","我的最愛"]];
@@ -101,7 +102,7 @@ const LS="channelWall.v1";
 let state;
 try{state=JSON.parse(localStorage.getItem(LS))}catch(e){}
 if(!state||!Array.isArray(state.channels)){state={channels:DEFAULTS.map(c=>({...c,fav:false})),last:null,theme:"light",unmuted:false}}
-else{let changed=false;state.channels.forEach(c=>{const d=DEFAULTS.find(x=>x.id===c.id);if(d&&d.vid&&c.vid!==d.vid){c.vid=d.vid;changed=true}});if(changed)localStorage.setItem(LS,JSON.stringify(state))}
+else{let changed=false;DEFAULTS.forEach(d=>{if(!state.channels.some(c=>c.id===d.id)){state.channels.push({...d,fav:false});changed=true}});state.channels.forEach(c=>{const d=DEFAULTS.find(x=>x.id===c.id);if(d&&d.vid&&c.vid!==d.vid){c.vid=d.vid;changed=true}});if(changed)localStorage.setItem(LS,JSON.stringify(state))}
 let curCat="all",curIdx=-1,switchToken=0;
 const $=s=>document.querySelector(s);
 function save(){localStorage.setItem(LS,JSON.stringify(state))}
@@ -116,10 +117,10 @@ function embedUrl(c){
   const mute=state.unmuted?0:1;
   const vid=c.kind==="channel"?(liveMap[c.id]||c.vid):c.id;
   const base=vid?"https://www.youtube.com/embed/"+encodeURIComponent(vid)
-    :"https://www.youtube.com/embed/live_stream?channel="+encodeURIComponent(c.id);
+    :"https://www.youtube.com/embed/videoseries?list=UU"+encodeURIComponent(c.id.slice(2));
   return base+"?autoplay=1&mute="+mute+"&playsinline=1&rel=0";
 }
-function watchUrl(c){return c.kind==="channel"?"https://www.youtube.com/channel/"+c.id+"/live":"https://www.youtube.com/watch?v="+c.id}
+function watchUrl(c){return c.kind==="channel"?"https://www.youtube.com/channel/"+c.id+(c.live===false?"":"/live"):"https://www.youtube.com/watch?v="+c.id}
 
 function play(i){
   const c=state.channels[i];if(!c)return;
@@ -159,7 +160,7 @@ function render(){
     '<button class="star'+(c.fav?" fav":"")+'" data-star="'+i+'" aria-label="最愛">'+(c.fav?"★":"☆")+'</button>'+
     '<div class="logo" style="background:'+(c.color||"#0b4ea2")+'">'+(c.short||c.name.slice(0,2))+'</div>'+
     '<div class="cname">'+c.name+'</div><div class="cnote">'+(c.note||"")+'</div>'+
-    '<span class="live">● LIVE</span>'+
+    (c.live===false?'<span class="live" style="background:var(--accent)">▶ 影片</span>':'<span class="live">● LIVE</span>')+
     '<div class="editbar"><button data-up="'+i+'">↑ 前移</button><button data-down="'+i+'">↓ 後移</button><button data-del="'+i+'">刪除</button></div>'+
     '</div>').join("")||'<p style="color:var(--sub)">這個分類還沒有頻道。</p>';
   document.querySelectorAll(".card").forEach(el=>el.onclick=e=>{
@@ -180,14 +181,45 @@ document.addEventListener("keydown",e=>{
 const dlg=$("#addDlg");
 $("#addBtn").onclick=()=>dlg.showModal();
 $("#cancelAdd").onclick=()=>dlg.close();
-$("#okAdd").onclick=()=>{
+async function resolveChannel(path){
+  const urls=["https://www.youtube.com/"+path];
+  // 1) lemnoslife API
+  try{
+    const h=path.startsWith("@")?path:null;
+    if(h){const r=await fetch("https://yt.lemnoslife.com/noKey/channels?handle="+encodeURIComponent(h));
+      if(r.ok){const j=await r.json();const id=j.items&&j.items[0]&&j.items[0].id;if(id)return id;}}
+  }catch(e){}
+  // 2) CORS proxies fetch channel page, parse channelId
+  const proxies=[
+    u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),
+    u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)
+  ];
+  for(const px of proxies){
+    try{
+      const r=await fetch(px(urls[0]));if(!r.ok)continue;
+      const t=await r.text();
+      let m=t.match(/"channelId":"(UC[\w-]{22})"/)||t.match(/channel\/(UC[\w-]{22})/);
+      if(m)return m[1];
+    }catch(e){}
+  }
+  return null;
+}
+$("#okAdd").onclick=async()=>{
   const url=$("#fUrl").value.trim(),name=$("#fName").value.trim();
   let kind=null,id=null,m;
   if(m=url.match(/youtube\.com\/channel\/(UC[\w-]{20,})/)){kind="channel";id=m[1]}
-  else if(m=url.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([\w-]{11})/)){kind="video";id=m[1]}
+  else if(m=url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|live\/|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)){kind="video";id=m[1]}
   else if(/^UC[\w-]{20,}$/.test(url)){kind="channel";id=url}
-  if(!id){alert("無法解析這個連結。頻道請貼 youtube.com/channel/UC… 連結，或貼影片/直播連結。");return}
-  state.channels.push({name:name||"自訂頻道",note:"自訂頻道",cat:$("#fCat").value,kind,id,color:"#0b4ea2",short:(name||"自訂").slice(0,2),fav:false});
+  else if(m=url.match(/youtube\.com\/(c\/[\w.%-]+|user\/[\w.%-]+|@[\w.%-]+)/)||url.match(/^(@[\w.%-]+)$/)){
+    const path=decodeURIComponent(m[1]);
+    $("#okAdd").textContent="解析中…";$("#okAdd").disabled=true;
+    id=await resolveChannel(path);
+    $("#okAdd").textContent="新增並播放";$("#okAdd").disabled=false;
+    if(id)kind="channel";
+  }
+  if(!id){alert("無法解析這個連結，請確認網址，或改貼頻道的 /channel/UC… 連結、影片連結。");return}
+  if(state.channels.some(c=>c.id===id)){alert("這個頻道已經在清單裡了。");return}
+  state.channels.push({name:name||"自訂頻道",note:"自訂頻道",cat:$("#fCat").value,kind,id,color:"#0b4ea2",short:(name||"自訂").slice(0,2),fav:false,live:kind==="channel"?undefined:false});
   save();dlg.close();$("#fUrl").value="";$("#fName").value="";
   curCat="all";render();play(state.channels.length-1);
 };
