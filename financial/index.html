@@ -195,43 +195,150 @@ html[data-theme="dark"] .wf-base{background:#4d94c9}
 .sheet .acts #mLink{background:var(--navy);color:#fff}
 section,.burger{scroll-margin-top:76px}
 @media(max-width:640px){section,.burger{scroll-margin-top:176px}}
+.scatter{border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;margin:4px 0 16px;background:var(--surface)}
+.scatter-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.scatter-head h3{margin:0;font-size:17px}
+.modebtns{display:flex;gap:6px;flex-wrap:wrap}
+.mbtn{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--ink);font-size:14px}
+.mbtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scatter-read{margin:10px 0 4px;font-size:15px}
+.scatter-read strong{color:var(--good)}
+#scatterBox{width:100%}
+#scatterBox svg{display:block;width:100%}
+.sc-grid{stroke:var(--line);stroke-width:1;opacity:.55}
+.sc-thresh{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4}
+.sc-axis{stroke:var(--muted);stroke-width:1.2}
+.sc-tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.sc-axistitle{fill:var(--ink);font-size:12.5px;font-weight:700}
+.sc-quad{fill:var(--muted);font-size:12px;font-weight:700;opacity:.85}
+.sc-label{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round}
+.sc-pt{cursor:pointer}
+.sc-pt circle{stroke:var(--surface);stroke-width:1.6}
+.sc-pt .sc-hit{fill:rgba(0,0,0,0);stroke:none}
+.sc-pt:hover circle:not(.sc-hit),.sc-pt:focus circle:not(.sc-hit){stroke:var(--ink);stroke-width:2.2}
+.sc-pt:focus{outline:none}
+.cat-hold{fill:#0b5fa5}.cat-bank{fill:#0f8a6d}.cat-ins{fill:#c07f13}.cat-sec{fill:#7c5cbf}
+html[data-theme="dark"] .cat-hold{fill:#5aa9e6}html[data-theme="dark"] .cat-bank{fill:#3ecfa8}
+html[data-theme="dark"] .cat-ins{fill:#e8b34b}html[data-theme="dark"] .cat-sec{fill:#b79ced}
+.sc-hollow{fill:var(--surface)!important;stroke-width:2.4!important}
+.cat-hold.sc-hollow{stroke:#0b5fa5}.cat-bank.sc-hollow{stroke:#0f8a6d}
+html[data-theme="dark"] .cat-hold.sc-hollow{stroke:#5aa9e6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:2px 0 6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.hollow{background:var(--surface);border:2px solid var(--muted);width:8px;height:8px}
+.legend i.cat-hold{background:#0b5fa5}.legend i.cat-bank{background:#0f8a6d}
+.legend i.cat-ins{background:#c07f13}.legend i.cat-sec{background:#7c5cbf}
+html[data-theme="dark"] .legend i.cat-hold{background:#5aa9e6}
+html[data-theme="dark"] .legend i.cat-bank{background:#3ecfa8}
+html[data-theme="dark"] .legend i.cat-ins{background:#e8b34b}
+html[data-theme="dark"] .legend i.cat-sec{background:#b79ced}
+.scatter-note{font-size:13px;color:var(--muted);margin:4px 0 6px}
 
-.scatter-wrap{margin:14px 0 6px}
-.scatter-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.scatter-btns button{padding:8px 14px;border-radius:999px;border:1px solid #c9d2de;background:transparent;color:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.scatter-btns button[aria-pressed="true"]{background:#0b4f9e;color:#fff;border-color:#0b4f9e}
-#scatterBox svg{width:100%;height:auto;display:block}
-#scatterBox .pt{cursor:pointer}
+/* 精簡版：展開明細、結論區、可展開卡片 */
+.acc{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--surface);overflow:hidden}
+.acc>summary{cursor:pointer;padding:16px 18px;font-family:"Noto Serif TC",serif;font-size:18px;font-weight:900;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"展開 ▾";font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:700;color:var(--navy);background:var(--chip);border-radius:999px;padding:4px 12px;white-space:nowrap}
+html[data-theme="dark"] .acc>summary::after{color:#8fc7f2}
+.acc[open]>summary::after{content:"收合 ▴"}
+.acc>summary small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.acc .acc-body{padding:0 4px 4px}
+.acc .acc-body>section{border:0;margin-bottom:0;padding-top:6px}
+.acc .acc-body>section>h2{display:none}
+details.burger>summary.b-top{cursor:pointer;list-style:none}
+details.burger>summary.b-top::-webkit-details-marker{display:none}
+details.burger:not([open])>summary.b-top{border-radius:16px}
+.b-open-hint{font-size:13px;color:#f0c36d;font-weight:700;margin:8px 0 0}
+details.burger[open] .b-open-hint{display:none}
+.concl{margin:18px 0 6px}
+.concl h3{margin:0 0 4px;font-size:19px}
+.concl .groups3{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chips a,.chips button{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--ink);text-decoration:none;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.chips a:hover,.chips button:hover{border-color:var(--accent)}
+.flash{outline:3px solid var(--accent);outline-offset:2px}
+.howto{border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:12px 0;background:var(--surface2)}
+.howto>summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+
+.rank-row{display:grid;grid-template-columns:112px 1fr 132px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.rank-row .rn2{font-weight:700}.rank-row .rn2 small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.rank-row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank-row b small{color:var(--muted);font-weight:500}
+@media(max-width:560px){.rank-row{grid-template-columns:82px 1fr 108px;gap:8px;font-size:13px}}
+.stack{display:flex;height:28px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.stack i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:12px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.seg-ac{background:#0b3b5e}.seg-fvoci{background:#0f8a6d}.seg-fvtpl{background:#9a5b00}
+html[data-theme="dark"] .seg-ac{background:#2f6ea3}
+.stack-row{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.stack-row .rn2{font-weight:700}.stack-row .rn2 small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+@media(max-width:560px){.stack-row{grid-template-columns:82px 1fr;gap:8px;font-size:13px}}
+
+/* 說明收合：圖表下方說明先收起，點開再看 */
+.note-acc{margin:8px 0}
+.note-acc>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;
+ font-size:13px;font-weight:700;color:var(--muted);background:var(--surface2);
+ border:1px dashed var(--line);border-radius:999px;padding:5px 14px;min-height:36px}
+.note-acc>summary::-webkit-details-marker{display:none}
+.note-acc>summary::before{content:"▸";color:var(--accent);font-weight:900}
+.note-acc[open]>summary::before{content:"▾"}
+.note-acc>summary:hover{color:var(--ink);border-color:var(--accent)}
+.note-acc .sub,.note-acc .note{margin-top:10px}
+#noteToggle{border-style:dashed;color:var(--muted)}
+/* 股價區間推估 */
+#prTable{min-width:0}#prTable th,#prTable td{white-space:normal;font-size:13px;padding:7px 6px}
+
+.pr{margin:22px 0 6px}
+.pr h3{margin:0 0 4px;font-size:19px}
+.pr-ctrl{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;background:var(--surface2);
+ border-radius:12px;padding:12px 16px;margin:12px 0 6px;font-size:14px}
+.pr-ctrl label{display:flex;align-items:center;gap:10px;font-weight:700;flex-wrap:wrap}
+.pr-ctrl output{font-variant-numeric:tabular-nums;color:var(--navy);min-width:118px}
+html[data-theme="dark"] .pr-ctrl output{color:#8fc7f2}
+.pr-ctrl input[type=range]{width:150px;accent-color:var(--accent);min-height:36px}
+.pr-row{display:grid;grid-template-columns:104px 1fr 168px;gap:12px;align-items:center;
+ padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pr-row .pn{font-weight:900}.pr-row .pn small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.pr-track{position:relative;height:24px;background:var(--surface2);border:1px solid var(--line);border-radius:6px}
+.pr-band{position:absolute;top:4px;bottom:4px;border-radius:4px;background:var(--chip);
+ border:1.5px solid var(--navy)}
+html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
+.pr-band.hatch{background:repeating-linear-gradient(45deg,var(--chip) 0 6px,var(--warn-bg) 6px 12px);
+ border-color:var(--warn);border-style:dashed}
+.pr-now{position:absolute;top:50%;width:13px;height:13px;background:var(--accent);
+ border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--ink);
+ transform:translate(-50%,-50%) rotate(45deg);z-index:2}
+.pr-val{text-align:right;font-size:14px}
+.pr-val b{font-size:15px}
+.pr-val small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:640px){
+ .pr-row{grid-template-columns:1fr auto;gap:4px 10px}
+ .pr-track{grid-column:1/-1;order:3}
+ .pr-ctrl input[type=range]{width:120px}
+}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAASy0lEQVR4nO2deXgUVbbAz629OwshgU5QArJvGjaRxUF2RaKogDiCvqfOExwV1Oc2Ot/HvNnejCNuyPfckKfvExwEWVREURaJgoQdFMIiSIKQBJJAlu5a731/tGayUEklXVCp5vy+/CHdN2Wl+tf3nrrn3FskYdhsQJDzwXl9AkjLBeVAbEE5EFtQDsQWlAOxBeVAbEE5EFtQDsQWlAOxBeVAbEE5EFuE2A/BGGPsX/8kBAghsR/We1jjTXyJ4w/HBTkkURAFvvqfumGZlhX7YT2GAPDxaAcDoE7tiFWOsGo8dc+oWXeMrH7lT2+tXrDim4AsxnhkL7EI6ahxV6hgxUUXWA0B0Ii1OwFM4qT/iFUOxlhKUuDyUEr1K0lBpdYw41MEBgqNQzmaEmW6MKxQWksF3fT/mAIA7JefOKMpf1HMdyuMWZTWfKFbhxCj8XdRL0VikoMxFlCkkQO713zx37OHDB/QNaIZsZ0Y4j0xyRFWjdl3jhrev2vNF5MTlecfm9y2dZJlUbtfRHxB8+XQDHNAr8zf3Tu+/luDr+z03w9PNEyUw980Uw7GmCKJL/7nlJSkwHkb3DNx2MSRWTi4+JpmyhHRjFtGZo2oHW3UOi4hLzw2OT0tGQcX/9IcOUyLdshIfW72pIabdbq8zV8fmhgnd7aXJE2WgwEQgFeenFpz4suOeycOu3P81SoOLv6k6ZNgjAUD0qI1uf/8fDsDpunm9AmDp4zpX/3+/360+eOv9kqSAAAcIT8VnxVF3v5wSNNgACYj1WM1z4FA2AWax22yHIQQVTOXr98VnSKnEb1/j0yoIcfOvIIVn2/nFOnn/wHP1UzLIc2GMlApkTnWK1HvlGBG+/AfKsVDVYJOicIxzm1HmjN9Tggo0s95tSrKhNqfvSjwRBb9nXhreWiUpIh0RmZFdnr4mhQtUaJROSp0bmuZ8klhYPGJxAqTkzg356ZdyK0gFxqVku4JxvyskhHpEaAAjFRnBJMENjYUHptRlZ0eeWRf2tGwILvnB1aCtXRUSkalRTYOPzWibQRMApTUSp5F6zNMblx6eMOvTg1L1VT3MskoR4vGYtBGsl6+qjRNshop0qEkPWC+dGVJikgtl/oOlKOFQ17PKunZSndUvmWRvq21+Vkl1KXbF5Sj5WJQ0jtJn5AebkLNESUTM8LdEw3TDT9QjpaLweDGUIQXmjJIMJBFOq5txHAjaYFytFAYgMKzCenhJlejMbg5IyxyLpRqohwtFw4gsVkV8Im8O0EHytGiad63362JDpSj5cIANMdrTGqiUuKKHyhHC4UARCyypjjgfIFa9W+uLgoY1IVVhyhHy0UksKYoQJs040lAN7nPiwOiGx8sytFyETi2r0LacDrQhIWZHFtbHDhYKQluDCwoR8uFAFiMzNiTdqxCBCfpNJ7llUsP7k1jLoWkKIf3MACVEpUSgxKDEo0S1fr5iy8QVhARnvg+tdLkGvGDY+d07onvUgtVXnAp9YYpe48xKOEJuyEUuTkj3CtJB4CCsLCyMPhFcTBiEYljAZ59Uhgc903Gq1mlV6dFgJK6eRaOAce2nA7M3pe2t1wKuLc5AMrhJRGL9EkyXs4qGZGmAvfLaNAG7sys3HlWfuq71K9KlCDPFJ7tPCdPzg3df0XF+FC4b7Iu/jKnrpvc7lL506LAguNJp3VewWKf+ECnpHeSseyaoi7JBpikTnZtQGttyaDiO7aFckoVhWMKx0p07o95KXOPtOqbrHdNNKKVYAcrxH3lUtgiMsfcNQNQDq+wGGkjWcsGFXVJMsA8X4xgkTTZWjKoePQ37Q5XiSJhPIEgzyiD3DJ5S6kcbcUTEDkWvDD7zGBA6g06hfs6VHRNNhpKx1OSpliPdC6vWbxDAKKBSPRH4i5U6TmgHJ7AAJIEevtlDjKuFG5KD1+mWG4VdzUJlMMDTEq6Jpi9kxzUdzESCpj9WmnGBewgbEE5vIE0YVM/zz4klMMbLAYORwoGYHq0URLK4QEixw5XiXvLpcYnxQk7FRZ3nJUld5LwTQPl8IawRRadSGx8aOHZspPBYp13famjE1AOb5B5eO9E4s5SuaGMK8eOV4jzjyWLHm14iXJ4AweswiK3bwvtKpPhvPXlPMsPi5Nz0/Mjgiv592aAcniGSOAnVZi6LbSsIEFnADyr/mEAawuDk3NDeyskF9e+NhWcPvcSmWMnVeGuHaEBKdqE9Eh1VvbjwuDWMpkyEvDODEA5PEcgTCCw66y8vUyufpEjIHGM92g0qQblaBG4u6+GW2DMgdiCciC2oByILRhzuAxjzKTUpBYAcISIvMD59qFmKIdrMADV0BVBzGrXoUubdAAoDVduKzharoZlQfSjIiiHO1DGLEpvvXLQ7OE3DmzfOSBKAMAA8op/Wrh1w7vbv6rSVYHz2ZabKIcLMMZ005hz/ZTfj6215TcB6BW6/Pmb7xrT7cq7F88P65rA+8kPDEhdwKBWfTNqMr5nv/emPZwgK9RXT79DOWJFt8xrMrs8PfrWhpvd0LPfbwaPVk0/bQOPcsSKRenMoeMErvErOWPImNaBBB91HihHTFiMXpacOqprHyeNM1PaDOnYzbDMC31WboFyxARjLFFWUoOJThoLHBdKbIU9xyUEAXD0eOdoY19NdqAcMcER7kxV+fGzZ5w01kzzyOlCnvjmmvvmRFsmHCFnwhWf5e1y0vhA0YldJ38U/TPVgXLEisQJb2z5slyNNNrylZw1YV0j/hlaUI5YEXj+yJnCh5YvUI2G5jDm5axZumeLIkoX7cRiB6fPG4exn28wCDl/7CkL4vu7NgOQ+ZPua6UE6//6Kzlrnvl0scDxvuk0AADlaBiLUs00gpIs8wIAqKYRMXVFELh6QWWCJC/ds2XPyeMPDBs7rntWx9ZtAeBspCrnaN5b367LOXpA4HjfJWZRDls000hPaD2179Cb+wzMTEkDgKMlRR9/v2Ppnm9LwhWyUPchdrIgHjlT+OjKd9smJLdNTAaAKl3LP3uGAJEFX15nX570RSCsa5P7DHoh+9+iWkTplBoa0+2qWcNvnL1i4dqDe4OSXOe3RJ4Xeb5ci5RFqgCAI0Sp55CPwID0PKiGManfoHfueLCmGdV0SUtfNH32uB5Zmk0WjSMkagnvIOHSkvH32V8IdMPs17P9u4//R1Co2zFUkxJIWDR9dpc2GaYVzw9jRznqQhk8Nn1MMNDIPWfrQMJDw66P1orGKyhHLUxKM9NTxg3t5aRxdu8BbRKSKXPjiVktEgxIa2GatHendqHWSU4ad2zdtksofduJI5Jf5i8INGGPfZSjPk1KqLMCmR4JUB/dqVoEqNMssn/+qosCIRDRdNOiAt/4gKsbVuQYgaMK85EcBBw9gAEAUI46iAK/K+/EDwXFPa7IaLTxnkMFB46fEiQevF4Of4HAgLQWHCEVYfWdj7Y4afz2ys2qbvptTrwJoBx1kUX+7VWbt353rOFm63Lz/vn5dlmK564X5agLx3HnKiOTn3ijAT/Wbc2743cLVN3wXS6tSaAc50EU+OLSiilPvvk/H3xVVh6u+daZs5UvvvfltN8vrKhSnQStviaee8VYkEThTFnlrH8seXnx+nFDenVslwoAR/KL1+Ue/PHkGUkSRME31X7NBuWwhee5AM/lF5a+vmwTpQwAOI6IAh9Q/FTNFQsoRyMIPBf3w4cdl+ifjTgB5UBsQTkQW/wdc1gWjS495TmO8+TBAnGNX+XQDJMx1iEjNTEgA0BxaUVxWYUo8JfCHeZFw39yUMYsi44c2H3m5OHXDeiWkhQEgB9PlXyxZf9ryzYd/LEovqe0LyY+u46UMtOynntk0qPTRtdcV9i9Q6h7h9Bd2YMf/Nv7i9fkJgRsyz8R5/hJDsaAMfaPRyc9Om3MeRu0Sgy8PeduAPhg7Q7sP2LHT3crqqZPvX6gnRlRFFl87dlpXTuEDDOeS38vDr6RgzEWDMiPTm/IjCjJCcpvp1yHcsSOb+QwTKt/z8zends5aXzjtX3apCT6aIOllolv5LAs2i0zJIuOIomO7dLapCRGs2VIs/GNHADAHFeGM8BOwwV8IwfHkeLSCtNytIKo9FxVZVj10R46LRPfyCGKwpa9R/MLS500Xr/t4Mnic/Wf1MsY6IYVVvWqiF4V0VXNsJzZdmnim8kAjpCy8vCby3P+Puu2hluaFn1t6Sa+3io03bA4jvTv0X7C8KvSWiUAwPb9xzduP5RfWKrIvnzkxYXGN3IAgCKJby3/euTA7uOHNbRj8N8Wfpb73Y9S7dA1ohn9e2bOuT/7xmv71My/FJaUv7k8Z+7/fWEYFn+pFvXY4afLwXGkKqxNe3bhms3f27X5y4JP//jGJ6JQ6+9SNWNQ746rXvztxBFZdTJzGWnJc+7Pfu2ZaRzH4d1NHfzUcwCAIPDhiHbXswvvvWXob279Va9OP69Li2j6jv35Ly9e//GmvZIk1AxFDcPq3bndh3NnXh5KsTvs9AnXmBad+ddFhGEU+y98JgcACAIf0YyX3lu3cOXmq/tckdoqCAA/FJzef/SUqpuKLNb5cCmjv7t3fANmRLk7e/Diz3LX5x7EpEw1vrwQHEcCiqQa5oZtB6PToNEy4IBcdwMu06Kd27edODLLyTHvmzjsy615F+SM/Ykv5YjCEdLot9wwzVGDeiQ6y+Bfd3W3jNTk0ooqv+/l5RZxfhUYg4DsdJmJIomX7CqE84LXArElzuUQBH7rvqMO0/e78wqKyyo4HFN+wfsLwRhohhnRjIiqR1Q9ohm64dqDrkSe33v4p+3fH3fSeMna7Zph4p1sNR4HpIZpcYRc27fLLSOyMjNSAeDAscLVX+/bcSCf51xYh0gIRDTjuXfXfjh3RsNh5u6DJz74Yqci+XjDYdfxUo6IZvTt3v7vs24dO6RXzdTG0/fcsGrj7qfnrSgoKnNYwNEAAVn8JGfvY3OXvvTE1PqpuCgHjhXe+cyCyogm4cqGGngmh6abfbu3X/niAx0yUuu8JYn87eMGds0M3fbE66dOn4t9KYosifOXbLQonXN/dnpacp13v9nzw/1/eu9wQTF2G3XwRg7TpB3bpa544TxmVNO/Z+aHz8+84aF54YgWY5BIAIKK9MaynM827586bsDN12W1Tk4AgF15+Ss37vn06+8M00Iz6uONHIZlzfr1qOiOKA0wsFeHu7MHz3t/Q0B2IXBWZPFk8dnn3lk77/2N0YS+qhmUMvnS2ImlGXhwt0IpC6UmTRk7wEnjuycMCdabFG82PM8FFQmAWRa1LCqJgiKLmGqzwwM5dMO8uleHy9q2ctI4q9vl3Tumu7vOgPyCi8eMS7yZ5xAE3uFnw/Okfk0XcnHwRg7nZTUMC8m9wwM5RIHfdbCgqLTcSeP9R08dzi8W/POg3njCAzl4njtZfO6TTfucNF6ydntFWMPwwBO8GVZ4nry8aF3J2cqGmx0uOP32qm9w1tIrvJFDFPgDx4puf+qtknNVdm1+OHF60uOvnymrxKJwr/DsuiuysHHHoSlPvrnzQH79dzduPzTp8Tf2Hz0lxZxbQZqNl5c+qEhf7z4yasZL1w/tfduovtVZ2Y827lm/7aBFaf2aUORi4vH3UhYF07JWrN+1csPu6HaAFqUAIIsiTml7jvedNiFEqdFDiIBOtBQw1kNsQTkQW1AOxBaUA7EF5UBsQTkQW1AOxBaUI66wKHWxag7liB8M0xrcp9Pw/l3Dqh6daI4RlCN+MC2amdF69byH/zAjW5FEVY91VSnKEVcYliVLwh9m3rT61YeHZnWKsQtBOeKTYVmd17w6a86MbEUWVd1o3kHcT7zphskierjxhojLMNXQagwliUH5v2beNG5wr2deXZGz8wjhCAAQQpwXQrgvx+hBPQiAiEU6F53ogyXqvHhtvy6r5z38zsffHiko5nmuKqwtWbvDMC0nZbkufIR1VqBMGt1/0uj+sR8WcYukBGXWr0dG/7u0PLxiw27dMJ2sG4p5AwwATTcqqtTKiIYLTFo+EVV33jhWOQKK+PrSTVdN/fPYB16pUrUYj4a0KGIdVggh5WH1zLmqJkU6iFcEFad7K4IrMQdHiCTyEU3/81ufYrG4h5im1btLuylj6m5fkLPzyMYdh6IrPCqqVMO0HC5UJgnDZrtyZoyxiGZg2OElmn7r+EErXnig+oWCwrKn561YtXF3OKIDid7KNqHzcO2LTghpUpeFuE6Eq7Wl8+I1uc/OX1VQVKZIQkKwOU9hxlEgroiOFz8Vn33qleUffLGD52IKBFGO+IEQsEy6YsPux+YuzS8sDShSjOvPXYs5EM9hDBRZCEd0BuDKJu7Yc8QPhICqGZzdZqtNB+WIK9zd6AxT9ogtKAdiC8qB2IJyILagHIgtKAdiC8qB2IJyILagHIgtKAdiC8qB2IJyILagHIgtKAdiC8qB2PL/7hHTW5suK6kAAAAASUVORK5CYII=">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="金融股報告">
+<meta name="theme-color" content="#0b3a6e">
 </head>
 <body>
 <div style="padding:10px 18px 0"><a href="../" style="font-size:14px;font-weight:700;text-decoration:none">← 回主頁</a></div>
-
 <header class="top"><div class="wrap">
 <p class="kicker">產業分析報告 · 2027-01-01</p>
 <h1>台灣金融股比較報告</h1>
-<p class="lede">入口總覽列出 31 檔金融股（金控 13＋銀行 9＋產險再保 5＋證券 2＋票券 1＋期貨 1），點股票看小字卡；深度分析分頁呈現：逐家漢堡卡片、真實損益（含 AC 與 OCI）、全貌淨值（扣 AC、扣商譽、加 CSM）、股利前瞻、銀行與壽險專章、法說重點與分析文章。結論先行，數字標日期與出處；查不到標「尚未核實」，推估明示，不編造。</p>
+<p class="lede">先看位置圖：越往右上越便宜、殖利率越高，圖下直接給結論與 13 家股價區間推估。點圖上的金控直達該家說明卡；所有明細都收在下方展開區，想看再點開。</p>
 <div class="meta">
-<span>財報：2026 年前三季</span><span>自結：2026 年前 11 月</span><span>股價／估值：2026-12-31 封關</span><span>股利：2025 年度盈餘、2026 年發放</span><span>AC／OCI：2026Q3（2026-09-30）</span><span>位階：P/B 五年（2022–2026 月底）</span><span>2027 股利前瞻：機械推估非預測</span>
+<span>財報 2026 前三季・自結前 11 月</span><span>股價 2026-12-31 封關</span><span>AC／OCI 2026Q3</span>
 <button id="themeBtn" type="button" aria-pressed="false">切換深色</button>
 </div>
 </div></header>
 <div class="wrap">
-<nav class="tabs" aria-label="分頁"><div class="row"><button type="button" class="tabbtn" data-tab="t1" aria-selected="true">1 總覽</button><button type="button" class="tabbtn" data-tab="t2" aria-selected="false">2 逐家分析</button><button type="button" class="tabbtn" data-tab="t3" aria-selected="false">3 真實損益</button><button type="button" class="tabbtn" data-tab="t4" aria-selected="false">4 全貌淨值</button><button type="button" class="tabbtn" data-tab="t5" aria-selected="false">5 股利前瞻</button><button type="button" class="tabbtn" data-tab="t6" aria-selected="false">6 銀行專章</button><button type="button" class="tabbtn" data-tab="t7" aria-selected="false">7 壽險專章</button><button type="button" class="tabbtn" data-tab="t8" aria-selected="false">8 法說會重點</button><button type="button" class="tabbtn" data-tab="t9" aria-selected="false">9 分析文章</button></div></nav>
+<nav class="tabs" aria-label="分頁"><div class="row"><button type="button" class="tabbtn" data-tab="t1" aria-selected="true">位置圖與結論</button><button type="button" class="tabbtn" data-tab="t2" aria-selected="false">逐家卡片</button><button type="button" class="tabbtn" data-tab="t6" aria-selected="false">銀行專區</button><button type="button" class="tabbtn" data-tab="t7" aria-selected="false">壽險專區</button><button type="button" class="tabbtn" data-tab="t10" aria-selected="false">明細展開</button><button type="button" class="tabbtn" id="noteToggle" aria-pressed="false">展開全部說明</button></div></nav>
 <div class="panel on" id="panel-t1"><section id="entry">
-<h2>入口總覽：31 檔金融股一眼看完</h2>
-<p class="sub">證交所金融保險業 31 檔＝金控 13 家＋銀行 9 檔＋產險／再保 5 檔＋證券 2 檔＋票券 1 檔＋期貨 1 檔。股價為 2026-12-31 封關價；EPS 為 2026 前三季累計；殖利率為 2025 年度現金股利 ÷ 封關價（只算現金，股票股利另見字卡）；五年位階為 P/B 五年區間位置（2022–2026 月底，* 為分布百分位、口徑不同），位階低不必然代表相對歷史便宜。金控本益比沿用本報告既有口徑、非金控為證交所 TTM，兩者不可直接混比；金控封關漲跌尚未核實。點任一檔跳出小字卡；點欄位標題排序。</p>
-<p class="verdict">一眼判讀：金控真便宜是凱基、國票，假便宜是台新新光、玉山（評分未含商譽風險）；非金控位階低檔有華票、高雄銀、遠東銀（P/B 在五年最低）與王道銀行，高檔有安泰銀（併購題材、位階 100%）、中再保（88.3%）。產險股 2026 年起適用 IFRS 17，EPS 偏高、本益比壓低，不宜與歷史或銀行股直接比較。</p>
-<div class="scatter-wrap">
-<h3 style="margin:6px 0 2px">位置圖：越右上越好</h3>
-<p class="sub" style="margin:0">橫軸（X）＝現金殖利率，越右領越多；縱軸（Y）＝便宜程度，越上越便宜。右上角就是「領得多又便宜」。點任一點看小字卡。</p>
-<div class="scatter-btns" role="group" aria-label="位置圖切換">
-<button type="button" id="scBtnA" aria-pressed="true">13 家金控：殖利率 × 評分</button>
-<button type="button" id="scBtnB" aria-pressed="false">31 檔全覽：殖利率 × 五年位階便宜度</button>
-</div>
-<div id="scatterBox"></div>
-<p class="sub" id="scatterNote" style="margin-top:4px"></p>
-</div>
+<h2>位置圖：31 檔金融股，右上最好</h2>
+<p class="sub">股價 2026-12-31 封關、殖利率只算現金股利。點圖上的點：金控直達逐家說明卡，其他跳小字卡。口徑與來源在下方「31 檔清單」展開區。</p>
 <div class="filters" role="group" aria-label="類別篩選">
 <button type="button" class="fbtn" data-f="全部" aria-pressed="true">全部 31</button>
 <button type="button" class="fbtn" data-f="金控" aria-pressed="false">金控 13</button>
@@ -239,6 +346,56 @@ section,.burger{scroll-margin-top:76px}
 <button type="button" class="fbtn" data-f="保險" aria-pressed="false">保險 5</button>
 <button type="button" class="fbtn" data-f="證券其他" aria-pressed="false">證券其他 4</button>
 </div>
+<div class="scatter" id="scatter">
+<div class="scatter-head">
+<h3>散點圖：越往右上越好</h3>
+<div class="modebtns" role="group" aria-label="散點圖模式">
+<button type="button" class="mbtn" data-mode="pos" aria-pressed="true">31 檔全覽：位階 × 殖利率</button>
+<button type="button" class="mbtn" data-mode="score" aria-pressed="false">金控 13 家：評分 × 殖利率</button>
+</div>
+</div>
+<p class="scatter-read" id="scatterRead"></p>
+<div class="legend" aria-hidden="true">
+<span><i class="cat-hold"></i>金控</span><span><i class="cat-bank"></i>銀行</span><span><i class="cat-ins"></i>保險</span><span><i class="cat-sec"></i>證券其他</span><span><i class="hollow"></i>空心點＝帳面看便宜、商譽風險未反映</span>
+</div>
+<div id="scatterBox" role="img" aria-label="金融股散點圖，橫軸越右越便宜，縱軸為現金殖利率，點金控直達逐家說明卡，其他看小字卡"></div>
+<details class="note-acc"><summary>說明：位置圖口徑</summary><p class="scatter-note" id="scatterNote"></p></details>
+</div>
+<div class="concl" id="conclusion-top">
+<h3>結論：哪幾家比較 OK</h3>
+<p class="sub" style="margin-bottom:0">相對位置判讀，非買賣建議。評分越高越便宜（已扣 AC、扣商譽、加 CSM）；點名字看該家說明。</p>
+<div class="groups3">
+<div class="group g-core"><span class="tag">真便宜，先看這兩家</span><h3>凱基、國票</h3>
+<ul><li><strong>凱基金</strong>評分 78 最高：扣 AC 後被 CSM 補回，全貌 P/B 約 1.01 倍，便宜是真的。</li>
+<li><strong>國票金</strong>評分 68：幾乎無 AC 隱藏損失，全貌 P/B 1.07 倍；但配發約九成難維持、規模小。</li></ul>
+<div class="chips"><a href="#co-2883">凱基金 2883 →</a><a href="#co-2889">國票金 2889 →</a></div></div>
+<div class="group g-growth"><span class="tag">合理，品質撐得住</span><h3>國泰、合庫、兆豐、中信、富邦</h3>
+<ul><li><strong>國泰金</strong>評分 70、CSM 雙居冠，全貌 P/B 約 1.47 倍，屬合理不是便宜。</li>
+<li><strong>合庫金</strong>評分 62 合理偏低；<strong>兆豐金</strong>殖利率 4.06%、配息紀律最強。</li>
+<li><strong>中信金</strong>殖利率 4.32% 金控最高、<strong>富邦金</strong>EPS 與推估股利最高，但全貌 P/B 約 1.79–1.89 倍，貴得有 CSM 支撐。</li></ul>
+<div class="chips"><a href="#co-2882">國泰金 →</a><a href="#co-5880">合庫金 →</a><a href="#co-2886">兆豐金 →</a><a href="#co-2891">中信金 →</a><a href="#co-2881">富邦金 →</a></div></div>
+<div class="group g-watch"><span class="tag">假便宜與偏貴，別被帳面騙</span><h3>台新新光、玉山；華南、元大、第一、永豐</h3>
+<ul><li><strong>台新新光金</strong>評分 75* 是空心點：商譽撐起淨值，全貌 P/B 4.66 倍，評分須打折。</li>
+<li><strong>玉山金</strong>商譽占淨值 44.6%，全貌 P/B 約 2.90 倍；華南、元大 P/B 並列最高。</li>
+<li>非金控右上：華票、王道銀行、遠東銀位階低檔，但部分反映 EPS 偏低；產險股 IFRS 17 下 EPS 偏高，勿直接比。</li></ul>
+<div class="chips"><a href="#co-2887">台新新光金 →</a><a href="#co-2884">玉山金 →</a><button type="button" data-open="2820">華票 →</button><button type="button" data-open="2897">王道銀行 →</button><button type="button" data-open="2845">遠東銀 →</button></div></div>
+</div></div>
+
+<div class="pr" id="pricerange">
+<h3>股價區間推估：13 家金控，現價落在哪</h3>
+<p class="sub" style="margin-bottom:0">三把尺交叉——歷史 P/B、股利、全貌淨值——取中位數帶當綜合區間；◆ 是 2026-12-31 封關價。依現價距區間中點由低到高排，越上面相對越便宜。區間是推估、不是目標價；斜紋帶＝商譽墊高、要打折看。</p>
+<div class="pr-ctrl">
+<label>要求殖利率 <input type="range" id="prYield" min="3" max="5" step="0.1" value="4" aria-label="要求殖利率（百分比）"><output id="prYieldOut"></output></label>
+<label>全貌淨值倍數 <input type="range" id="prMult" min="1" max="1.8" step="0.1" value="1.4" aria-label="全貌淨值倍數中心值"><output id="prMultOut"></output></label>
+</div>
+<div id="prBox"></div>
+<details class="note-acc"><summary>說明：三把尺怎麼算、逐家錨點、哪幾家要打折</summary>
+<p class="sub" style="margin-top:10px"><strong>歷史 P/B 錨</strong>＝帳面 BVPS（2026-09-30）× 五年 P/B 區間的 25%–60% 位置（不用區間上緣，因為 2026 年高點把上緣拉高，見明細展開股價位階章）；合庫、元大五年區間尚未核實，此錨缺席。<strong>股利錨</strong>＝常態現金股利 ÷（要求殖利率 ±0.5 個百分點）：有推估股利者用推估中值（第一金用下限）；國泰、富邦推估股利含一次性 FVOCI 處分利得、凱基、台新新光、國票、合庫無配發指引，這六家改用去年現金股利，偏保守、區間可能低估（合庫另有股票股利 0.25 元未計）。<strong>全貌淨值錨</strong>＝全貌 BVPS（扣 AC、扣商譽／無形資產、加 CSM）× 倍數帶（預設 1.2–1.6 倍：CSM 全額加回已是上限，倍數不宜再高）；台新新光、玉山商譽全扣後全貌淨值過低（6.58、12.71 元），此錨不適用、改用兩錨，且兩家的歷史錨建立在商譽撐起的帳面淨值上、區間被墊高，現價看似在區間下緣也不等於便宜——全貌 P/B 台新新光 4.66 倍、玉山 2.90 倍才是警訊。合庫全貌 BVPS 未加 CSM（尚未核實），全貌錨偏低。</p><p class="sub"><strong>綜合區間</strong>＝三錨低點的中位數 ～ 三錨高點的中位數（一把尺離群時不被它綁架；華南、中信、元大的全貌錨遠低於現價，就是「帳面貴、全貌更貴」的訊號，逐家錨點見下表）。要提醒的是：歷史與股利兩錨本身含市場定價，現價落在區間內只代表「不貴於市場過去願意付的價」，不代表便宜；真正的便宜要三錨同向偏低（如凱基、國票）。拉動上方滑桿可改假設：要求殖利率越高、股利錨越低；全貌倍數越高、淨值錨越高。相對位置判讀，非買賣建議。</p>
+<div class="tblwrap"><table id="prTable"></table></div>
+</details>
+</div>
+<details class="acc" id="stocklist-acc"><summary><span>31 檔清單（可排序）<small>金控 13＋銀行 9＋保險 5＋證券其他 4；點一檔看說明</small></span></summary><div class="acc-body"><section>
+<details class="note-acc"><summary>說明：EPS 為 2026 前三季累計</summary><p class="sub">EPS 為 2026 前三季累計；殖利率為 2025 年度現金股利 ÷ 封關價（只算現金，股票股利另見字卡）；五年位階為 P/B 五年區間位置（2022–2026 月底，* 為分布百分位、口徑不同），位階低不必然代表相對歷史便宜。金控本益比沿用本報告口徑、非金控為證交所 TTM，不可直接混比；金控封關漲跌尚未核實。點欄位標題排序。</p></details>
 <div class="stk-head">
 <button type="button" data-k="name">股票 ↕</button>
 <button type="button" data-k="price">股價 ↕</button>
@@ -249,15 +406,16 @@ section,.burger{scroll-margin-top:76px}
 <button type="button" data-k="score">評分／判讀</button>
 </div>
 <div id="stkBox"></div>
-<p class="sub" style="margin-top:10px">評分：金控用本報告綜合評分（越高越便宜，方法見全貌淨值分頁股價位階章；台新新光 75* 未含商譽減損風險須打折）；非金控給位階判讀（低檔／中段／高檔）。來源：證交所 2026-12-31 個股日本益比、殖利率及股價淨值比 CSV；HiStock 金融保險類股（漲跌、股利拆分）；P/B 五年區間經台股盤後站彙整證交所月底值（查閱 2027-01-01）。</p>
+<details class="note-acc"><summary>說明：評分與資料來源</summary><p class="sub" style="margin-top:10px">評分：金控用本報告綜合評分（越高越便宜，方法見明細展開的全貌淨值股價位階章；台新新光 75* 未含商譽減損風險須打折）；非金控給位階判讀（低檔／中段／高檔）。來源：證交所 2026-12-31 個股日本益比、殖利率及股價淨值比 CSV；HiStock 金融保險類股（漲跌、股利拆分）；P/B 五年區間經台股盤後站彙整證交所月底值（查閱 2027-01-01）。</p></details>
+</section></div></details>
 </section></div><div class="panel" id="panel-t2"><section id="companies">
 <h2>一家一家看：13 家漢堡式分層拆解</h2>
-<p class="sub">依綜合評分排序（越高越便宜；台新新光評分未含商譽減損風險，須打折看）。每家分三層加底層判讀：<strong>第一層全貌淨值</strong>（存量）＝帳面 BVPS − AC 未認列稅後每股 − 無形資產／商譽每股 + 稅後 CSM 每股，全貌 P/B＝2026-12-31 封關價 ÷ 全貌 BVPS；<strong>第二層真實損益逐項</strong>（2026 前三季流量）每一項都列，股票處分進保留盈餘僅並列揭露、不可重複加總；<strong>第三層 2027 股利前瞻</strong>（2026 年度盈餘分派）＝2026 前 11 月自結配發基礎（壽險型為淨利＋FVOCI 股票處分每股、其餘為 EPS）× 公司法說配發率指引的機械推估，<strong>非預測、未含 12 月、下限性質</strong>，推估殖利率＝推估股利 ÷ 2026-12-31 封關股價，無數字指引者標未推估、不算殖利率，實際金額待 2027 年董事會與金管會壽險上繳審核；<strong>底層一句判讀</strong>。AC 每股富邦為財報附註查證值，其餘 12 家為推估（區間見各卡，方法見<a href="#acestimate">專章二</a>）；稅率假設 20%。紅字為正、綠字為負。13 家看完後，<a href="#overview">列表總表</a>與<a href="#analysis">分析文章</a>在後面。</p>
+<p class="sub">依綜合評分排序（越高越便宜；台新新光未含商譽風險須打折）。點任一張卡展開三層拆解：全貌淨值、真實損益、股利前瞻。</p><details class="howto"><summary>怎麼讀這張卡（口徑，先看再展開）</summary><p>依綜合評分排序（越高越便宜；台新新光評分未含商譽減損風險，須打折看）。每家分三層加底層判讀：<strong>第一層全貌淨值</strong>（存量）＝帳面 BVPS − AC 未認列稅後每股 − 無形資產／商譽每股 + 稅後 CSM 每股，全貌 P/B＝2026-12-31 封關價 ÷ 全貌 BVPS；<strong>第二層真實損益逐項</strong>（2026 前三季流量）每一項都列，股票處分進保留盈餘僅並列揭露、不可重複加總；<strong>第三層 2027 股利前瞻</strong>（2026 年度盈餘分派）＝2026 前 11 月自結配發基礎（壽險型為淨利＋FVOCI 股票處分每股、其餘為 EPS）× 公司法說配發率指引的機械推估，<strong>非預測、未含 12 月、下限性質</strong>，推估殖利率＝推估股利 ÷ 2026-12-31 封關股價，無數字指引者標未推估、不算殖利率，實際金額待 2027 年董事會與金管會壽險上繳審核；<strong>底層一句判讀</strong>。AC 每股富邦為財報附註查證值，其餘 12 家為推估（區間見各卡，方法見<a href="#acestimate">專章二</a>）；稅率假設 20%。紅字為正、綠字為負。13 家看完後，<a href="#overview">列表總表</a>與<a href="#analysis">分析文章</a>在後面。</p></details>
 <nav class="toc" aria-label="各家快速跳轉"><a href="#co-2883">凱基金</a><a href="#co-2887">台新新光金</a><a href="#co-2882">國泰金</a><a href="#co-2889">國票金</a><a href="#co-5880">合庫金</a><a href="#co-2891">中信金</a><a href="#co-2890">永豐金</a><a href="#co-2881">富邦金</a><a href="#co-2886">兆豐金</a><a href="#co-2892">第一金</a><a href="#co-2884">玉山金</a><a href="#co-2885">元大金</a><a href="#co-2880">華南金</a></nav>
-<div class="burgers"><article class="burger" id="co-2883">
-<header class="b-top"><div class="b-name"><h3>凱基金 <small>2883 · 證券型†</small></h3><span class="pill p-good">真便宜</span></div>
+<div class="burgers"><details class="burger" id="co-2883">
+<summary class="b-top"><div class="b-name"><h3>凱基金 <small>2883 · 證券型†</small></h3><span class="pill p-good">真便宜</span></div>
 <div class="b-headnums"><div><b>27.85</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>78</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.59% · P/B 五年位階 26.1%</p></header>
+<p class="b-meta">現金殖利率 3.59% · P/B 五年位階 26.1%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.03 倍</small></span><b>27.11</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −8.16–13.18 元</small></span><b class="neg">−10.67</b></div>
@@ -281,10 +439,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>無數字指引、未推估，勿以 30% 情境試算當預期值。金管會 12/17 表示壽險 OCI 賣股利得可納入配息財源，但須檢驗 TIS 資本與獲利品質、個案審酌，壽險上繳須經金管會審核；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>扣 AC 後被 CSM 幾乎完全補回，全貌 P/B 約 1.01 倍與帳面相同，便宜是真的；前提是 AC 折價不超推估上緣、CSM 如期釋放，保險財務 OCI 尚未核實是主要未知。</footer>
-</article><article class="burger" id="co-2887">
-<header class="b-top"><div class="b-name"><h3>台新新光金 <small>2887 · 壽險型</small></h3><span class="pill p-bad">假便宜</span></div>
+</details><details class="burger" id="co-2887">
+<summary class="b-top"><div class="b-name"><h3>台新新光金 <small>2887 · 壽險型</small></h3><span class="pill p-bad">假便宜</span></div>
 <div class="b-headnums"><div><b>30.65</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>75</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.26% · P/B 五年位階 42.3%</p></header>
+<p class="b-meta">現金殖利率 3.26% · P/B 五年位階 42.3%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.17 倍</small></span><b>26.17</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −1.43–3.71 元</small></span><b class="neg">−2.28</b></div>
@@ -308,10 +466,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>無數字指引、未推估；合併後首年配發政策未明。金管會 12/17 表示壽險 OCI 賣股利得可納入配息財源，但須檢驗 TIS 資本與獲利品質、個案審酌，壽險上繳須經金管會審核；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>無形資產每股 26.82 元大於帳面 BVPS，商譽撐起淨值；全貌 P/B 4.66 倍（寬鬆讀法仍 3.46 倍）、經濟 EPS 約 0.01 元，帳面 1.17 倍與評分 75 都要打折，商譽減損測試是關鍵。</footer>
-</article><article class="burger" id="co-2882">
-<header class="b-top"><div class="b-name"><h3>國泰金 <small>2882 · 壽險型</small></h3><span class="pill p-warn">合理</span></div>
+</details><details class="burger" id="co-2882">
+<summary class="b-top"><div class="b-name"><h3>國泰金 <small>2882 · 壽險型</small></h3><span class="pill p-warn">合理</span></div>
 <div class="b-headnums"><div><b>94.40</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>70</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.71% · P/B 五年位階 35.2%</p></header>
+<p class="b-meta">現金殖利率 3.71% · P/B 五年位階 35.2%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.32 倍</small></span><b>71.40</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −29.44–42.33 元</small></span><b class="neg">−35.89</b></div>
@@ -335,10 +493,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>區間寬、僅供參考：配發率是歷史參考而非公司承諾。金管會 12/17 表示壽險 OCI 賣股利得可納入配息財源，但須檢驗 TIS 資本與獲利品質、個案審酌，壽險上繳須經金管會審核；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>AC 扣減大致被 CSM 抵銷，全貌 P/B 約 1.47 倍高於帳面 1.32 倍，屬合理而非便宜；CSM 與新契約 CSM 雙居冠是支撐，AC 尾巴未揭露是代價。</footer>
-</article><article class="burger" id="co-2889">
-<header class="b-top"><div class="b-name"><h3>國票金 <small>2889 · 證券型</small></h3><span class="pill p-good">真便宜（有條件）</span></div>
+</details><details class="burger" id="co-2889">
+<summary class="b-top"><div class="b-name"><h3>國票金 <small>2889 · 證券型</small></h3><span class="pill p-good">真便宜（有條件）</span></div>
 <div class="b-headnums"><div><b>13.50</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>68</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.70% · P/B 五年位階 22.5%</p></header>
+<p class="b-meta">現金殖利率 3.70% · P/B 五年位階 22.5%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.07 倍</small></span><b>12.66</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估</small></span><b class="neg">−約 0.02</b></div>
@@ -362,10 +520,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>唯一公司主動示警配發率難維持者，未推估；去年約九成配發不可外推。機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>幾乎無 AC 隱藏損失，全貌 P/B 1.07 倍與帳面相同、透明度最高；但配發約九成難維持、規模小、無控股銀行，便宜反映結構而非錯價。</footer>
-</article><article class="burger" id="co-5880">
-<header class="b-top"><div class="b-name"><h3>合庫金 <small>5880 · 銀行型</small></h3><span class="pill p-warn">合理偏低</span></div>
+</details><details class="burger" id="co-5880">
+<summary class="b-top"><div class="b-name"><h3>合庫金 <small>5880 · 銀行型</small></h3><span class="pill p-warn">合理偏低</span></div>
 <div class="b-headnums"><div><b>24.15</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>62</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.31% · P/B 五年位階 分布第 14 百分位*</p></header>
+<p class="b-meta">現金殖利率 3.31% · P/B 五年位階 分布第 14 百分位*</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.32 倍</small></span><b>18.27</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −0.80–2.00 元</small></span><b class="neg">−1.40</b></div>
@@ -389,10 +547,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>無數字指引、未推估。機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>全貌 P/B 約 1.46 倍（CSM 尚未核實、未加回，為上限）；帳面估值接近真實估值，但經濟 EPS −0.21 元，利率成本未進帳面 EPS。</footer>
-</article><article class="burger" id="co-2891">
-<header class="b-top"><div class="b-name"><h3>中信金 <small>2891 · 銀行型†</small></h3><span class="pill p-warn">貴得有 CSM 支撐</span></div>
+</details><details class="burger" id="co-2891">
+<summary class="b-top"><div class="b-name"><h3>中信金 <small>2891 · 銀行型†</small></h3><span class="pill p-warn">貴得有 CSM 支撐</span></div>
 <div class="b-headnums"><div><b>57.90</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>58</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 4.32% · P/B 五年位階 36.8%</p></header>
+<p class="b-meta">現金殖利率 4.32% · P/B 五年位階 36.8%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.63 倍</small></span><b>35.55</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −5.87–10.90 元</small></span><b class="neg">−8.38</b></div>
@@ -416,10 +574,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>口徑矛盾、待確認：EPS 口徑僅算到 2.24–2.42 元，低於公司「可超越 2.5 元」，基礎很可能含 FVOCI 處分，確認前勿當定案。金管會 12/17 表示壽險 OCI 賣股利得可納入配息財源，但須檢驗 TIS 資本與獲利品質、個案審酌，壽險上繳須經金管會審核；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>全貌 P/B 約 1.79 倍，市場已為 CSM 與股票未實現付費；銀行貢獻高、殖利率 4.32% 居冠，貴得有理由。</footer>
-</article><article class="burger" id="co-2890">
-<header class="b-top"><div class="b-name"><h3>永豐金 <small>2890 · 銀行型</small></h3><span class="pill p-warn">偏貴</span></div>
+</details><details class="burger" id="co-2890">
+<summary class="b-top"><div class="b-name"><h3>永豐金 <small>2890 · 銀行型</small></h3><span class="pill p-warn">偏貴</span></div>
 <div class="b-headnums"><div><b>32.60</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>57</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.37% · P/B 五年位階 40.6%</p></header>
+<p class="b-meta">現金殖利率 3.37% · P/B 五年位階 40.6%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.72 倍</small></span><b>18.95</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −0.10–0.68 元</small></span><b class="neg">−0.39</b></div>
@@ -443,10 +601,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>全貌 P/B 約 1.84 倍，靠證券循環與高 ROE 支撐；真實損益接近帳面、品質不差，景氣反轉時緩衝較薄。</footer>
-</article><article class="burger" id="co-2881">
-<header class="b-top"><div class="b-name"><h3>富邦金 <small>2881 · 壽險型</small></h3><span class="pill p-warn">貴得有 CSM 支撐</span></div>
+</details><details class="burger" id="co-2881">
+<summary class="b-top"><div class="b-name"><h3>富邦金 <small>2881 · 壽險型</small></h3><span class="pill p-warn">貴得有 CSM 支撐</span></div>
 <div class="b-headnums"><div><b>127.00</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>52</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.35% · P/B 五年位階 50.0%</p></header>
+<p class="b-meta">現金殖利率 3.35% · P/B 五年位階 50.0%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.43 倍</small></span><b>88.90</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>財報附註查證值（稅前未認列 7,695 億）</small></span><b class="neg">−43.95</b></div>
@@ -470,10 +628,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>FVOCI 處分計入後基礎跳升，推估遠高於去年；能否全數上繳仍看審核。金管會 12/17 表示壽險 OCI 賣股利得可納入配息財源，但須檢驗 TIS 資本與獲利品質、個案審酌，壽險上繳須經金管會審核；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>AC 為查證值、最可信：扣 AC 後 P/B 2.83 倍、加 CSM 後全貌 1.89 倍；經濟 EPS 7.23 元最接近帳面，壽險群獲利品質最好，但價格已反映 CSM。</footer>
-</article><article class="burger" id="co-2886">
-<header class="b-top"><div class="b-name"><h3>兆豐金 <small>2886 · 銀行型</small></h3><span class="pill p-good">合理</span></div>
+</details><details class="burger" id="co-2886">
+<summary class="b-top"><div class="b-name"><h3>兆豐金 <small>2886 · 銀行型</small></h3><span class="pill p-good">合理</span></div>
 <div class="b-headnums"><div><b>43.15</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>50</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 4.06% · P/B 五年位階 30.8%</p></header>
+<p class="b-meta">現金殖利率 4.06% · P/B 五年位階 30.8%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.57 倍</small></span><b>27.53</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −0.19–0.77 元</small></span><b class="neg">−0.48</b></div>
@@ -497,10 +655,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>指引為媒體轉述、非公司正式數字；機械推估未含 12 月，低於法人含 12 月的估計。機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>AC 調整僅推升 P/B 至約 1.60 倍，殖利率 4.06%、經濟 EPS 1.54 元最接近帳面，銀行型中品質最好。</footer>
-</article><article class="burger" id="co-2892">
-<header class="b-top"><div class="b-name"><h3>第一金 <small>2892 · 銀行型</small></h3><span class="pill p-bad">偏貴</span></div>
+</details><details class="burger" id="co-2892">
+<summary class="b-top"><div class="b-name"><h3>第一金 <small>2892 · 銀行型</small></h3><span class="pill p-bad">偏貴</span></div>
 <div class="b-headnums"><div><b>32.40</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>42</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 4.01% · P/B 五年位階 22.5%</p></header>
+<p class="b-meta">現金殖利率 4.01% · P/B 五年位階 22.5%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.51 倍</small></span><b>21.50</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −1.54–2.00 元</small></span><b class="neg">−1.60</b></div>
@@ -524,10 +682,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>僅有下限指引，推估為下限而非區間中點。機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>全貌 P/B 約 1.63 倍不低，經濟 EPS −0.67 元為負；低五年位階是區間上緣被高點拉高的假象，絕對水準並不便宜。</footer>
-</article><article class="burger" id="co-2884">
-<header class="b-top"><div class="b-name"><h3>玉山金 <small>2884 · 銀行型†</small></h3><span class="pill p-bad">假便宜</span></div>
+</details><details class="burger" id="co-2884">
+<summary class="b-top"><div class="b-name"><h3>玉山金 <small>2884 · 銀行型†</small></h3><span class="pill p-bad">假便宜</span></div>
 <div class="b-headnums"><div><b>36.90</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>38</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.79% · P/B 五年位階 20.8%</p></header>
+<p class="b-meta">現金殖利率 3.79% · P/B 五年位階 20.8%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.87 倍</small></span><b>19.69</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −0.67–2.24 元</small></span><b class="neg">−1.35</b></div>
@@ -551,10 +709,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>併三商美邦商譽使全貌 P/B 升至約 2.90 倍（寬鬆 2.63 倍），CSM 補不回無形資產；帳面 1.87 倍已不便宜，須證明商譽不減損。</footer>
-</article><article class="burger" id="co-2885">
-<header class="b-top"><div class="b-name"><h3>元大金 <small>2885 · 證券型</small></h3><span class="pill p-bad">偏貴</span></div>
+</details><details class="burger" id="co-2885">
+<summary class="b-top"><div class="b-name"><h3>元大金 <small>2885 · 證券型</small></h3><span class="pill p-bad">偏貴</span></div>
 <div class="b-headnums"><div><b>58.20</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>36</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.09% · P/B 五年位階 分布第 89 百分位*</p></header>
+<p class="b-meta">現金殖利率 3.09% · P/B 五年位階 分布第 89 百分位*</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.98 倍</small></span><b>29.45</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −0.87–2.01 元</small></span><b class="neg">−1.44</b></div>
@@ -578,10 +736,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>公司傾向接近 60%，區間上緣較接近公司意向，但仍非承諾。機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>全貌 P/B 約 2.04 倍，靠證券景氣高點的 ROE 支撐；AC 槓桿低是優點，成交量退潮是主要風險。</footer>
-</article><article class="burger" id="co-2880">
-<header class="b-top"><div class="b-name"><h3>華南金 <small>2880 · 銀行型</small></h3><span class="pill p-bad">偏貴</span></div>
+</details><details class="burger" id="co-2880">
+<summary class="b-top"><div class="b-name"><h3>華南金 <small>2880 · 銀行型</small></h3><span class="pill p-bad">偏貴</span></div>
 <div class="b-headnums"><div><b>35.45</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>32</b><span>綜合評分<br>越高越便宜</span></div></div>
-<p class="b-meta">現金殖利率 3.81% · P/B 五年位階 36.6%</p></header>
+<p class="b-meta">現金殖利率 3.81% · P/B 五年位階 36.6%</p><p class="b-open-hint">點開看三層拆解 ▾</p></summary>
 <div class="b-layer"><h4>第一層 · 全貌淨值拆解（存量，2026-09-30，每股元）</h4>
 <div class="b-row"><span>帳面 BVPS<small>普通股口徑；帳面 P/B 1.98 倍</small></span><b>17.93</b></div>
 <div class="b-row"><span>− AC 未認列損失（稅後）<small>推估中間值；區間 −1.22–2.93 元</small></span><b class="neg">−1.95</b></div>
@@ -605,14 +763,217 @@ section,.burger{scroll-margin-top:76px}
 <p class="b-note"><strong>警訊：</strong>機械推估未含 12 月，低於法人估計 1.6–1.7 元。機械推估非預測，以前 11 月自結為基準、未含 12 月，為下限性質；實際金額待 2027 年董事會決議。</p>
 </div>
 <footer class="b-bottom"><strong>判讀：</strong>無 CSM 抵銷、AC 槓桿最高，全貌 P/B 約 2.23 倍為銀行型最貴；ROE 撐不起 1.98 倍帳面 P/B。</footer>
-</article></div>
-<p class="sub" style="margin-top:12px">口徑提醒：完整口徑真實 EPS 含股票評價與保險財務 OCI，壽險型因此遠高於帳面 EPS，但評價獲利不可年化、股市反轉會吐回；壓力口徑經濟 EPS 扣債券＋AC、加保險抵銷、排除股票評價，兩種口徑不可混用（見<a href="#realpl">專章三</a>）。CSM 全數加回是上限參考、不是現值；AC 持有到期損失會收斂。查不到的標「尚未核實」，不編造。股利前瞻同理：機械推估非預測、以前 11 月自結為基準未含 12 月（下限性質），壽險 OCI 賣股利得納入配息財源須經金管會檢驗 TIS 資本與獲利品質、個案審酌；報告其他章節的殖利率仍用 2025 年度股利，與第三層推估殖利率口徑不同、不可混用。</p>
-</section></div><div class="panel" id="panel-t3"><section id="truepnl">
+</details></div>
+<details class="note-acc"><summary>說明：口徑提醒</summary><p class="sub" style="margin-top:12px">口徑提醒：完整口徑真實 EPS 含股票評價與保險財務 OCI，壽險型因此遠高於帳面 EPS，但評價獲利不可年化、股市反轉會吐回；壓力口徑經濟 EPS 扣債券＋AC、加保險抵銷、排除股票評價，兩種口徑不可混用（見<a href="#realpl">專章三</a>）。CSM 全數加回是上限參考、不是現值；AC 持有到期損失會收斂。查不到的標「尚未核實」，不編造。股利前瞻同理：機械推估非預測、以前 11 月自結為基準未含 12 月（下限性質），壽險 OCI 賣股利得納入配息財源須經金管會檢驗 TIS 資本與獲利品質、個案審酌；報告其他章節的殖利率仍用 2025 年度股利，與第三層推估殖利率口徑不同、不可混用。</p></details>
+</section></div><div class="panel" id="panel-t6"><section id="bank">
+<h2>銀行專區：先看獲利排名</h2>
+<p class="sub">13 家金控旗下銀行 2026 年前三季稅後淨利（金控自結子公司數，億元；右側為年增率）。排名看完，下方再看各家 NIM、財管、存放比、逾放與 LCR。</p>
+<p class="verdict">中信銀 495 億居冠、國泰世華 392 億次之，北富銀年增 28% 追上來；公股以兆豐 248 億最高。成長最快是新光銀 +87%（基期低、合併前衝刺）與元大銀 +45%，凱基銀 53 億墊底、銀行在凱基金只是配角。</p>
+<div class="rank-row"><span class="rn2">中信銀<small>中信金</small></span><span class="bar"><i style="width:100.0%"></i></span><b>495.25 億 <small>+18%</small></b></div>
+<div class="rank-row"><span class="rn2">國泰世華<small>國泰金</small></span><span class="bar"><i style="width:79.1%"></i></span><b>391.7 億 <small>+13%</small></b></div>
+<div class="rank-row"><span class="rn2">台北富邦銀<small>富邦金</small></span><span class="bar"><i style="width:75.1%"></i></span><b>372 億 <small>+28%</small></b></div>
+<div class="rank-row"><span class="rn2">玉山銀<small>玉山金</small></span><span class="bar"><i style="width:56.4%"></i></span><b>279.5 億 <small>+11%</small></b></div>
+<div class="rank-row"><span class="rn2">兆豐銀<small>兆豐金</small></span><span class="bar"><i style="width:50.1%"></i></span><b>248.18 億 <small>約+6%</small></b></div>
+<div class="rank-row"><span class="rn2">第一銀<small>第一金</small></span><span class="bar"><i style="width:46.9%"></i></span><b>232.2 億 <small>+13%</small></b></div>
+<div class="rank-row"><span class="rn2">華南銀<small>華南金</small></span><span class="bar"><i style="width:42.4%"></i></span><b>209.9 億 <small>+13%</small></b></div>
+<div class="rank-row"><span class="rn2">台新銀<small>台新新光金</small></span><span class="bar"><i style="width:39.1%"></i></span><b>193.4 億 <small>+25%</small></b></div>
+<div class="rank-row"><span class="rn2">永豐銀<small>永豐金</small></span><span class="bar"><i style="width:38.3%"></i></span><b>189.73 億 <small>+18%</small></b></div>
+<div class="rank-row"><span class="rn2">合庫銀<small>合庫金</small></span><span class="bar"><i style="width:36.3%"></i></span><b>179.84 億 <small>+12%</small></b></div>
+<div class="rank-row"><span class="rn2">元大銀<small>元大金</small></span><span class="bar"><i style="width:24.6%"></i></span><b>121.64 億 <small>+45%</small></b></div>
+<div class="rank-row"><span class="rn2">新光銀<small>台新新光金</small></span><span class="bar"><i style="width:15.2%"></i></span><b>75.5 億 <small>+87%</small></b></div>
+<div class="rank-row"><span class="rn2">凱基銀<small>凱基金</small></span><span class="bar"><i style="width:10.6%"></i></span><b>52.69 億 <small>年增未揭露</small></b></div>
+<details class="note-acc"><summary>說明：銀行獲利口徑</summary><p class="sub" style="margin-top:10px">口徑：各金控 2026 年 9 月自結公告之銀行子公司稅後淨利（永豐明示個體自結，其餘未逐家明示個體／合併，口徑未必完全一致）；凱基銀淨利年增率未揭露（提存前淨利年增約 14–15%，兩來源不一致）。國票金無控股銀行，不列入。來源：各金控自結與法說彙整（2026-10）。</p></details>
+<h3>各銀行經營指標與 LCR（2026-09-30）</h3>
+<p class="sub">依獲利排名排序。NIM、財管手收為前三季法說揭露；存放比、逾放比、備抵覆蓋率為 9 月底；LCR 為央行逐家公布值（見下）。</p>
+<div class="tblwrap"><table id="bankTable">
+<caption>銀行子公司關鍵指標（依獲利排名）</caption>
+<thead><tr><th>銀行</th><th>NIM 淨利差（%）</th><th>財管手收（億元）</th><th>財管年增</th><th>存放比（%）</th><th>逾放比（%）</th><th>備抵覆蓋率（%）</th><th>LCR（%，9/30 央行）</th></tr></thead>
+<tbody></tbody></table></div>
+<details class="note-acc"><summary>說明：LCR 逐家最新值已公布</summary><p class="sub" style="margin-top:10px"><strong>LCR 逐家最新值已公布：</strong>中央銀行《本國銀行營運績效季報》2026-12-24 發布 2026-09-30 逐家 LCR（表 7），上表即該數字，不必再等 6 月或法說揭露。法定下限 100%，13 家全數達標：中信銀 134.46% 最高、新光銀 130.83%、凱基銀 130.41% 次之；公股明顯較吃緊——華南銀 112.37%、第一銀 113.48%、兆豐銀 113.96%、合庫銀 115.68%，八大行庫平均 112.38%，年關前高息爭存款就是這個壓力。國泰世華 117.22% 為大型民營中最低。注意平均數有兩種口徑不可混用：金管會公布全體平均 120.61%（9 月底），央行季報同業平均 127.27%（採 winsorised mean 計算），差異原因未查證。來源：<a href="https://www.cbc.gov.tw/tw/cp-722-197402-63280-1.html">央行本國銀行營運績效季報</a>、金管會 2026-11-17 說明。</p></details>
+
+<h3>FVOCI / AC / OCI 是什麼？為什麼重要</h3>
+<details class="note-acc"><summary>名詞說明：FVOCI／AC／OCI</summary><dl class="defs">
+<dt>FVOCI（透過其他綜合損益按公允價值衡量）</dt>
+<dd>債券部位按市價評價，漲跌不進當期損益、進 OCI（其他綜合損益）直接影響淨值；賣出時債券的累計損益會重分類回損益。股票若指定 FVOCI，處分利益永遠不進損益、直接進保留盈餘——這就是壽險金控 EPS 與「加計 FVOCI 處分」數字差距巨大的原因。看淨值波動與可分配盈餘，FVOCI 是主戰場。</dd>
+<dt>AC（按攤銷後成本衡量）</dt>
+<dd>打算持有到期的債券，不按市價評價，利率上升造成的帳面虧損不會出現在財報上（除非出售或減損）。AC 佔比高，淨值看起來穩定，但隱含未實現損失被「藏」起來，流動性調度時若被迫出售就會實現。壽險 AC 佔比（2026 上半年）：凱基人壽約 55%、富邦人壽 47%、台灣人壽 44–45%、國泰人壽 40%（FVOCI 53%）。</dd>
+<dt>OCI（其他綜合損益）</dt>
+<dd>FVOCI 債券評價等未進損益的淨值變動。債券 OCI 為負代表債券部位有未實現虧損壓在淨值上，殖利率回落時會回沖。要分清「累計未實現」（存量）與「前三季流量」：金控合併口徑（9/30）玉山 FVOCI 8,429.66 億元／AC 9,940 億元，債券 OCI 前三季流量 −200.88 億元（非累計）；兆豐 8,789.09／3,561.32，流量 −88.12 億元；合庫 5,641.65／8,041.06，流量 −118.57 億元；第一 4,725.92／10,257.08，累計債券未實現 −169.61 億元。13 家完整拆解見第 3 章。</dd>
+</dl><div class="note">銀行層級的 FVOCI／AC 部位已於第 3 章列出查得者（央行資產負債表與財報附註）；AC 公允價值僅第一銀、凱基銀查得，其餘銀行<strong>尚未核實</strong>，不以金控合併數字冒充銀行數字。</div></details>
+</section><section id="securities">
+<h2>證券獲利結構（對照組）</h2>
+<p class="sub">證券子公司 2026 年前三季稅後淨利。台股日均量約 1.24 兆元，經紀與自營同步大增——這是景氣財，量縮時回落也最快。</p>
+<div id="secBars"></div>
+<details class="note-acc"><summary>說明：證券市占與獲利占比</summary><p class="sub" style="margin-top:10px">元大證券市占約 16.5% 居冠、凱基證券約 11% 且承銷第一、台新證券承銷市占 18.2%。證券佔金控獲利比重：元大約 68%、凱基約 62%、國票約 53%（持股調整口徑）——這三家的獲利與台股成交量連動最深，估值時應以穿越景氣的平均獲利看待，不宜用 2026 年的數字直接外推。國票證券為前 11 月數字（34.11 億元），其餘為前三季。</p></details>
+</section></div><div class="panel" id="panel-t7"><section id="life-rank">
+<h2>壽險專區：先看獲利排名</h2>
+<p class="sub">主要壽險 2026 年前三季稅後淨利（億元）。排名看完，下方依序是資金分類拆分（AC／FVOCI／FVTPL）、資金全貌、CSM 與資本指標。第一金人壽前三季淨利尚未核實，未列入。</p>
+<p class="verdict">富邦人壽 659 億、國泰人壽 602 億雙雄領先，南山 432 億、新光 322 億第二梯隊，其餘都在 150 億以下——壽險獲利高度集中在前四家。但獲利排名不等於穩健排名：錢放在哪個會計分類，決定下一次利率或股市反轉時 EPS 與淨值誰先痛，看下一張拆分圖。</p>
+<div class="rank-row"><span class="rn2">富邦人壽<small>富邦金</small></span><span class="bar"><i style="width:100.0%"></i></span><b>658.6 億</b></div>
+<div class="rank-row"><span class="rn2">國泰人壽<small>國泰金</small></span><span class="bar"><i style="width:91.3%"></i></span><b>601.6 億</b></div>
+<div class="rank-row"><span class="rn2">南山人壽<small>非金控</small></span><span class="bar"><i style="width:65.6%"></i></span><b>431.8 億</b></div>
+<div class="rank-row"><span class="rn2">新光人壽<small>台新新光金</small></span><span class="bar"><i style="width:49.0%"></i></span><b>322.4 億</b></div>
+<div class="rank-row"><span class="rn2">台灣人壽<small>中信金</small></span><span class="bar"><i style="width:22.7%"></i></span><b>149.2 億</b></div>
+<div class="rank-row"><span class="rn2">凱基人壽<small>凱基金</small></span><span class="bar"><i style="width:20.4%"></i></span><b>134.5 億</b></div>
+<div class="rank-row"><span class="rn2">全球人壽<small>非金控</small></span><span class="bar"><i style="width:19.7%"></i></span><b>129.7 億</b></div>
+<div class="rank-row"><span class="rn2">玉山人壽<small>玉山金</small></span><span class="bar"><i style="width:8.7%"></i></span><b>57 億</b></div>
+<div class="rank-row"><span class="rn2">元大人壽<small>元大金</small></span><span class="bar"><i style="width:4.2%"></i></span><b>27.5 億</b></div>
+<div class="rank-row"><span class="rn2">合庫人壽<small>合庫金 51%</small></span><span class="bar"><i style="width:2.0%"></i></span><b>12.95 億</b></div>
+<p class="sub" style="margin-top:10px">來源：各金控 2026Q3 法說與 Q3 財報彙整（富邦 658.6–659.4 億口徑差，取 658.6）。IFRS 17 下壽險淨利含 CSM 釋放與投資評價，單季波動大，不可直接年化。</p>
+</section>
+<section id="life-split">
+<h2>錢放在哪：AC／FVOCI／FVTPL 三分拆解</h2>
+<p class="sub">六大壽險金融資產依會計分類（2026-06-30 上半年財報資產負債表；占比分母為 AC＋FVOCI＋FVTPL 三科目合計之計算值，非總資產——總資產另含放款、不動產等）。依 AC 占比由高到低排。</p>
+<div class="legend"><span><i style="background:#0b3b5e"></i>AC：債券持有到期、不看市價，漲跌不進損益也不進淨值（隱藏）</span><span><i style="background:#0f8a6d"></i>FVOCI：股票＋債券按市價，漲跌進 OCI／淨值、不進 EPS</span><span><i style="background:#9a5b00"></i>FVTPL：按市價且直接進損益，衝 EPS</span></div>
+<div class="stack-row"><span class="rn2">南山人壽<small>非金控</small></span><span class="stack" role="img" aria-label="南山人壽 AC 68.0%、FVOCI 26.2%、FVTPL 5.8%"><i class="seg-ac" style="width:68.0%">AC 68.0%</i><i class="seg-fvoci" style="width:26.2%">FVOCI 26.2%</i><i class="seg-fvtpl" style="width:5.8%">5.8%</i></span></div>
+<div class="stack-row"><span class="rn2">凱基人壽<small>凱基金</small></span><span class="stack" role="img" aria-label="凱基人壽 AC 55.3%、FVOCI 38.8%、FVTPL 5.8%"><i class="seg-ac" style="width:55.3%">AC 55.3%</i><i class="seg-fvoci" style="width:38.8%">FVOCI 38.8%</i><i class="seg-fvtpl" style="width:5.8%">5.8%</i></span></div>
+<div class="stack-row"><span class="rn2">富邦人壽<small>富邦金</small></span><span class="stack" role="img" aria-label="富邦人壽 AC 46.8%、FVOCI 42.7%、FVTPL 10.6%"><i class="seg-ac" style="width:46.8%">AC 46.8%</i><i class="seg-fvoci" style="width:42.7%">FVOCI 42.7%</i><i class="seg-fvtpl" style="width:10.6%">10.6%</i></span></div>
+<div class="stack-row"><span class="rn2">台灣人壽<small>中信金</small></span><span class="stack" role="img" aria-label="台灣人壽 AC 44.1%、FVOCI 47.2%、FVTPL 8.7%"><i class="seg-ac" style="width:44.1%">AC 44.1%</i><i class="seg-fvoci" style="width:47.2%">FVOCI 47.2%</i><i class="seg-fvtpl" style="width:8.7%">8.7%</i></span></div>
+<div class="stack-row"><span class="rn2">國泰人壽<small>國泰金</small></span><span class="stack" role="img" aria-label="國泰人壽 AC 39.9%、FVOCI 53.0%、FVTPL 7.1%"><i class="seg-ac" style="width:39.9%">AC 39.9%</i><i class="seg-fvoci" style="width:53.0%">FVOCI 53.0%</i><i class="seg-fvtpl" style="width:7.1%">7.1%</i></span></div>
+<div class="stack-row"><span class="rn2">新光人壽<small>台新新光金</small></span><span class="stack" role="img" aria-label="新光人壽 AC 37.0%、FVOCI 61.0%、FVTPL 2.0%"><i class="seg-ac" style="width:37.0%">AC 37.0%</i><i class="seg-fvoci" style="width:61.0%">FVOCI 61.0%</i><i class="seg-fvtpl" style="width:2.0%">2.0%</i></span></div>
+<div class="tblwrap" style="margin-top:14px"><table style="min-width:820px">
+<caption>六大壽險三分類金額（億元，2026-06-30；合併／個體口徑各異）</caption>
+<thead><tr><th>壽險（所屬）</th><th>AC 金額／占比</th><th>FVOCI 金額／占比</th><th>FVTPL 金額／占比</th><th>三科目合計</th><th>一句話</th></tr></thead>
+<tbody>
+<tr><td>南山人壽（非金控）</td><td>33,559／68.0%</td><td>12,936／26.2%</td><td>2,844／5.8%</td><td>49,339</td><td class="l">最保守，EPS 最穩、隱藏損失最大</td></tr>
+<tr><td>凱基人壽（凱基金）</td><td>12,387／55.3%</td><td>8,693／38.8%</td><td>1,309／5.8%</td><td>22,389</td><td class="l">偏保守，淨值波動小</td></tr>
+<tr><td>富邦人壽（富邦金）</td><td>22,975／46.8%</td><td>20,974／42.7%</td><td>5,185／10.6%</td><td>49,134</td><td class="l">FVTPL 最高，EPS 直接跟市場連動</td></tr>
+<tr><td>台灣人壽（中信金）</td><td>8,808／44.1%</td><td>9,412／47.2%</td><td>1,739／8.7%</td><td>19,960</td><td class="l">FVTPL 次高，EPS 敏感度偏高</td></tr>
+<tr><td>國泰人壽（國泰金）</td><td>26,705／39.9%</td><td>35,552／53.0%</td><td>4,757／7.1%</td><td>67,014</td><td class="l">FVOCI 為主，淨值波動大、EPS 平滑</td></tr>
+<tr><td>新光人壽（台新新光金）</td><td>10,392／37.0%</td><td>17,123／61.0%</td><td>549／2.0%</td><td>28,063</td><td class="l">FVOCI 最高、最透明，淨值最敏感</td></tr>
+</tbody></table></div>
+<details class="note-acc"><summary>說明：AC／FVOCI／FVTPL 怎麼讀</summary><p class="sub" style="margin-top:10px">怎麼讀：<strong>AC 幾乎全是債券</strong>（收取現金流量為目的），利率升多少都不痛在帳上，痛在未認列損失（見下方資金全貌）；<strong>FVOCI 是股票＋債券</strong>，市價波動全進淨值，其中股票賣掉的利益不進 EPS、直接進保留盈餘可拿來配息；<strong>FVTPL 是「其他會進 P&amp;L 的部位」</strong>（股票、債券、基金、衍生性商品），漲跌當期就衝 EPS。富邦另有 2026-09-30 數字：AC 23,091 億（46.5%）、FVOCI 21,707 億（43.7%）、FVTPL 4,853 億（9.8%），結構大致不變。來源：各壽險 2026 上半年財報／公開資訊觀測站資產負債表。</p></details>
+
+<h3>國內 vs 國外：債券池以國外為主</h3>
+<p>AC 與 FVOCI 各自的國內／國外債券拆分，財報附註與法說均未揭露、查不到，不用推測冒充。但投資組合層級的國內外總額有揭露，可以看出債券池的地理分布（口徑為總投資資產占比，期別各異）：</p>
+<div class="tblwrap"><table style="min-width:760px">
+<caption>投資組合地理分布（占總投資資產，法說口徑）</caption>
+<thead><tr><th>壽險</th><th>國外債券</th><th>國內債券</th><th>國外股票</th><th>期別</th></tr></thead>
+<tbody>
+<tr><td>國泰人壽</td><td>59.5%（46,850 億）</td><td>8.9%（6,970 億）</td><td>5.6%（4,400 億）</td><td>2026-09-30</td></tr>
+<tr><td>富邦人壽</td><td>50.0%</td><td>16.0%（8,730 億，6 月底）</td><td>7.7%</td><td>2026-09-30</td></tr>
+<tr><td>南山人壽</td><td>67.9%（35,442 億）</td><td>11.5%（6,018 億）</td><td>2.5%（1,292 億）</td><td>2026-06-30</td></tr>
+<tr><td>新光人壽</td><td>62.1%</td><td>13.9%</td><td>1.3%</td><td>2026-09-30</td></tr>
+<tr><td>凱基人壽</td><td>65.7%（15,671 億）</td><td>9.9%</td><td>4.2%（1,000 億）</td><td>2026-09-30</td></tr>
+<tr><td>台灣人壽</td><td>59.3%（約 12,732 億）</td><td>尚未核實</td><td>尚未核實（國內外股票合計 14.8%）</td><td>2026-09-30</td></tr>
+</tbody></table></div>
+<details class="note-acc"><summary>說明：國內外債券判讀</summary><p class="sub" style="margin-top:10px">判讀：六家國外債券占總投資 50–68%、國內債券只有 9–16%，所以 AC＋FVOCI 的債券池絕大部分是<strong>國外（以美元為主）債券</strong>——壽險對利率的敏感度，主要是對<strong>美債殖利率與台幣匯率</strong>的敏感度，台債利率影響相對小。國泰法說敏感度也印證：美債 +100bp 淨值比約 −0.2 個百分點、台債 +100bp 反而約 +0.3 個百分點（負債折現效果大於國內債券損失；另一來源作美債 +10bp 對應 −0.2pp，幅度不一致並列）。</p></details>
+
+<h3>敏感度與未來 EPS 怎麼推估</h3>
+<p>股票部位幾乎都放在 FVOCI、只有富邦與南山把大額股票放在 FVTPL（2026-03-31 Q1 財報彙整，上半年拆分未揭露）：</p>
+<div class="tblwrap"><table style="min-width:820px">
+<caption>股市 ±10% 粗估影響（稅前，依 2026-03-31 股票部位機械試算，未含稅、避險與個股 beta）</caption>
+<thead><tr><th>壽險</th><th>FVOCI 股票</th><th>股市 +10% → OCI／淨值約</th><th>FVTPL 股票</th><th>股市 +10% → 損益（EPS）約</th></tr></thead>
+<tbody>
+<tr><td>國泰人壽</td><td>6,216</td><td class="posv">+622 億（不進 EPS）</td><td>0.1</td><td>約 0，EPS 不受股市評價影響</td></tr>
+<tr><td>富邦人壽</td><td>5,246</td><td class="posv">+525 億（不進 EPS）</td><td>1,032</td><td class="posv">+103 億，約當富邦金 EPS +0.57 元（稅後）</td></tr>
+<tr><td>南山人壽</td><td>3,311</td><td class="posv">+331 億（不進 EPS）</td><td>501</td><td class="posv">+50 億直接進損益</td></tr>
+<tr><td>新光人壽</td><td>3,041</td><td class="posv">+304 億（不進 EPS）</td><td>約 13</td><td>約 +1 億，EPS 幾乎不受影響</td></tr>
+<tr><td>台灣人壽</td><td>2,721</td><td class="posv">+272 億（不進 EPS）</td><td>約 34</td><td>約 +3 億，EPS 影響約 0.01 元</td></tr>
+<tr><td>凱基人壽</td><td>2,682</td><td class="posv">+268 億（不進 EPS）</td><td>約 25</td><td>約 +2 億，EPS 影響約 0.01 元</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>推估 EPS 先看 FVTPL 占比：</strong>只有富邦（10.6%）與台灣人壽（8.7%）的 EPS 會被市場評價直接推著走；國泰、新光、凱基 EPS 主要靠 CSM 釋放＋經常性收益，股市大漲不會讓 EPS 跳升、股市大跌 EPS 也不會崩——但淨值與可分配盈餘會（FVOCI 股票賣出利益進保留盈餘，是配息財源、不是 EPS）。</li>
+<li><strong>利率敏感度看 FVOCI 債券＋AC 隱藏兩邊：</strong>FVOCI 債券約額（FVOCI 總額減 FVOCI 股票，期別不同僅供量級）國泰約 2.93 兆、新光約 1.41 兆、富邦約 1.57 兆、南山約 0.96 兆——利率升，FVOCI 債券損失進 OCI 壓淨值，但保險財務 OCI（負債折現）抵銷約一半；AC 部分帳上無感、隱藏損失變大（下方敏感度表）。公司揭露的淨值比敏感度情境各異不可直接比：國泰美元 +100bp＋台幣 +30bp 淨值比影響約 0.3%、股市 −10% 約 0.8%；新光同情境約 +0.4%；台灣人壽美元 +25bp＋台幣 +8bp 淨值影響約 100 億；凱基美債 +25bp 淨值比約 +0.5 個百分點；富邦、南山未揭露。</li>
+<li><strong>一句話分工：</strong>AC 高（南山、凱基）＝EPS 穩、淨值看起來穩、但隱藏損失與流動性調度風險大；FVOCI 高（新光、國泰）＝淨值波動大、最透明、賣股補配息彈性大；FVTPL 高（富邦）＝EPS 跟股市連動，景氣好時 EPS 最亮眼、反轉時也最先痛。</li>
+</ul>
+</section>
+<section id="life-funds">
+<h2>壽險資金全貌：錢有多大、藏在哪、準備金多厚</h2>
+<details class="note-acc"><summary>說明：資金全貌口徑與來源</summary><p class="sub">總投資資產為法說揭露（2026-09-30，接近可運用資金口徑）；AC／FVOCI 占比與 AC 未認列損益為半年報口徑（2026-06-30，Q3 壽險層級拆分多數未揭露）；海外投資為國外債券＋國外股票（法說占比推算者標「約」）；外匯價格變動準備金為 2026-10 月底；保單價值差額準備金為 2026Q1 財報提列。查不到標尚未核實，不以金控合併數冒充。</p></details>
+<p class="verdict">一眼看懂：國泰錢最大（總投資 7.87 兆、海外約 5.13 兆），南山 AC 占比 68% 最高、隱藏損失 −8,846 億最大；新光、國泰 FVOCI 占比最高、市價最透明；外價金富邦 1,650 億最厚。利率每升 100bp，AC 隱含損失粗估南山約 3,356 億、國泰約 2,690 億——但負債端保險財務 OCI 會抵銷約一半，不能只算一邊。</p>
+<div class="tblwrap"><table style="min-width:920px">
+<caption>六大壽險＋玉山：總投資、AC／OCI 部位、海外部位（億元）</caption>
+<thead><tr><th>壽險（所屬）</th><th>總投資資產<br>2026-09-30</th><th>AC 金額／占金融資產<br>2026-06-30</th><th>AC 未認列損益（稅前）<br>公允價值−帳面</th><th>FVOCI 占比</th><th>海外投資（國外債＋股）<br>2026-09-30</th><th>保險財務 OCI<br>前三季流量（金控合併）</th></tr></thead>
+<tbody>
+<tr><td>國泰人壽（國泰金）</td><td>78,704</td><td>約 26,899（推算）／40%</td><td class="neg">−6,133（−22.8%）</td><td>53%</td><td>51,250（65.1%）<br><span class="na">國外債 46,850＋股 4,400</span></td><td class="posv">+3,836.0</td></tr>
+<tr><td>富邦人壽（富邦金）</td><td>54,221</td><td>22,975／47%</td><td class="neg">−5,645（−24.5%）</td><td>尚未核實</td><td>約 31,286（57.7%）<br><span class="na">國外債 50%＋股 7.7% 推算</span></td><td class="posv">+2,608.8</td></tr>
+<tr><td>南山人壽（非金控）</td><td>尚未核實<br><span class="na">總資產 57,600</span></td><td>33,559／68%</td><td class="neg">−8,846（−26.3%，約淨值 1.6 倍）</td><td>尚未核實</td><td>國外債約 34,700<br><span class="na">二手彙整，合計尚未核實</span></td><td>尚未核實</td></tr>
+<tr><td>新光人壽（台新新光金）</td><td>31,410</td><td>尚未核實／37%</td><td class="posv">+154（+1.5%，PPA 重設）</td><td>61%</td><td>約 19,914（63.4%）<br><span class="na">國外債 62.1%＋股 1.3% 推算</span></td><td class="posv">+1,874.0</td></tr>
+<tr><td>凱基人壽（凱基金）</td><td>約 23,900</td><td>12,387／55%</td><td class="neg">−3,561（−28.6%）</td><td>尚未核實</td><td>16,671（69.8%）<br><span class="na">國外債 15,671＋股 1,000</span></td><td>尚未核實</td></tr>
+<tr><td>台灣人壽（中信金）</td><td>21,470</td><td>8,808／44%</td><td class="neg">−2,183（−24.6%）</td><td>46%（Q3 法說）</td><td>國外債約 12,732（59.3%）<br><span class="na">海外合計尚未核實</span></td><td class="posv">+1,001.7</td></tr>
+<tr><td>玉山人壽（玉山金，原三商美邦）</td><td>尚未核實</td><td>約 6,892（推算）／尚未核實</td><td class="neg">−2,288（−33.2%，跌幅最深）</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td></tr>
+<tr><td>全球／元大／合庫／第一金人壽</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td></tr>
+<tr><td><strong>全體壽險業</strong></td><td><strong>資金運用總額 339,622</strong><br><span class="na">總資產 386,566（2026-09）</span></td><td>接軌後 AC 占總資產 38.0%<br><span class="na">九家合計，2026-01-01</span></td><td>尚未核實（全體）</td><td>FVOCI 占總資產 32.6%<br><span class="na">九家合計，2026-01-01</span></td><td><strong>國外投資 223,315（65.5%）</strong><br><span class="na">占資金運用總額</span></td><td>—</td></tr>
+</tbody></table></div>
+<details class="note-acc"><summary>說明：AC 占所有資金比例怎麼讀</summary><p class="sub" style="margin-top:10px">AC 占所有資金比例怎麼讀：上表占比分母為金融資產（半年報口徑）；以總投資資產為分母粗算，富邦 AC 約 42%、凱基約 52%、台灣約 41%、國泰約 34%（AC 為 6 月底、總投資為 9 月底，僅供量級參考）。海外占比六大約 58–70%，匯率與美債利率就是壽險的命門；全體國外投資淨曝險 9.32 兆元，外價金＋特別盈餘公積 1.11 兆元約可緩衝台幣升值 11.9%（2026-09-30）。</p></details>
+
+<h3>利率變動多少、AC 隱含損益多少（敏感度推估）</h3>
+<p>今年利率背景：<strong>美國 10 年期公債 4.18%（2025-12-31）→ 5.28%（2026-09-30，前三季 +110bp，9 月單月 +53bp）→ 5.06%（2026-12-30，全年約 +88bp）</strong>；台灣 10 年期公債全年 +53.6bp，10 月初約 1.97%。下表以「AC 存續期間假設 10 年」粗估（各家實際存續期間未揭露，此為假設值）：利率每升 100bp，AC 公允價值約跌 AC 金額的 10%。這是毛敏感度——未含負債端抵銷（依新光財報敏感度，利率每升 1bp 負債端淨值約 +28 億、資產端約 −14 億，約抵銷一半）、未含新買進／到期／匯率／信用利差，FVOCI 部位的利率損失則已直接進 OCI 壓淨值（見上表保險財務 OCI 與真實損益明細）。</p>
+<div class="tblwrap"><table style="min-width:760px">
+<caption>AC 利率敏感度粗估（稅前，億元；存續期間假設 10 年）</caption>
+<thead><tr><th>壽險</th><th>AC 金額（2026-06-30）</th><th>利率 +100bp<br>AC 隱含損失約</th><th>對照今年前三季<br>美債 +110bp 隱含變動約</th><th>外匯價格變動準備金<br>2026-10 月底</th><th>保單價值差額準備金<br>2026Q1 提列</th></tr></thead>
+<tbody>
+<tr><td>南山人壽</td><td>33,559</td><td class="neg">−3,356</td><td class="neg">−3,691</td><td>916.7</td><td>372.2</td></tr>
+<tr><td>國泰人壽</td><td>約 26,899（推算）</td><td class="neg">約 −2,690</td><td class="neg">約 −2,959</td><td>1,446.6</td><td>958.6</td></tr>
+<tr><td>富邦人壽</td><td>22,975</td><td class="neg">−2,298</td><td class="neg">−2,527</td><td>1,650.3</td><td>410.5</td></tr>
+<tr><td>凱基人壽</td><td>12,387</td><td class="neg">−1,239</td><td class="neg">−1,363</td><td>539.3</td><td>501.7</td></tr>
+<tr><td>台灣人壽</td><td>8,808</td><td class="neg">−881</td><td class="neg">−969</td><td>384.6</td><td>233.7</td></tr>
+<tr><td>玉山人壽（原三商）</td><td>約 6,892（推算）</td><td class="neg">約 −689</td><td class="neg">約 −758</td><td>369.6（2025-12-31）</td><td>185.9</td></tr>
+<tr><td>新光人壽</td><td>尚未核實（占比 37%，六大最低）</td><td>尚未核實</td><td>尚未核實</td><td>1,146.1</td><td>尚未核實</td></tr>
+<tr><td>全球人壽</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>289.3</td></tr>
+</tbody></table></div>
+<details class="note-acc"><summary>說明：準備金怎麼讀</summary><p class="sub" style="margin-top:10px">準備金怎麼讀：外價金是匯率防波堤（六大合計 6,083.6 億、2026-10 月底首破 6,000 億），保單價值差額準備金是 IFRS 17 接軌時鎖進特別盈餘公積、暫不得分配的差額（八大壽險 Q1 合計逾 2,952 億），利率回落、負債回升時可望迴轉為可分配盈餘。兩者都不是可自由運用的現金。來源：各金控 2026Q3 法說（國泰、富邦、台新新光、凱基、中信）、保發中心人身保險業資金運用表（2026-09）、工商時報外價金統計（2026-11-19）與保價差報導（2026-05-22）、美國財政部殖利率曲線與陽信銀行利率分析（2026-10-05）、Reuters 台債年終報導。</p></details>
+</section>
+<section id="life11">
+<h2>壽險專章：11 家主要壽險公司（CSM、避險、資本、AC）</h2>
+<details class="note-acc"><summary>說明：IFRS 17 與 TIS 接軌口徑</summary><p class="sub">2026 年接軌 IFRS 17＋新一代清償能力制度 TIS（TW-ICS，法定 100%）；舊制 RBC（法定 200%）2025 年底為最後一期，兩者不可比。六大壽險 CSM 合計約 2 兆 1,343 億元、占全體 20 家近 78%；全體 20 家 2026Q3 淨值 4 兆 4,546 億元、CSM 餘額 2 兆 7,399.8 億元（工商時報 2026-12-09 依 Q3 財報彙整）。CSM 有財報／法說兩種口徑（國泰財報 5,720.6 億含越南子公司、法說 5,678 億），下表並列、不可混用。查不到標尚未核實。</p></details>
+<p class="verdict">判讀先行：CSM 水庫國泰、富邦居前，台壽新契約 CSM 僅約 102 億元、幾乎只夠補釋出，成長最慢；資本看淨值比而非揭露 TIS（上限規則使揭露值不可排名）——新光、南山、國泰淨值比較薄，南山 AC 隱藏損失 −8,846 億元金額最大；避險成本 2026 前三季降至 1.13–1.22%，2027 年換匯報價上升、利差有收窄壓力。</p>
+<div class="tblwrap"><table style="min-width:1080px">
+<caption>11 家壽險：CSM／新契約 CSM／避險成本／TIS／淨值（2026-09-30，TIS 為 2026 上半年揭露，＊＝採選擇性過渡；單位：億元）</caption>
+<thead><tr><th>壽險（所屬）</th><th>CSM 餘額（財報／法說）</th><th>新契約 CSM 前三季</th><th>避險成本前三季</th><th>TIS 揭露</th><th>淨值比／調整後（含稅後CSM）</th><th>前三季淨利</th></tr></thead>
+<tbody>
+<tr><td>國泰人壽（國泰金）</td><td>5,720.6／5,678</td><td>858.7／852.4</td><td>1.17%</td><td>139.12%＊</td><td>11.9–12.1%／17.4–17.8%</td><td>601.6</td></tr>
+<tr><td>富邦人壽（富邦金）</td><td>4,451／4,302</td><td>515.8／478</td><td>1.22%</td><td>140.00%＊（上限，實際約177%）</td><td>15.5–16.3%／21.4–22.3%</td><td>658.6–659.4</td></tr>
+<tr><td>南山人壽（非金控）</td><td>3,947.5／尚未核實</td><td>400.6／尚未核實</td><td>尚未核實</td><td>129.45%＊</td><td>11.8%／17.6%</td><td>431.8</td></tr>
+<tr><td>新光人壽（台新新光金）</td><td>2,986.1／2,986</td><td>492.9／493</td><td>1.21%</td><td>127.68%＊</td><td>10.0–10.2%／16.2%</td><td>322.4</td></tr>
+<tr><td>凱基人壽（凱基金）</td><td>2,462.2／2,462</td><td>245.6／246</td><td>1.13%</td><td>138.24%＊</td><td>15.41%／23.4%</td><td>134.5</td></tr>
+<tr><td>台灣人壽（中信金）</td><td>1,775.6／1,774.74</td><td>101.8／約101</td><td>1.13%</td><td>125.00%＊</td><td>15.6%／21.6%</td><td>149.2</td></tr>
+<tr><td>全球人壽（非金控）</td><td>868</td><td>182</td><td>尚未核實</td><td>125.00%＊</td><td>尚未核實／13.3%</td><td>129.7</td></tr>
+<tr><td>玉山人壽（玉山金，原三商美邦）</td><td>800（法說）</td><td>114（法說）</td><td>1.46%</td><td>110.00%＊（最低）</td><td>10.5%／15.2–15.3%</td><td>57</td></tr>
+<tr><td>元大人壽（元大金）</td><td>463.83（法說）</td><td>33.33（法說）</td><td>尚未核實</td><td>150.00%＊（上限）</td><td>12.63%／20.7%</td><td>27.5</td></tr>
+<tr><td>合作金庫人壽（合庫金51%）</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>300.9%（未採過渡）</td><td>24.5%／35.9%</td><td>12.95</td></tr>
+<tr><td>第一金人壽（第一金）</td><td>125</td><td>尚未核實</td><td>尚未核實</td><td>125.00%＊</td><td>12%／23.3%</td><td>尚未核實</td></tr>
+</tbody></table></div>
+<details class="note-acc"><summary>說明：TIS 揭露上限規則</summary><p class="sub" style="margin-top:10px"><strong>TIS 揭露上限規則：</strong>採過渡措施者公告值不得高於申請目標值，125%／140%／150% 多為上限而非實際值（富邦實際約 177%、揭露 140%），<strong>揭露 TIS 不可直接排名</strong>；過渡前 TIS 多數尚未核實。CSM 攤銷率六大年化約 6–7%，攤銷占稅前盈餘凱基逾七成、國泰與南山約四成、富邦約三成。負債成本（IFRS 17 現時利率）富邦 1.97%、國泰 2.13%、凱基 2.28%、新光 2.3%。</p></details>
+
+<h3>FVOCI／AC 部位與 AC 未認列損失（壽險層級，2026-06-30 半年報口徑）</h3>
+<details class="note-acc"><summary>說明：壽險拆分口徑（上半年財報）</summary><p class="sub">Q3 壽險層級拆分多數法說未揭露、尚未核實，下表為上半年財報彙整，占比為占金融資產比重。南山、凱基最保守（AC 高、淨值波動小但隱藏損失大）；新光、國泰市價反映最充分（FVOCI 高、透明但淨值波動大）；新光 AC 未實現為正屬併購會計 PPA 重設成本，非投資績效。</p></details>
+<div class="tblwrap"><table style="min-width:760px">
+<caption>AC 占比與未認列損益（稅前，2026-06-30；單位：億元）</caption>
+<thead><tr><th>壽險</th><th>AC 占比／金額</th><th>FVOCI 占比</th><th>AC 未認列損益（公允價值−帳面）</th></tr></thead>
+<tbody>
+<tr><td>南山人壽</td><td>68%／33,559</td><td>尚未核實</td><td class="neg">−8,846（−26.3%，約淨值1.6倍）</td></tr>
+<tr><td>凱基人壽</td><td>55%／12,387</td><td>尚未核實</td><td class="neg">−3,561（−28.6%）</td></tr>
+<tr><td>富邦人壽</td><td>47%／22,975</td><td>尚未核實</td><td class="neg">−5,645（−24.5%）</td></tr>
+<tr><td>台灣人壽</td><td>44%／8,808</td><td>46%（Q3法說）</td><td class="neg">−2,183（−24.6%）</td></tr>
+<tr><td>國泰人壽</td><td>40%／尚未核實</td><td>53%</td><td class="neg">−6,133（−22.8%）</td></tr>
+<tr><td>新光人壽</td><td>37%／尚未核實</td><td>61%</td><td class="posv">+154（+1.5%，PPA重設）</td></tr>
+<tr><td>玉山人壽（原三商）</td><td>尚未核實</td><td>尚未核實</td><td class="neg">−2,288（−33.2%，跌幅最深）</td></tr>
+<tr><td>全球／元大／合庫／第一金</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td></tr>
+</tbody></table></div>
+<details class="note-acc"><summary>說明：接軌資產重指定（2026-01-01）</summary><p class="sub" style="margin-top:10px">接軌資產重指定（2026-01-01）：九家壽險合計 AC 占總資產 51.9%→38.0%、FVOCI 6.5%→32.6%。新光特殊性：台新金收購新光金 PPA 商譽 6,559 億元（其中 6,454 億推至新光人壽帳上），新光人壽有形淨值約 −2,478 億元（二手分析推算），商譽 2026 年底首次完整減損測試為關鍵事件。玉山併三商商譽暫定 1,557.10 億元。</p></details>
+
+<h3>保險財務 OCI：債券損失與負債抵銷要淨額看</h3>
+<p>壽險個體層級前三季流量多數尚未核實；金控合併層級查證值（稅前流量，壽險為主要來源但不可直接等同壽險個體）：國泰金保險財務 OCI <strong>+3,836.0 億</strong>（累計 FVOCI 未實現 −2,311.7 億、占歸母淨值 −20.3%）、富邦金 <strong>+2,608.8 億</strong>、台新新光金 <strong>+1,874.0 億</strong>、中信金 <strong>+1,001.7 億</strong>；凱基、玉山、元大、合庫、第一金尚未核實。利率上升使債券 FVOCI 流量全數為負、保險財務 OCI 為正（負債折現抵銷），依新光財報敏感度利率每升 1bp 負債端淨值約 +28 億、資產端約 −14 億，僅抵銷約一半（二手引述）——不能只算一邊。FVOCI 股票處分利益（前三季稅後，轉保留盈餘）：國壽 1,140 億、富壽 1,170.3 億、新壽 589 億、凱壽 544.1 億、台壽 474 億、南山 268.5 億。</p>
+
+<h3>股利上繳金控：2026 年實際與 2027 年能力</h3>
+<p>2026 年壽險現金股利核准 7 家合計 246.49 億元、史上次高（金管會 2026-06-23）：富壽 114.2 億足額核准、國壽 50 億（董事會原規劃 175.86 億，增提特別盈餘公積後調整，睽違 4 年重啟）、台壽 20 億（原 85.99 億調整）、凱壽 15 億、合庫人壽 6.19 億；新壽決議不發放、南山續停發（上次現金股利為 2022 年）。2027 年監理框架（金管會 2026-12-17）：FVOCI 處分利得可納入配息財源，但檢驗資本實力與獲利品質，採過渡措施者須過渡前 TIS 較前一年進步。分化：富邦資本與獲利最強、上繳可望最大；國泰、台壽 2026 年上繳大幅低於董事會原規劃，監理與準備金提存仍是約束；新光（規範未明）、玉山（增資中，合計 220 億）短期上繳無望；合庫、第一金規模太小不影響金控股利。</p>
+<details class="note-acc"><summary>說明：缺口（不編造）</summary><div class="note"><strong>缺口（不編造）：</strong>壽險個體 Q3 FVOCI／AC 拆分、保險財務 OCI、過渡前 TIS、全球／合庫／第一金多數細項尚未核實，需各家 Q3 財報附註原文補齊，不得以金控合併數或上半年數冒充。來源：工商時報 2026-12-09 Q3 CSM 彙整、各金控 2026 年 11–12 月法說、金管會 2026-12-17 配息標準、壽險股利核准 2026-06（連結見分析文章分頁來源）。</div></details>
+</section><section id="life">
+<h2>8. 壽險專章</h2>
+<details class="note-acc"><summary>說明：CSM 與避險成本怎麼讀</summary><p class="sub">IFRS 17 下，CSM（合約服務邊際）是未來利潤的蓄水池：餘額越大、未來逐期釋放的獲利越有保障；新契約 CSM 代表新業務的獲利品質。傳統 NBV 口徑多數公司未再揭露，以新契約 CSM 替代。避險成本為年化約當成本。</p></details>
+<div class="tblwrap"><table id="lifeTable">
+<caption>主要壽險子公司（2026 年前三季法說會）</caption>
+<thead><tr><th>壽險公司</th><th>所屬金控</th><th>CSM 餘額（億元）</th><th>新契約 CSM（億元）</th><th>避險成本</th><th>外匯價格變動準備金（億元）</th></tr></thead>
+<tbody></tbody></table></div>
+<details class="note-acc"><summary>說明：判讀：國泰人壽 CSM 與新契約 CSM 雙居冠</summary><p class="sub" style="margin-top:10px">判讀：國泰人壽 CSM 與新契約 CSM 雙居冠，新業務動能最強；富邦人壽 CSM 次之，新契約 CSM 口徑有 478–516 億元的揭露差異；新光人壽 CSM 2,986 億元是台新新光金合併後的重要資產；玉山人壽（原三商美邦）CSM 約 800 億元，規模最小、整合剛起步。避險成本各家約 1.13–1.22%，台幣升值時準備金水位決定損益緩衝——富邦 1,617 億元、國泰 1,425 億元最厚。</p></details>
+</section></div><div class="panel" id="panel-t10"><section id="details-all" style="border:0;background:none;padding:0"><h2 style="margin-bottom:6px">明細展開</h2><p class="sub">全部明細收在這裡，點標題展開。位置圖與結論在第一頁，逐家說明在逐家卡片，銀行與壽險各有專區。</p><details class="acc" id="acc-t3"><summary><span>真實損益：含 AC 與 OCI 一起看<small>三層損益、真實 EPS、國泰專章、逐項拆解</small></span></summary><div class="acc-body"><section id="truepnl">
 <h2>3. 真實損益與股價合理性：含 AC 及 OCI 一起看</h2>
-<p class="sub">2026Q3 合併財報（2026-09-30），金額單位：億元；股價為 2026-12-31 封關價，PB＝股價÷2026Q3 每股淨值（BVPS），與第 2 章 PB 口徑略有差異。來源：公開資訊觀測站各家 2026Q3 合併財報，富邦、第一銀、凱基銀完整財報 PDF，央行本國銀行資產負債表（2026-09-30），股價為證交所來源彙整。</p>
+<details class="note-acc"><summary>說明：真實損益口徑與來源</summary><p class="sub">2026Q3 合併財報（2026-09-30），金額單位：億元；股價為 2026-12-31 封關價，PB＝股價÷2026Q3 每股淨值（BVPS），與第 2 章 PB 口徑略有差異。來源：公開資訊觀測站各家 2026Q3 合併財報，富邦、第一銀、凱基銀完整財報 PDF，央行本國銀行資產負債表（2026-09-30），股價為證交所來源彙整。</p></details>
 
 <h3>先講方法：三層損益，缺一層都會被騙</h3>
-<dl class="defs">
+<details class="note-acc"><summary>名詞說明：第一層：淨利／第二層：綜合損益＝淨利＋OCI／第三層：AC 未認列損益</summary><dl class="defs">
 <dt>第一層：淨利（EPS）</dt>
 <dd>只認列已實現與 FVTPL 評價。FVOCI 債券未實現漲跌不進淨利，賣出才重分類進損益；FVOCI 股票處分利益永遠不進損益、直接轉保留盈餘。利率上升時，債券損失在這一層完全看不到。</dd>
 <dt>第二層：綜合損益＝淨利＋OCI</dt>
@@ -621,25 +982,25 @@ section,.burger{scroll-margin-top:76px}
 <dd>AC 按攤銷後成本入帳，利率上升的未實現損失不進損益、也不進 OCI，只在財報附註揭露公允價值。調整後淨值＝帳面淨值＋AC 未認列損益×（1−20% 稅率假設；20% 為本報告假設，非各公司實際稅率）。</dd>
 <dt>壽險的但書</dt>
 <dd>壽險 AC 債券多為匹配保險負債，單獨扣 AC 未實現損失會高估傷害，須同時加回稅後 CSM 與保險財務 OCI。公司揭露含 CSM 調整後 BVPS：富邦 114.8 元、國泰 103.4 元。銀行 AC 則無負債面抵銷，扣減較接近真實。</dd>
-</dl>
+</dl></details>
 
 <h3>真實損益拆解（2026 前三季）</h3>
 <div class="tblwrap"><table id="ciTable">
 <caption>歸母淨利 vs 歸母綜合損益，及 OCI 流量拆分（億元；「—」為該項未查得拆分）</caption>
 <thead><tr><th>金控</th><th>歸母淨利</th><th>歸母綜合損益</th><th>綜合／淨利（倍，推算）</th><th>FVOCI 債券 OCI 流量</th><th>FVOCI 股票 OCI 流量</th><th>保險財務 OCI</th><th>FVOCI 股處分轉保留盈餘</th></tr></thead>
 <tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">怎麼讀：富邦、國泰、中信、凱基綜合損益約為淨利的 4–5 倍，台新新光約 3.2 倍——增量主要來自股票評價與保險財務 OCI，不是可重演的經營獲利；同一期間債券 OCI 流量全數為負，國泰 −2,490.4 億、台新新光 −1,408.17 億、富邦 −1,294.3 億最深，這才是利率上升的真實成本。國票綜合損益（36.03 億）甚至略低於淨利（36.93 億），幾乎沒有 OCI 灌水，透明度最高。台新新光因 IFRS 17 重分類約 1.1 兆元 AC 轉 FVOCI，債券損失已大量進 OCI，帳面反而較誠實。</p>
+<details class="note-acc"><summary>說明：怎麼讀：富邦、國泰、中信、凱基綜合損益約為淨利的</summary><p class="sub" style="margin-top:10px">怎麼讀：富邦、國泰、中信、凱基綜合損益約為淨利的 4–5 倍，台新新光約 3.2 倍——增量主要來自股票評價與保險財務 OCI，不是可重演的經營獲利；同一期間債券 OCI 流量全數為負，國泰 −2,490.4 億、台新新光 −1,408.17 億、富邦 −1,294.3 億最深，這才是利率上升的真實成本。國票綜合損益（36.03 億）甚至略低於淨利（36.93 億），幾乎沒有 OCI 灌水，透明度最高。台新新光因 IFRS 17 重分類約 1.1 兆元 AC 轉 FVOCI，債券損失已大量進 OCI，帳面反而較誠實。</p></details>
 
 <h3>部位、累計未實現與估值（2026-09-30）</h3>
 <div class="tblwrap"><table id="acTable">
 <caption>FVOCI／AC 部位與帳面 PB、AC 槓桿（億元；累計 FVOCI 未實現為稅後；敏感度為推算）</caption>
 <thead><tr><th>金控</th><th>FVOCI 部位</th><th>AC 帳面</th><th>累計 FVOCI 未實現（稅後）</th><th>未實現／淨值（%，推算）</th><th>歸母權益</th><th>BVPS（元）</th><th>股價（元）</th><th>帳面 PB（倍）</th><th>AC／淨值（倍）</th><th>AC 跌 5% 稅後衝擊淨值（%，推算）</th></tr></thead>
 <tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">註：永豐 FVOCI 約 4,396 億、AC 約 3,598 億為約值，累計 FVOCI 未實現拆分尚未核實（其他權益合計 −43.48 億）；凱基 BVPS 27.11 元為推算；合庫累計 FVOCI 未實現的債券拆分尚未核實；元大累計未實現 +337.30 億（股 +529.65／債 −192.35）、國票 +19.33 億（股 +48.52／債 −29.19）、華南 +23.24 億（股 +177.61／債累計 −154.37）、第一約 +303.98 億（股 +473.59／債累計 −169.61）。「AC 跌 5% 衝擊」＝AC／淨值×5%×（1−20% 稅率假設），是敏感度推算，不是查證值。</p>
+<details class="note-acc"><summary>說明：註：永豐 FVOCI 約 4,396 億、AC </summary><p class="sub" style="margin-top:10px">註：永豐 FVOCI 約 4,396 億、AC 約 3,598 億為約值，累計 FVOCI 未實現拆分尚未核實（其他權益合計 −43.48 億）；凱基 BVPS 27.11 元為推算；合庫累計 FVOCI 未實現的債券拆分尚未核實；元大累計未實現 +337.30 億（股 +529.65／債 −192.35）、國票 +19.33 億（股 +48.52／債 −29.19）、華南 +23.24 億（股 +177.61／債累計 −154.37）、第一約 +303.98 億（股 +473.59／債累計 −169.61）。「AC 跌 5% 衝擊」＝AC／淨值×5%×（1−20% 稅率假設），是敏感度推算，不是查證值。</p></details>
 
 <h3>AC 槓桿排行：利率再升，誰的淨值最痛</h3>
 <div id="acBars"></div>
-<p class="sub" style="margin-top:10px">AC／淨值越高，隱藏損失的槓桿越大。華南 3.40 倍、第一 3.32 倍、國泰 2.96 倍居前，利率再升時敏感度最高（其後中信、玉山）；兆豐 0.87 倍是銀行型金控中最低、透明度高，國票 0.06 倍幾乎無 AC 隱藏損失，元大 1.22 倍、永豐 1.28 倍亦低。</p>
+<details class="note-acc"><summary>說明：AC／淨值越高，隱藏損失的槓桿越大</summary><p class="sub" style="margin-top:10px">AC／淨值越高，隱藏損失的槓桿越大。華南 3.40 倍、第一 3.32 倍、國泰 2.96 倍居前，利率再升時敏感度最高（其後中信、玉山）；兆豐 0.87 倍是銀行型金控中最低、透明度高，國票 0.06 倍幾乎無 AC 隱藏損失，元大 1.22 倍、永豐 1.28 倍亦低。</p></details>
 
 <h3>調整後淨值：目前只有富邦算得出來</h3>
 <div class="tblwrap"><table>
@@ -652,7 +1013,7 @@ section,.burger{scroll-margin-top:76px}
 <tr><td>再加回稅後 CSM（推算）</td><td>—</td><td>約 70.85</td><td>約 1.79</td></tr>
 <tr><td>公司揭露含 CSM 調整後 BVPS（未扣 AC；同為普通股口徑）</td><td>—</td><td>114.8</td><td>—</td></tr>
 </tbody></table></div>
-<p class="sub" style="margin-top:10px"><strong>口徑說明：</strong>表列歸母權益 13,408.9 億元含特別股權益，但每股淨值 88.9 元為扣除特別股權益後的普通股口徑，兩者不能直接相除。AC 未認列損失稅後 6,155.7 億元全數由普通股股東承擔、特別股權益不分攤，除以普通股 140.07 億股，每股扣減 43.95 元：88.9 − 43.95 ＝ 約 44.95 元、PB 約 2.83 倍。公司揭露含 CSM 調整後每股淨值 114.8 元同為普通股口徑，扣減同一筆每股 43.95 元後為約 70.85 元、PB 約 1.79 倍，與上表一致。</p>
+<details class="note-acc"><summary>說明：口徑說明</summary><p class="sub" style="margin-top:10px"><strong>口徑說明：</strong>表列歸母權益 13,408.9 億元含特別股權益，但每股淨值 88.9 元為扣除特別股權益後的普通股口徑，兩者不能直接相除。AC 未認列損失稅後 6,155.7 億元全數由普通股股東承擔、特別股權益不分攤，除以普通股 140.07 億股，每股扣減 43.95 元：88.9 − 43.95 ＝ 約 44.95 元、PB 約 2.83 倍。公司揭露含 CSM 調整後每股淨值 114.8 元同為普通股口徑，扣減同一筆每股 43.95 元後為約 70.85 元、PB 約 1.79 倍，與上表一致。</p></details>
 <p class="sub" style="margin-top:10px">判讀：富邦帳面 PB 1.43 倍看似合理，扣 AC 未認列後 2.83 倍、含 CSM 後約 1.79 倍——市場已部分反映 CSM 與股票未實現，不能只看帳面 PB，也不能只扣 AC 不加 CSM，兩個極端都失真。</p>
 <div class="two">
 <div class="box"><h3>銀行層級查得的兩家</h3><ul>
@@ -668,7 +1029,7 @@ section,.burger{scroll-margin-top:76px}
 </ul>
 <p class="sub">銀行層級多數僅查得央行資產負債表部位與其他權益合計，AC 公允價值除第一銀、凱基銀外尚未核實。</p></div>
 </div>
-<div class="note"><strong>關鍵缺口：</strong>除富邦外，其餘 12 家金控層級 AC 公允價值附註未取得（公開資訊觀測站 XBRL 無此表、完整 PDF 未索引），調整後 PB 無法逐家精算，表中標「尚未核實」者不得以敏感度推算冒充查證值。國泰累計 FVOCI 未實現 −2,311.7 億、占淨值 −20.3% 最深，帳面淨值已被債券損失侵蝕，PB 1.34 倍是「扣過的淨值」；AC 再扣多少，是國泰估值的關鍵未知。</div>
+<details class="note-acc"><summary>說明：關鍵缺口</summary><div class="note"><strong>關鍵缺口：</strong>除富邦外，其餘 12 家金控層級 AC 公允價值附註未取得（公開資訊觀測站 XBRL 無此表、完整 PDF 未索引），調整後 PB 無法逐家精算，表中標「尚未核實」者不得以敏感度推算冒充查證值。國泰累計 FVOCI 未實現 −2,311.7 億、占淨值 −20.3% 最深，帳面淨值已被債券損失侵蝕，PB 1.34 倍是「扣過的淨值」；AC 再扣多少，是國泰估值的關鍵未知。</div></details>
 
 <h3>所以股價合不合理？四個檢查點</h3>
 <div class="groups">
@@ -687,10 +1048,10 @@ section,.burger{scroll-margin-top:76px}
 <p class="sub" style="margin-top:12px">以上為相對判讀，非買賣建議。真正的調整後 PB 需逐家取得完整財報 PDF 的 AC 公允價值附註才能精算，列為下一版待補。</p>
 </section><section id="realeps">
 <h2>6. 真實 EPS：五種口徑一起看，帳面 EPS 兩頭扭曲</h2>
-<p class="sub">2026 前三季（2026-01-01 至 2026-09-30），單位：元／股。帳面 EPS 為公司揭露查證值；其餘口徑以歸母淨利÷帳面 EPS 反推加權平均股數為分母（推算，特別股金控誤差約 1–3%）。輸入數字沿用第 3 章查證值（歸母淨利、綜合損益、債券／股票／保險財務 OCI 流量）。</p>
+<details class="note-acc"><summary>說明：真實 EPS 口徑</summary><p class="sub">2026 前三季（2026-01-01 至 2026-09-30），單位：元／股。帳面 EPS 為公司揭露查證值；其餘口徑以歸母淨利÷帳面 EPS 反推加權平均股數為分母（推算，特別股金控誤差約 1–3%）。輸入數字沿用第 3 章查證值（歸母淨利、綜合損益、債券／股票／保險財務 OCI 流量）。</p></details>
 <p class="verdict">只看帳面 EPS，國泰與台新新光扭曲最嚴重：債券利率成本未扣（灌水），同時壽險 FVOCI 股票處分利得在 EPS 外（低估），兩頭同時失真。加回保險負債抵銷後，台新新光經濟 EPS 約 0.01 元、幾乎歸零為最甚，國泰 2.61 元次之，富邦 7.23 元最輕；銀行型中第一、合庫的市價經濟 EPS 為負，兆豐、永豐帳面 EPS 最接近經濟 EPS。</p>
 <h3>五種 EPS 定義（務必連同警示一起讀）</h3>
-<dl class="defs">
+<details class="note-acc"><summary>名詞說明：1 帳面 EPS／2 綜合損益 EPS／3 債券 OCI 調整後 EPS</summary><dl class="defs">
 <dt>1 帳面 EPS（查證）</dt>
 <dd>歸屬母公司淨利之 EPS。壽險 FVOCI 股票處分利益依 IFRS 9／17 不進淨利、直接轉保留盈餘，故帳面 EPS <strong>低估</strong>壽險金控已實現股票利得；債券利率損失也不進帳面 EPS，另一頭<strong>灌水</strong>。</dd>
 <dt>2 綜合損益 EPS</dt>
@@ -701,15 +1062,15 @@ section,.burger{scroll-margin-top:76px}
 <dd>債券 OCI 調整後 EPS＋AC 未認列損益變動推算÷股數。僅富邦有金控層級 AC 公允價值精算，其餘 12 家尚未核實，<strong>不得冒充查證</strong>：以敏感度推算 ΔAC 稅後＝債券 OCI 稅後×（AC 帳面÷FVOCI 部位），假設 AC 與 FVOCI 債券同幅跌價。限制：FVOCI 含股票、存續期間不同、併購口徑不一致（玉山最明顯）、且未納保險負債折現抵銷，單扣資產面會高估壽險傷害。故經濟 EPS 是「資產面全按市價」的壓力口徑，不是預測、不是可配息獲利。</dd>
 <dt>5 核心 EPS</dt>
 <dd>帳面 EPS 扣已進淨利的一次性利益。關鍵更正：壽險 FVOCI 股票處分利益<strong>本來就不進 EPS，不可再扣除</strong>（重複扣除）；正確呈現是並列處分每股與保留盈餘影響 EPS。本期僅永豐查得京城國際租賃處分利得 2.88 億元（每股約 0.02 元）已扣除；其餘標 * 者一次性利益尚未核實，核心 EPS 暫等於帳面，不代表無一次性項目。證券景氣循環獲利不屬會計一次性，未在此扣除。</dd>
-</dl>
+</dl></details>
 <h3>五口徑對照表（2026 前三季，元／股）</h3>
 <div class="tblwrap"><table id="realEpsTable">
 <caption>帳面 vs 綜合損益 vs 債券 OCI 調整後（真實 EPS 主口徑）vs 經濟 EPS 推算 vs 核心 EPS</caption>
 <thead><tr><th>金控</th><th>1 帳面 EPS</th><th>2 綜合損益 EPS</th><th>3 真實 EPS（債券 OCI 調整後）</th><th>4 經濟 EPS（推算）</th><th>5 核心 EPS</th><th>債券 OCI 稅後／淨利</th><th>經濟 EPS 較帳面落差</th></tr></thead>
 <tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">* 核心 EPS 一次性利益尚未核實，暫等於帳面（未扣），非查證為零。稅務替代值：若債券 OCI 流量本已為稅後，第 3 欄改為華南 1.58、富邦 −0.15、國泰 −9.44、凱基 −0.53、玉山 0.76、元大 3.07、兆豐 1.62、台新新光 −2.95、國票 0.06、永豐 1.98、中信 0.22、第一 0.84、合庫 0.48；結論方向不變。</p>
+<details class="note-acc"><summary>說明：核心 EPS 與稅務替代值</summary><p class="sub" style="margin-top:10px">* 核心 EPS 一次性利益尚未核實，暫等於帳面（未扣），非查證為零。稅務替代值：若債券 OCI 流量本已為稅後，第 3 欄改為華南 1.58、富邦 −0.15、國泰 −9.44、凱基 −0.53、玉山 0.76、元大 3.07、兆豐 1.62、台新新光 −2.95、國票 0.06、永豐 1.98、中信 0.22、第一 0.84、合庫 0.48；結論方向不變。</p></details>
 <h3>保險負債抵銷後口徑：壽險金控必看</h3>
-<p class="sub">債券＋保險財務淨調整 EPS＝帳面 EPS＋（債券 OCI＋保險財務 OCI）稅後÷股數；經濟 EPS＋保險財務 OCI 再加回負債面折現抵銷。僅富邦、國泰、台新新光、中信查得保險財務 OCI 流量，其餘尚未核實。壽險的「灌水」必須看此淨口徑，只看資產面會誤判。</p>
+<details class="note-acc"><summary>說明：保險抵銷後 EPS 公式</summary><p class="sub">債券＋保險財務淨調整 EPS＝帳面 EPS＋（債券 OCI＋保險財務 OCI）稅後÷股數；經濟 EPS＋保險財務 OCI 再加回負債面折現抵銷。僅富邦、國泰、台新新光、中信查得保險財務 OCI 流量，其餘尚未核實。壽險的「灌水」必須看此淨口徑，只看資產面會誤判。</p></details>
 <div class="tblwrap"><table>
 <caption>含保險負債抵銷的經濟 EPS（推算）</caption>
 <thead><tr><th>金控</th><th>帳面 EPS</th><th>債券＋保險財務淨調整 EPS</th><th>經濟 EPS＋保險財務 OCI（推算）</th><th class="l">解讀</th></tr></thead>
@@ -732,7 +1093,7 @@ section,.burger{scroll-margin-top:76px}
 <tr><td>台新新光金</td><td>589（新光人壽子公司層級）</td><td>約 2.27</td><td>約 4.74（推算）</td><td class="l">金控歸屬拆分尚未核實</td></tr>
 <tr><td>其餘 8 家</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td class="l">元大／玉山壽險規模較小或剛併入；銀行型處分金額未查得</td></tr>
 </tbody></table></div>
-<p class="sub" style="margin-top:10px">真實獲利能力介於核心 EPS 與保留盈餘影響 EPS 之間，取決於股票利得可否持續實現——2026 年是台股大漲年，不可外推。綜合損益 EPS（富邦 35.12、國泰 34.13）被股票評價＋保險 OCI 灌到不可用，同樣不可年化。</p>
+<details class="note-acc"><summary>說明：真實獲利能力怎麼讀</summary><p class="sub" style="margin-top:10px">真實獲利能力介於核心 EPS 與保留盈餘影響 EPS 之間，取決於股票利得可否持續實現——2026 年是台股大漲年，不可外推。綜合損益 EPS（富邦 35.12、國泰 34.13）被股票評價＋保險 OCI 灌到不可用，同樣不可年化。</p></details>
 <h3>判讀：誰的帳面 EPS 灌水最嚴重（非買賣建議）</h3>
 <div class="groups">
 <div class="group g-watch"><span class="tag">利率成本未進 EPS</span><h3>壽險看抵銷後，銀行型看經濟 EPS</h3>
@@ -749,10 +1110,10 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>元大</strong>：經濟 EPS 2.54、落差 36%，AC 槓桿低；但 EPS 靠證券循環，景氣反轉時核心獲利落差將大於會計調整。</li>
 </ul></div>
 </div>
-<div class="note"><strong>限制：</strong>除富邦外 12 家金控層級 AC 公允價值尚未核實，經濟 EPS 為敏感度推算（公式明示）、非查證值；AC 持有到期未實現損失會隨到期收斂，不等於將實現損失。保險財務 OCI 僅 4 家查得；CSM 價值與股票 OCI 未實現未進經濟 EPS，壽險經濟價值系統性低估。核心 EPS 一次性項目多數尚未核實。</div>
+<details class="note-acc"><summary>說明：限制：除富邦外 12 家金控層級 AC 公允價值</summary><div class="note"><strong>限制：</strong>除富邦外 12 家金控層級 AC 公允價值尚未核實，經濟 EPS 為敏感度推算（公式明示）、非查證值；AC 持有到期未實現損失會隨到期收斂，不等於將實現損失。保險財務 OCI 僅 4 家查得；CSM 價值與股票 OCI 未實現未進經濟 EPS，壽險經濟價值系統性低估。核心 EPS 一次性項目多數尚未核實。</div></details>
 </section><section id="cathay">
 <h2>專章：以國泰金（2882）為例，一筆一筆拆</h2>
-<p class="sub">2026 前三季流量、2026-09-30 存量、2026-12-31 封關價 94.40 元。金額單位：億元；每股換算以歸母淨利 1,055.0 億÷帳面 EPS 6.94 元反推加權平均股數約 152.0 億股（推算）。OCI 流量依第 6 章口徑按稅前×（1－20% 稅率假設）換算稅後每股；20% 為本報告假設，非國泰實際稅率。若流量本已為稅後，債券調整後 EPS 為 −9.44 元（見第 6 章），結論方向不變。</p>
+<details class="note-acc"><summary>說明：國泰專章口徑</summary><p class="sub">2026 前三季流量、2026-09-30 存量、2026-12-31 封關價 94.40 元。金額單位：億元；每股換算以歸母淨利 1,055.0 億÷帳面 EPS 6.94 元反推加權平均股數約 152.0 億股（推算）。OCI 流量依第 6 章口徑按稅前×（1－20% 稅率假設）換算稅後每股；20% 為本報告假設，非國泰實際稅率。若流量本已為稅後，債券調整後 EPS 為 −9.44 元（見第 6 章），結論方向不變。</p></details>
 <p class="verdict">國泰前三季的完整圖像一句話：<strong>帳面賺 6.94 元，債券利率成本扣掉 13.11 元，股票評價加回 17.25 元，保險負債折現加回 20.17 元</strong>——債券在虧、股票在賺、負債在賺，三股力量同時存在。只挑任何一邊看，都會得出錯誤結論：只看帳面 EPS 高估（沒扣債券），只扣債券得到 −6.17 元又低估（沒加負債抵銷與股票），只看綜合損益 EPS 34.13 元則把不可重演的評價獲利當常態。含保險抵銷的經濟 EPS 約 2.61 元，是三者之間最接近「市價口徑真實獲利」的數字，但它仍含 AC 敏感度推算、未含 CSM 價值。</p>
 
 <h3>第一步：損益瀑布——從帳面 EPS 對帳到綜合損益 EPS</h3>
@@ -764,7 +1125,7 @@ section,.burger{scroll-margin-top:76px}
 <div class="wf-row"><span class="wl">其他 OCI／稅務等<small>差額推算約 +438 億</small></span><span class="wf-track"><span class="wf-bar wf-pos" style="left:50%;width:7%"></span></span><b>+2.88</b></div>
 <div class="wf-row"><span class="wl">綜合損益 EPS<small>歸母綜合損益 5,188.3 億</small></span><span class="wf-track"><span class="wf-bar wf-base" style="left:50%;width:50%"></span></span><b>34.13</b></div>
 </div>
-<p class="sub">橫條長度依每股金額比例（上限截齊）；紅漲綠跌為台股慣例。對帳：6.94 − 13.11 + 17.25 + 20.17 + 2.88 ＝ 34.13 元。「其他」為綜合損益減去淨利與三項 OCI 稅後換算後的差額推算，含避險、匯兌、稅務效果等未拆分項目，不是查證值。</p>
+<details class="note-acc"><summary>說明：橫條長度依每股金額比例（上限截齊）</summary><p class="sub">橫條長度依每股金額比例（上限截齊）；紅漲綠跌為台股慣例。對帳：6.94 − 13.11 + 17.25 + 20.17 + 2.88 ＝ 34.13 元。「其他」為綜合損益減去淨利與三項 OCI 稅後換算後的差額推算，含避險、匯兌、稅務效果等未拆分項目，不是查證值。</p></details>
 <div class="tblwrap"><table>
 <caption>國泰金 2026 前三季真實損益拆解（億元／元每股）</caption>
 <thead><tr><th>項目</th><th>金額（億）</th><th>每股（元）</th><th>進 EPS？</th><th>進淨值？</th><th class="l">怎麼讀</th></tr></thead>
@@ -777,7 +1138,7 @@ section,.burger{scroll-margin-top:76px}
 <tr><td>FVOCI 股票已實現處分</td><td>1,183.4</td><td>7.78</td><td><strong>永遠不進</strong></td><td>轉保留盈餘</td><td class="l">已實現、是真錢，可支撐股利；公司揭露保留盈餘影響 EPS 逾 15 元（與 6.94＋7.78 口徑略異）</td></tr>
 <tr><td>FVOCI 債券已實現處分</td><td>尚未核實</td><td>尚未核實</td><td>賣出時進</td><td>已先反映</td><td class="l">未實現時壓淨值，賣出才把累計損益轉進 EPS；出售當下總權益不變，只是從 OCI 搬到損益。國泰本期金額未查得，不編造</td></tr>
 </tbody></table></div>
-<p class="sub" style="margin-top:10px"><strong>避免重複計算：</strong>綜合損益 EPS（34.13 元）與保留盈餘影響 EPS（逾 15 元）是兩個不同鏡頭——前者看權益變動（含未實現評價），後者看已實現可分配（淨利＋股票處分）。兩者不可相加，股票處分利得在賣出前已透過 OCI 進過淨值。</p>
+<details class="note-acc"><summary>說明：避免重複計算</summary><p class="sub" style="margin-top:10px"><strong>避免重複計算：</strong>綜合損益 EPS（34.13 元）與保留盈餘影響 EPS（逾 15 元）是兩個不同鏡頭——前者看權益變動（含未實現評價），後者看已實現可分配（淨利＋股票處分）。兩者不可相加，股票處分利得在賣出前已透過 OCI 進過淨值。</p></details>
 
 <h3>第二步：五個 EPS 口徑，國泰各是多少</h3>
 <div class="tblwrap"><table>
@@ -812,7 +1173,7 @@ section,.burger{scroll-margin-top:76px}
 <tr><td>3%</td><td>約 810</td><td>5.33</td><td>64.95</td><td>1.45</td><td>98.07</td><td>0.96</td></tr>
 <tr><td>5%</td><td>約 1,350</td><td>8.88</td><td>61.40</td><td>1.54</td><td>94.52</td><td>1.00</td></tr>
 </tbody></table></div>
-<p class="sub" style="margin-top:10px">怎麼讀：即使 AC 市價低 5%（稅後扣淨值約 11.9%），調整後 P/B 升至 1.54 倍、含 CSM 後約 1.00 倍。兩個極端都失真——只扣 AC 不加 CSM 高估傷害（壽險 AC 與保險負債匹配、持有到期本金收回），只加 CSM 不扣 AC 則假裝利率損失不存在。CSM 5,678 億元、新契約 CSM 852 億元雙居冠，是未來利潤蓄水池，但 CSM 逐期釋放、不是現值可全數加回淨值，公司揭露的含 CSM BVPS 103.4 元應視為上限參考。商譽方面國泰乾淨：無形資產 301.7 億元占淨值僅 2.65%，有形 BVPS 69.34 元、有形 P/B 1.36 倍，與帳面幾乎無差——與台新新光、玉山完全不同（見第 5 章）。</p>
+<details class="note-acc"><summary>說明：怎麼讀：即使 AC 市價低 5%（稅後扣淨值約 </summary><p class="sub" style="margin-top:10px">怎麼讀：即使 AC 市價低 5%（稅後扣淨值約 11.9%），調整後 P/B 升至 1.54 倍、含 CSM 後約 1.00 倍。兩個極端都失真——只扣 AC 不加 CSM 高估傷害（壽險 AC 與保險負債匹配、持有到期本金收回），只加 CSM 不扣 AC 則假裝利率損失不存在。CSM 5,678 億元、新契約 CSM 852 億元雙居冠，是未來利潤蓄水池，但 CSM 逐期釋放、不是現值可全數加回淨值，公司揭露的含 CSM BVPS 103.4 元應視為上限參考。商譽方面國泰乾淨：無形資產 301.7 億元占淨值僅 2.65%，有形 BVPS 69.34 元、有形 P/B 1.36 倍，與帳面幾乎無差——與台新新光、玉山完全不同（見第 5 章）。</p></details>
 
 <h3>所以國泰 94.40 元合不合理？</h3>
 <div class="two">
@@ -827,11 +1188,10 @@ section,.burger{scroll-margin-top:76px}
 <li>12 月法人籌碼外資賣超 20,073 張、投信賣超 14,211 張，資金面未表態（惟 12 月以 ETF 換股為主，鑑別度低，見第 4 章）。</li>
 </ul></div>
 </div>
-<p class="sub" style="margin-top:12px">判讀（相對位置，非買賣建議）：國泰是「債損已大半進淨值、股票利得已實現進保留盈餘、但 AC 尾巴未揭露」的折價。市場給 1.34 倍 P/B，大致在為 AC 未知與淨值波動打折；若 AC 實際未認列接近 5% 情境且不計 CSM，合理 P/B 應看 1.54 倍、折價消失，若計入 CSM 則仍便宜。真正的答案要等完整財報 PDF 的 AC 公允價值附註——這是國泰估值最後一塊拼圖，列為待補。</p>
-<div class="note"><strong>國泰專章缺口：</strong>金控層級 AC 公允價值、FVOCI 債券已實現處分金額、累計 FVOCI 未實現的債券／股票拆分、核心 EPS 一次性項目，均尚未核實；經濟 EPS 與 AC 情境為敏感度推算、非查證值。避險成本 1.17%、外匯價格變動準備金 1,425 億元為法說揭露。</div>
+<details class="note-acc"><summary>說明：判讀（相對位置，非買賣建議）</summary><p class="sub" style="margin-top:12px">判讀（相對位置，非買賣建議）：國泰是「債損已大半進淨值、股票利得已實現進保留盈餘、但 AC 尾巴未揭露」的折價。市場給 1.34 倍 P/B，大致在為 AC 未知與淨值波動打折；若 AC 實際未認列接近 5% 情境且不計 CSM，合理 P/B 應看 1.54 倍、折價消失，若計入 CSM 則仍便宜。真正的答案要等完整財報 PDF 的 AC 公允價值附註——這是國泰估值最後一塊拼圖，列為待補。</p><div class="note"><strong>國泰專章缺口：</strong>金控層級 AC 公允價值、FVOCI 債券已實現處分金額、累計 FVOCI 未實現的債券／股票拆分、核心 EPS 一次性項目，均尚未核實；經濟 EPS 與 AC 情境為敏感度推算、非查證值。避險成本 1.17%、外匯價格變動準備金 1,425 億元為法說揭露。</div></details>
 </section><section id="realpl">
 <h2>專章三：真實損益逐項拆解——每一項都列，才知道真實損益</h2>
-<p class="sub">2026 前三季流量，金額單位：億元；真實 EPS 單位：元／股。逐項數字依 2027-01-01 資料底稿（彙整 MOPS 2026Q3 財報等，來源見<a href="#sources">第 12 章</a>）。本章與<a href="#panorama">全貌總表</a>是一組：全貌總表看<strong>存量</strong>（2026-09-30 淨值扣 AC、扣商譽、加 CSM），本章看<strong>流量</strong>（前三季每一項損益加總）。</p>
+<details class="note-acc"><summary>說明：2026 前三季流量，金額單位</summary><p class="sub">2026 前三季流量，金額單位：億元；真實 EPS 單位：元／股。逐項數字依 2027-01-01 資料底稿（彙整 MOPS 2026Q3 財報等，來源見<a href="#sources">第 12 章</a>）。本章與<a href="#panorama">全貌總表</a>是一組：全貌總表看<strong>存量</strong>（2026-09-30 淨值扣 AC、扣商譽、加 CSM），本章看<strong>流量</strong>（前三季每一項損益加總）。</p></details>
 <p class="verdict">逐項全列的結論：<strong>2026 前三季真實經濟損益最高是富邦 3,798.7 億元（真實 EPS 26.27 元）、國泰 3,456.5 億元（22.74 元）、中信 2,070.8 億元（10.41 元）</strong>，是帳面淨利的約 3.0–3.3 倍——但這是台股大漲年股票評價＋保險負債抵銷灌出來的，<strong>不可年化、不可當常態獲利</strong>。同一期間利率的真實成本（債券 OCI＋AC 推估變動）國泰合計 −4,222.2 億元、富邦 −2,573.6 億元、台新新光 −2,419.8 億元，全部被股票與負債兩邊蓋過去。銀行型則相反：第一真實 EPS 1.00 元僅帳面 1.82 元的 55%、合庫 0.86 元為帳面 70%、玉山 1.13 元為帳面 57%——沒有股票大漲可蓋，債券與 AC 成本直接吃掉獲利。<strong>不能一邊算、一邊不算：債券虧、股票賺、負債賺、AC 藏虧，四邊同列才是完整圖像。</strong></p>
 
 <h3>公式與口徑（讀數字前先讀）</h3>
@@ -855,7 +1215,7 @@ section,.burger{scroll-margin-top:76px}
 <caption>真實損益逐項拆解（紅漲綠跌；AC 欄為推估、殘差標 * 為推算殘差、查不到標尚未核實；手機可橫捲，首欄固定）</caption>
 <thead><tr><th>金控</th><th>帳面淨利（歸母）</th><th>債券 FVOCI 未實現 OCI</th><th>股票 FVOCI 未實現 OCI</th><th>保險財務 OCI</th><th>其他 OCI 及所得稅殘差</th><th>綜合損益（歸母）</th><th>AC 推估未認列變動（稅後）</th><th>真實經濟損益總計</th><th>真實 EPS（元）</th><th>股票處分進保留盈餘（並列）</th><th>債券已實現進 P&amp;L（並列）</th><th>商譽減損（本期）</th></tr></thead>
 <tbody><tr><td>華南金 <span class='na'>2880</span></td><td><span class="posv">+263.7</span></td><td><span class="neg">−41.8</span></td><td><span class="na">尚未核實</span></td><td>—</td><td><span class="posv">+121.6</span>*</td><td><strong><span class="posv">+343.5</span></strong></td><td><span class="neg">−69.9</span><small>推估</small></td><td class='hl'><span class="posv">+273.6</span></td><td class='hl'>1.95</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>富邦金 <span class='na'>2881</span></td><td><span class="posv">+1,272.4</span></td><td><span class="neg">−1,294.3</span></td><td><span class="posv">+2,937.6</span></td><td><span class="posv">+2,608.8</span></td><td><span class="neg">−446.5</span></td><td><strong><span class="posv">+5,078.0</span></strong></td><td><span class="neg">−1,279.3</span><small>推估</small></td><td class='hl'><span class="posv">+3,798.7</span></td><td class='hl'>26.27</td><td><span class="posv">+1,227.4</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>國泰金 <span class='na'>2882</span></td><td><span class="posv">+1,055.0</span></td><td><span class="neg">−2,490.4</span></td><td><span class="posv">+3,277.7</span></td><td><span class="posv">+3,836.0</span></td><td><span class="neg">−490.0</span></td><td><strong><span class="posv">+5,188.3</span></strong></td><td><span class="neg">−1,731.8</span><small>推估</small></td><td class='hl'><span class="posv">+3,456.5</span></td><td class='hl'>22.74</td><td><span class="posv">+1,183.4</span></td><td><span class="posv">+188.6</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>凱基金 <span class='na'>2883</span></td><td><span class="posv">+389.3</span></td><td><span class="neg">−480.7</span></td><td><span class="posv">+1,119.6</span></td><td><span class="na">尚未核實</span></td><td><span class="posv">+864.2</span>*</td><td><strong><span class="posv">+1,892.4</span></strong></td><td><span class="neg">−494.3</span><small>推估</small></td><td class='hl'><span class="posv">+1,398.1</span></td><td class='hl'>8.11</td><td><span class="posv">+547.0</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>玉山金 <span class='na'>2884</span></td><td><span class="posv">+325.7</span></td><td><span class="neg">−200.9</span></td><td><span class="posv">+162.4</span></td><td><span class="na">尚未核實</span></td><td><span class="posv">+87.3</span>*</td><td><strong><span class="posv">+374.6</span></strong></td><td><span class="neg">−189.5</span><small>推估</small></td><td class='hl'><span class="posv">+185.1</span></td><td class='hl'>1.13</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>元大金 <span class='na'>2885</span></td><td><span class="posv">+549.6</span></td><td><span class="neg">−124.0</span></td><td><span class="posv">+337.5</span></td><td><span class="na">尚未核實</span></td><td><span class="posv">+176.5</span>*</td><td><strong><span class="posv">+939.6</span></strong></td><td><span class="neg">−98.1</span><small>推估</small></td><td class='hl'><span class="posv">+841.4</span></td><td class='hl'>6.06</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>兆豐金 <span class='na'>2886</span></td><td><span class="posv">+328.5</span></td><td><span class="neg">−88.1</span></td><td><span class="na">尚未核實</span></td><td>—</td><td><span class="posv">+181.8</span>*</td><td><strong><span class="posv">+422.2</span></strong></td><td><span class="neg">−28.6</span><small>推估</small></td><td class='hl'><span class="posv">+393.6</span></td><td class='hl'>2.65</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>台新新光金 <span class='na'>2887</span></td><td><span class="posv">+641.2</span></td><td><span class="neg">−1,408.2</span></td><td><span class="posv">+1,201.8</span></td><td><span class="posv">+1,874.0</span></td><td><span class="neg">−265.1</span></td><td><strong><span class="posv">+2,043.7</span></strong></td><td><span class="neg">−1,011.6</span><small>推估</small></td><td class='hl'><span class="posv">+1,032.1</span></td><td class='hl'>3.98</td><td>589（新壽層級）</td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>國票金 <span class='na'>2889</span></td><td><span class="posv">+36.9</span></td><td><span class="neg">−34.6</span></td><td><span class="na">尚未核實</span></td><td>—</td><td><span class="posv">+33.7</span>*</td><td><strong><span class="posv">+36.0</span></strong></td><td><span class="neg">−0.5</span><small>推估</small></td><td class='hl'><span class="posv">+35.5</span></td><td class='hl'>0.97</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>永豐金 <span class='na'>2890</span></td><td><span class="posv">+368.6</span></td><td><span class="neg">−75.8</span></td><td><span class="posv">+79.5</span></td><td>—</td><td><span class="posv">+9.1</span></td><td><strong><span class="posv">+381.3</span></strong></td><td><span class="neg">−49.6</span><small>推估</small></td><td class='hl'><span class="posv">+331.7</span></td><td class='hl'>2.24</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>中信金 <span class='na'>2891</span></td><td><span class="posv">+632.4</span></td><td><span class="neg">−589.2</span></td><td><span class="posv">+1,951.3</span></td><td><span class="posv">+1,001.7</span></td><td><span class="neg">−248.8</span></td><td><strong><span class="posv">+2,747.4</span></strong></td><td><span class="neg">−676.6</span><small>推估</small></td><td class='hl'><span class="posv">+2,070.8</span></td><td class='hl'>10.41</td><td><span class="posv">+682.3</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>第一金 <span class='na'>2892</span></td><td><span class="posv">+262.3</span></td><td><span class="neg">−141.5</span></td><td><span class="na">尚未核實</span></td><td>—</td><td><span class="posv">+268.5</span>*</td><td><strong><span class="posv">+389.3</span></strong></td><td><span class="neg">−245.7</span><small>推估</small></td><td class='hl'><span class="posv">+143.5</span></td><td class='hl'>1.00</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr><tr><td>合庫金 <span class='na'>5880</span></td><td><span class="posv">+196.1</span></td><td><span class="neg">−118.6</span></td><td><span class="na">尚未核實</span></td><td>—</td><td><span class="posv">+195.2</span>*</td><td><strong><span class="posv">+272.7</span></strong></td><td><span class="neg">−135.2</span><small>推估</small></td><td class='hl'><span class="posv">+137.5</span></td><td class='hl'>0.86</td><td><span class="na">尚未核實</span></td><td><span class="na">尚未核實</span></td><td><span class='na'>尚未核實</span></td></tr></tbody></table></div>
-<p class="sub" style="margin-top:10px">表註：①加總驗算：帳面淨利＋債券＋股票＋保險財務＋殘差＝綜合損益，綜合損益＋AC 推估＝真實經濟損益總計（四捨五入差 ≤0.1 億）。②股票處分、債券已實現兩欄<strong>不可再加進總計</strong>（理由見上方口徑框）；台新新光股票處分 589 億為新光人壽子公司層級，金控歸屬拆分尚未核實。③商譽減損：13 家前三季均未查得認列，標尚未核實——未查得不等於確定為零；台新新光商譽 6,559 億、玉山 1,557 億是存量風險（全貌總表已扣），不是本期損益，不在本表重複扣。④真實 EPS 股數為歸母淨利÷帳面 EPS 反推（推算，特別股金控誤差約 1–3%）。</p>
+<details class="note-acc"><summary>說明：表註：①加總驗算：帳面淨利＋債券＋股票＋保險財務</summary><p class="sub" style="margin-top:10px">表註：①加總驗算：帳面淨利＋債券＋股票＋保險財務＋殘差＝綜合損益，綜合損益＋AC 推估＝真實經濟損益總計（四捨五入差 ≤0.1 億）。②股票處分、債券已實現兩欄<strong>不可再加進總計</strong>（理由見上方口徑框）；台新新光股票處分 589 億為新光人壽子公司層級，金控歸屬拆分尚未核實。③商譽減損：13 家前三季均未查得認列，標尚未核實——未查得不等於確定為零；台新新光商譽 6,559 億、玉山 1,557 億是存量風險（全貌總表已扣），不是本期損益，不在本表重複扣。④真實 EPS 股數為歸母淨利÷帳面 EPS 反推（推算，特別股金控誤差約 1–3%）。</p></details>
 
 <h3>每家瀑布拆解：從帳面淨利一步步走到真實損益</h3>
 <p class="sub">紅漲綠跌、深藍為小計／總計；條長依<strong>該家最大單項</strong>比例（各家尺度不同，跨家比大小看數字、不要比條長）。「尚未核實」項無條，其金額併入殘差欄。</p>
@@ -876,24 +1236,23 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>元大真實 6.06 元（帳面 153%）、兆豐 2.65 元（120%）</strong>：股票 OCI／殘差貢獻大，證券景氣與持股評價同向，景氣反轉時真實 EPS 落差會大於帳面。</li>
 </ul></div>
 </div>
-<div class="note"><strong>與全貌總表合看：</strong>全貌總表回答「淨值真不真」（存量：扣 AC、扣商譽、加 CSM），本章回答「本期賺的是真是假」（流量：每一項損益加總）。凱基兩邊都相對便宜（全貌 P/B 約 1.01 倍、真實 EPS 8.11 元），台新新光流量被股票蓋過、存量被商譽吞掉，兩張表合看才完整。推估與殘差已明示，查不到標尚未核實；本章為公開資訊整理與相對比較，不構成投資建議。</div>
-</section></div><div class="panel" id="panel-t4"><section id="overview">
+<details class="note-acc"><summary>說明：與全貌總表合看</summary><div class="note"><strong>與全貌總表合看：</strong>全貌總表回答「淨值真不真」（存量：扣 AC、扣商譽、加 CSM），本章回答「本期賺的是真是假」（流量：每一項損益加總）。凱基兩邊都相對便宜（全貌 P/B 約 1.01 倍、真實 EPS 8.11 元），台新新光流量被股票蓋過、存量被商譽吞掉，兩張表合看才完整。推估與殘差已明示，查不到標尚未核實；本章為公開資訊整理與相對比較，不構成投資建議。</div></details>
+</section></div></details><details class="acc" id="acc-t4"><summary><span>全貌淨值：扣 AC、扣商譽、加 CSM<small>列表總表、商譽、AC 推估、股價位階評分方法</small></span></summary><div class="acc-body"><section id="overview">
 <h2>列表總表：一眼看完 13 家比較結果</h2>
-<p class="sub">依綜合評分排序（越高越便宜，評分方法見<a href="#valuation">第 4 章</a>）。股價為 2026-12-31 封關價；帳面／有形 P/B 以 2026Q3 普通股每股淨值計算（2026-09-30），有形淨值＝淨值－無形資產總額（MOPS 無形資產含商譽，不重複扣，見<a href="#goodwill">第 5 章</a>）；五年位階為 P/B 五年區間位置（* 為分布百分位，口徑不同）；殖利率為 2025 年度現金股利÷封關價。EPS 為 2026 前三季：<strong>真實 EPS 以債券 OCI 調整後為主</strong>（帳面 EPS＋債券 OCI 稅後流量÷股數），經濟 EPS 為含 AC 未認列變動的推算、非查證值（國泰 BVPS 採法說揭露值 71.40 元、P/B 1.32，與第 3、4 章計算值 70.28 元、P/B 1.34 口徑略異；見<a href="#realeps">第 6 章</a>）。</p>
+<details class="note-acc"><summary>說明：依綜合評分排序（越高越便宜，評分方法見第 4 章）</summary><p class="sub">依綜合評分排序（越高越便宜，評分方法見<a href="#valuation">第 4 章</a>）。股價為 2026-12-31 封關價；帳面／有形 P/B 以 2026Q3 普通股每股淨值計算（2026-09-30），有形淨值＝淨值－無形資產總額（MOPS 無形資產含商譽，不重複扣，見<a href="#goodwill">第 5 章</a>）；五年位階為 P/B 五年區間位置（* 為分布百分位，口徑不同）；殖利率為 2025 年度現金股利÷封關價。EPS 為 2026 前三季：<strong>真實 EPS 以債券 OCI 調整後為主</strong>（帳面 EPS＋債券 OCI 稅後流量÷股數），經濟 EPS 為含 AC 未認列變動的推算、非查證值（國泰 BVPS 採法說揭露值 71.40 元、P/B 1.32，與第 3、4 章計算值 70.28 元、P/B 1.34 口徑略異；見<a href="#realeps">第 6 章</a>）。</p></details>
 <p class="verdict">一眼結論：凱基、國票、國泰相對便宜且有形 P/B 與帳面接近；<strong>台新新光帳面 P/B 1.17 看似便宜，但商譽 6,559 億元占淨值 91.4%、普通股有形每股淨值 −0.65 元，有形 P/B 不適用——便宜是損失轉商譽撐出來的，評分 75 未含商譽減損風險，必須打折看</strong>；玉山有形 P/B 3.53 倍為全場最高（商譽占淨值 44.6%）。真實 EPS 方面，壽險金控債券 OCI 調整後大幅低於帳面（國泰 −6.17、台新新光 −1.87），但須加回保險負債抵銷判讀；銀行型中兆豐、永豐、元大、華南的真實 EPS 最接近帳面。</p>
 <div class="ov-head"><span>金控（評分）</span><span style="text-align:right">股價（元）</span><span style="text-align:right">帳面／有形 P/B</span><span>P/B 五年位階</span><span style="text-align:right">殖利率</span><span style="text-align:right">評分</span><span>帳面 EPS → 真實 EPS（債券 OCI 調整後）／經濟 EPS 推算</span></div>
 <div id="ovBox"></div>
-<p class="sub" style="margin-top:10px">怎麼讀真實 EPS：債券 OCI 調整把利率上升的債券損失扣回 EPS，但壽險金控尚未加回保險負債折現抵銷，單看會高估傷害——含保險抵銷的經濟 EPS 推算：富邦 7.23、國泰 2.61、中信 1.44、台新新光約 0.01（最嚴重，帳面獲利幾乎全被債券＋AC 市價成本吃掉）。經濟 EPS 為資產面全按市價的壓力口徑推算，不是可配息獲利；壽險 FVOCI 股票處分利益不進帳面 EPS（富邦每股約 8.49 元），帳面 EPS 另一頭又低估已實現利得，兩頭扭曲須併看第 6 章。</p>
-<div class="note"><strong>商譽警示：</strong>台新新光與玉山的商譽皆源於併購淨負債的壽險公司——債券評價損失沒有消失，而是轉成商譽掛在資產負債表。商譽不攤銷、每年減損測試，減損一旦認列直接打淨值與股利能力。這兩家的帳面 P/B 與綜合評分都要以有形淨值重新理解。</div>
+<details class="note-acc"><summary>說明：怎麼讀真實 EPS</summary><p class="sub" style="margin-top:10px">怎麼讀真實 EPS：債券 OCI 調整把利率上升的債券損失扣回 EPS，但壽險金控尚未加回保險負債折現抵銷，單看會高估傷害——含保險抵銷的經濟 EPS 推算：富邦 7.23、國泰 2.61、中信 1.44、台新新光約 0.01（最嚴重，帳面獲利幾乎全被債券＋AC 市價成本吃掉）。經濟 EPS 為資產面全按市價的壓力口徑推算，不是可配息獲利；壽險 FVOCI 股票處分利益不進帳面 EPS（富邦每股約 8.49 元），帳面 EPS 另一頭又低估已實現利得，兩頭扭曲須併看第 6 章。</p><div class="note"><strong>商譽警示：</strong>台新新光與玉山的商譽皆源於併購淨負債的壽險公司——債券評價損失沒有消失，而是轉成商譽掛在資產負債表。商譽不攤銷、每年減損測試，減損一旦認列直接打淨值與股利能力。這兩家的帳面 P/B 與綜合評分都要以有形淨值重新理解。</div></details>
 
 <h3 id="panorama">全貌總表：扣 AC、扣商譽／無形資產、加 CSM，13 家一張表看全貌</h3>
 <p class="verdict">全貌結論先行：<strong>真便宜的是凱基（全貌 P/B 約 1.01 倍，AC 扣掉被 CSM 補回，帳面便宜是真的）與國票（1.07 倍、幾乎無隱藏損失）；假便宜的是台新新光（帳面 1.17 倍 → 全貌 4.66 倍，商譽吞掉淨值）與玉山（1.87 → 2.90 倍）；國泰帳面 1.32 → 全貌 1.47 倍，屬合理而非便宜；富邦、中信帳面偏貴、全貌更貴（1.89、1.79 倍），但有 CSM 支撐，貴得有理由。</strong>最重要的一句：全貌調整不會把貴變便宜——13 家中只有凱基全貌 P/B 略低於帳面，其餘全部更高；它戳破的是假便宜，不是製造便宜。</p>
-<p class="sub"><strong>公式：全貌調整後 BVPS ＝ 帳面 BVPS − AC 推估未認列損失稅後每股 − 無形資產每股 ＋ 稅後 CSM 每股</strong>（稅率假設 20%，非各公司實際稅率）；全貌調整後 P/B ＝ 2026-12-31 封關價 ÷ 全貌調整後 BVPS。帳面 BVPS 為 2026Q3 普通股口徑（2026-09-30，有特別股者已扣除特別股權益）；每股換算以普通股股數計（第 5 章）。AC 欄<strong>富邦 43.95 元為財報附註查證值</strong>（未認列損失稅前 7,695 億元、折價率 21.9%），<strong>其餘 12 家為推估區間</strong>（專章二錨點校準：富邦 21.9% 查證、第一銀 2.8%、凱基銀 0.1%，壽險長久期折價大、銀行僅 0–3%），全貌 BVPS／P/B 的區間即由 AC 區間傳播，中間值供排序。手機可橫捲，首欄固定。</p>
+<details class="note-acc"><summary>說明：公式：全貌調整後 BVPS ＝ 帳面 BVPS </summary><p class="sub"><strong>公式：全貌調整後 BVPS ＝ 帳面 BVPS − AC 推估未認列損失稅後每股 − 無形資產每股 ＋ 稅後 CSM 每股</strong>（稅率假設 20%，非各公司實際稅率）；全貌調整後 P/B ＝ 2026-12-31 封關價 ÷ 全貌調整後 BVPS。帳面 BVPS 為 2026Q3 普通股口徑（2026-09-30，有特別股者已扣除特別股權益）；每股換算以普通股股數計（第 5 章）。AC 欄<strong>富邦 43.95 元為財報附註查證值</strong>（未認列損失稅前 7,695 億元、折價率 21.9%），<strong>其餘 12 家為推估區間</strong>（專章二錨點校準：富邦 21.9% 查證、第一銀 2.8%、凱基銀 0.1%，壽險長久期折價大、銀行僅 0–3%），全貌 BVPS／P/B 的區間即由 AC 區間傳播，中間值供排序。手機可橫捲，首欄固定。</p></details>
 <div class="tblwrap"><table class="pano">
 <caption>全貌總表（股價 2026-12-31 封關；BVPS／無形資產／CSM 為 2026-09-30；每股金額單位：元）</caption>
 <thead><tr><th>公司</th><th>類型</th><th>股價</th><th>帳面 BVPS</th><th>帳面 P/B</th><th>扣 AC 未認列稅後／股</th><th>扣無形資產／股（有形口徑）</th><th>加稅後 CSM／股</th><th>全貌調整後 BVPS</th><th>全貌調整後 P/B</th><th>帳面 EPS（前三季）</th><th>真實／經濟 EPS</th><th>殖利率</th><th>P/B 五年位階</th><th>綜合評分</th></tr></thead>
 <tbody><tr class='grp'><td colspan='15'>壽險型（含重要壽險子公司）——CSM 是 AC 損失的關鍵抵銷，須一起看</td></tr><tr><td>凱基金 <span class='na'>2883</span></td><td class='l2'>證券型†</td><td>27.85</td><td>27.11</td><td>1.03</td><td>−8.16–13.18<small>中 10.67</small></td><td>−0.35</td><td>+11.60</td><td class='hl'>27.70<small>25.18–30.20</small></td><td class='hl'>1.01<small>0.92–1.11</small></td><td>2.26</td><td>尚未核實<small>債券 OCI 調整後 0.03</small></td><td>3.59%</td><td>26.1%</td><td><span class='score'>78</span></td></tr><tr><td>國泰金 <span class='na'>2882</span></td><td class='l2'>壽險型</td><td>94.40</td><td>71.40</td><td>1.32</td><td>−29.44–42.33<small>中 35.89</small></td><td>−2.06</td><td>+30.97</td><td class='hl'>64.42<small>57.98–70.86</small></td><td class='hl'>1.47<small>1.33–1.63</small></td><td>6.94</td><td>2.61<small>含保險抵銷經濟 EPS</small></td><td>3.71%</td><td>35.2%</td><td><span class='score'>70</span></td></tr><tr><td>中信金 <span class='na'>2891</span></td><td class='l2'>銀行型†</td><td>57.90</td><td>35.55</td><td>1.63</td><td>−5.87–10.90<small>中 8.38</small></td><td>−2.04</td><td>+7.22</td><td class='hl'>32.35<small>29.83–34.86</small></td><td class='hl'>1.79<small>1.66–1.94</small></td><td>3.18</td><td>1.44<small>含保險抵銷經濟 EPS</small></td><td>4.32%</td><td>36.8%</td><td><span class='score'>58</span></td></tr><tr><td>富邦金 <span class='na'>2881</span></td><td class='l2'>壽險型</td><td>127.00</td><td>88.90</td><td>1.43</td><td>−43.95<small>查證值</small></td><td>−2.49</td><td>+24.57</td><td class='hl'>67.03<small>查證 AC，無區間</small></td><td class='hl'>1.89<small>—</small></td><td>8.80</td><td>7.23<small>含保險抵銷經濟 EPS</small></td><td>3.35%</td><td>50.0%</td><td><span class='score'>52</span></td></tr><tr><td>台新新光金 <span class='na'>2887</span></td><td class='l2'>壽險型</td><td>30.65</td><td>26.17</td><td>1.17</td><td>−1.43–3.71<small>中 2.28</small></td><td>−26.82</td><td>+9.51</td><td class='hl'>6.58<small>5.15–7.43</small></td><td class='hl'>4.66<small>4.12–5.95</small></td><td>2.47</td><td>約 0.01<small>含保險抵銷經濟 EPS</small></td><td>3.26%</td><td>42.3%</td><td><span class='score'>75</span></td></tr><tr class='grp'><td colspan='15'>銀行型／證券型——AC 損失小、全貌接近帳面，貴賤回到 ROE 與配息（玉山、元大含壽險 CSM）</td></tr><tr><td>國票金 <span class='na'>2889</span></td><td class='l2'>證券型</td><td>13.50</td><td>12.66</td><td>1.07</td><td>−約 0.02<small>推估</small></td><td>−0.08</td><td>—</td><td class='hl'>12.56<small>—</small></td><td class='hl'>1.07<small>—</small></td><td>1.01</td><td>0.24<small>經濟 EPS 推算</small></td><td>3.70%</td><td>22.5%</td><td><span class='score'>68</span></td></tr><tr><td>合庫金 <span class='na'>5880</span></td><td class='l2'>銀行型</td><td>24.15</td><td>18.27</td><td>1.32</td><td>−0.80–2.00<small>中 1.40</small></td><td>−0.30</td><td>尚未核實‡</td><td class='hl'>16.57‡<small>15.97–17.17</small></td><td class='hl'>1.46‡<small>1.41–1.51</small></td><td>1.22</td><td>−0.21<small>經濟 EPS 推算</small></td><td>3.31%</td><td>分布第 14 百分位*</td><td><span class='score'>62</span></td></tr><tr><td>兆豐金 <span class='na'>2886</span></td><td class='l2'>銀行型</td><td>43.15</td><td>27.53</td><td>1.57</td><td>−0.19–0.77<small>中 0.48</small></td><td>−0.10</td><td>—</td><td class='hl'>26.95<small>26.67–27.24</small></td><td class='hl'>1.60<small>1.58–1.62</small></td><td>2.21</td><td>1.54<small>經濟 EPS 推算</small></td><td>4.06%</td><td>30.8%</td><td><span class='score'>50</span></td></tr><tr><td>第一金 <span class='na'>2892</span></td><td class='l2'>銀行型</td><td>32.40</td><td>21.50</td><td>1.51</td><td>−1.54–2.00<small>中 1.60</small></td><td>−0.08</td><td>—</td><td class='hl'>19.83<small>19.43–19.88</small></td><td class='hl'>1.63<small>1.63–1.67</small></td><td>1.82</td><td>−0.67<small>經濟 EPS 推算</small></td><td>4.01%</td><td>22.5%</td><td><span class='score'>42</span></td></tr><tr><td>永豐金 <span class='na'>2890</span></td><td class='l2'>銀行型</td><td>32.60</td><td>18.95</td><td>1.72</td><td>−0.10–0.68<small>中 0.39</small></td><td>−0.85</td><td>—</td><td class='hl'>17.71<small>17.42–18.00</small></td><td class='hl'>1.84<small>1.81–1.87</small></td><td>2.49</td><td>1.74<small>經濟 EPS 推算</small></td><td>3.37%</td><td>40.6%</td><td><span class='score'>57</span></td></tr><tr><td>元大金 <span class='na'>2885</span></td><td class='l2'>證券型</td><td>58.20</td><td>29.45</td><td>1.98</td><td>−0.87–2.01<small>中 1.44</small></td><td>−2.19</td><td>+2.68</td><td class='hl'>28.49<small>27.92–29.07</small></td><td class='hl'>2.04<small>2.00–2.08</small></td><td>3.96</td><td>2.54<small>經濟 EPS 推算§</small></td><td>3.09%</td><td>分布第 89 百分位*</td><td><span class='score'>36</span></td></tr><tr><td>華南金 <span class='na'>2880</span></td><td class='l2'>銀行型</td><td>35.45</td><td>17.93</td><td>1.98</td><td>−1.22–2.93<small>中 1.95</small></td><td>−0.08</td><td>—</td><td class='hl'>15.90<small>14.93–16.63</small></td><td class='hl'>2.23<small>2.13–2.38</small></td><td>1.88</td><td>1.14<small>經濟 EPS 推算</small></td><td>3.81%</td><td>36.6%</td><td><span class='score'>32</span></td></tr><tr><td>玉山金 <span class='na'>2884</span></td><td class='l2'>銀行型†</td><td>36.90</td><td>19.69</td><td>1.87</td><td>−0.67–2.24<small>中 1.35</small></td><td>−9.25</td><td>+3.61</td><td class='hl'>12.71<small>11.81–13.38</small></td><td class='hl'>2.90<small>2.76–3.12</small></td><td>1.99</td><td>−0.15<small>經濟 EPS 推算§</small></td><td>3.79%</td><td>20.8%</td><td><span class='score'>38</span></td></tr></tbody></table></div>
-<p class="sub" style="margin-top:10px">表註（讀數字前先讀）：①<strong>無形資產總額已含商譽</strong>（MOPS 科目 19000），本表只扣一次，不可再加扣商譽；商譽單獨金額除台新新光（6,559 億）、玉山（新認列 1,557.1 億，暫定）外多數尚未核實，故以無形資產總額作有形口徑（第 5 章）。②<strong>台新新光與玉山的商譽／AC 重疊</strong>：兩家合併時壽險債券損失已按公允價值重置、轉進商譽，AC 推估已改用合併後低折價率（台新新光 4%、玉山 3%，專章二），重疊有限；<strong>保守讀法</strong>（商譽與 AC 全扣，即表列值）台新新光全貌 P/B 4.66 倍、玉山 2.90 倍；<strong>寬鬆讀法</strong>（假設 AC 推估與商譽完全重疊、不再扣 AC）台新新光全貌 BVPS 8.86 元、P/B 3.46 倍，玉山 14.05 元、2.63 倍——兩種讀法都遠高於帳面，假便宜的結論不變，真值介於其間、較靠近保守端。③CSM 總額：富邦人壽 4,302 億、國泰人壽 5,678 億、台灣人壽（中信）1,774.74 億、凱基人壽 2,462 億、新光人壽 2,986 億、元大人壽 463.83 億、玉山人壽約 800 億，稅後每股＝CSM×（1−20%）÷普通股股數；富邦、國泰公司揭露含 CSM BVPS（114.8、103.4 元）隱含每股加回 25.90、32.00 元，高於本表公式值 24.57、30.97 元，本表較保守。CSM 是未來逐期釋放的利潤、不是現值，全數加回是上限參考。④†凱基證券貢獻最高但壽險 CSM 重大、中信銀行為主但台灣人壽 CSM 重大、玉山銀行為主但新併玉山人壽，判讀時歸壽險影響群。⑤‡合庫有人壽子公司但 CSM 未揭露（尚未核實），全貌 BVPS 未加 CSM、為下限，P/B 為上限。⑥§元大、玉山保險財務 OCI 流量尚未核實，經濟 EPS 為資產面推算、未加負債抵銷，偏保守。⑦綜合評分沿用第 4 章（未含全貌調整），台新新光 75、玉山 38 須依本表打折理解。⑧殖利率為 2025 年度現金股利÷封關價；五年位階為 P/B 五年區間位置，* 為分布百分位、口徑不同（第 4 章）。</p>
+<details class="note-acc"><summary>說明：表註（讀數字前先讀）</summary><p class="sub" style="margin-top:10px">表註（讀數字前先讀）：①<strong>無形資產總額已含商譽</strong>（MOPS 科目 19000），本表只扣一次，不可再加扣商譽；商譽單獨金額除台新新光（6,559 億）、玉山（新認列 1,557.1 億，暫定）外多數尚未核實，故以無形資產總額作有形口徑（第 5 章）。②<strong>台新新光與玉山的商譽／AC 重疊</strong>：兩家合併時壽險債券損失已按公允價值重置、轉進商譽，AC 推估已改用合併後低折價率（台新新光 4%、玉山 3%，專章二），重疊有限；<strong>保守讀法</strong>（商譽與 AC 全扣，即表列值）台新新光全貌 P/B 4.66 倍、玉山 2.90 倍；<strong>寬鬆讀法</strong>（假設 AC 推估與商譽完全重疊、不再扣 AC）台新新光全貌 BVPS 8.86 元、P/B 3.46 倍，玉山 14.05 元、2.63 倍——兩種讀法都遠高於帳面，假便宜的結論不變，真值介於其間、較靠近保守端。③CSM 總額：富邦人壽 4,302 億、國泰人壽 5,678 億、台灣人壽（中信）1,774.74 億、凱基人壽 2,462 億、新光人壽 2,986 億、元大人壽 463.83 億、玉山人壽約 800 億，稅後每股＝CSM×（1−20%）÷普通股股數；富邦、國泰公司揭露含 CSM BVPS（114.8、103.4 元）隱含每股加回 25.90、32.00 元，高於本表公式值 24.57、30.97 元，本表較保守。CSM 是未來逐期釋放的利潤、不是現值，全數加回是上限參考。④†凱基證券貢獻最高但壽險 CSM 重大、中信銀行為主但台灣人壽 CSM 重大、玉山銀行為主但新併玉山人壽，判讀時歸壽險影響群。⑤‡合庫有人壽子公司但 CSM 未揭露（尚未核實），全貌 BVPS 未加 CSM、為下限，P/B 為上限。⑥§元大、玉山保險財務 OCI 流量尚未核實，經濟 EPS 為資產面推算、未加負債抵銷，偏保守。⑦綜合評分沿用第 4 章（未含全貌調整），台新新光 75、玉山 38 須依本表打折理解。⑧殖利率為 2025 年度現金股利÷封關價；五年位階為 P/B 五年區間位置，* 為分布百分位、口徑不同（第 4 章）。</p></details>
 <div class="groups">
 <div class="group g-core"><span class="tag">壽險型判讀</span><h3>凱基、國泰抵銷完整；富邦、中信貴得有 CSM；台新新光假便宜</h3>
 <ul>
@@ -910,22 +1269,21 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>玉山是銀行型的例外</strong>：商譽使全貌 P/B 升至約 2.90 倍（寬鬆 2.63 倍），13 家中僅次於台新新光；CSM 每股僅加回 3.61 元，補不回無形資產每股 9.25 元。帳面 1.87 倍已不便宜，全貌更貴，併購綜效須證明商譽不減損。</li>
 </ul></div>
 </div>
-<div class="note"><strong>全貌判讀總結（相對位置，非買賣建議）：</strong>真便宜——凱基、國票；合理——國泰、合庫、兆豐、第一；貴得有 CSM／ROE 支撐——富邦、中信、永豐、元大；假便宜／全貌最貴——台新新光、玉山、華南。推估值與查證值已在表內標明，AC 推估誤差壽險型可能達 ±20–30%，引用全貌 P/B 須連區間一起引用；CSM 全數加回為上限、AC 持有到期損失收斂，兩端都不是現金價值。本表為公開資訊整理與相對比較，不構成投資建議或買賣推薦，投資前請自行查閱各公司財報與法說會資料。</div>
-<p class="sub" style="margin-top:12px"><strong>存量看全貌、流量看逐項：</strong>上表是 2026-09-30 淨值存量，表中「真實／經濟 EPS」為壓力口徑（扣債券＋AC、加保險抵銷、排除股票評價）。2026 前三季每一項損益——帳面淨利、債券／股票／保險財務 OCI、殘差、綜合損益、AC 推估變動、真實經濟損益總計與完整真實 EPS（含股票評價）——逐項拆解見<a href="#realpl">專章三：真實損益逐項拆解</a>，兩種 EPS 口徑不可混用，章內有對照說明。</p>
+<details class="note-acc"><summary>說明：全貌判讀總結（相對位置，非買賣建議）</summary><div class="note"><strong>全貌判讀總結（相對位置，非買賣建議）：</strong>真便宜——凱基、國票；合理——國泰、合庫、兆豐、第一；貴得有 CSM／ROE 支撐——富邦、中信、永豐、元大；假便宜／全貌最貴——台新新光、玉山、華南。推估值與查證值已在表內標明，AC 推估誤差壽險型可能達 ±20–30%，引用全貌 P/B 須連區間一起引用；CSM 全數加回為上限、AC 持有到期損失收斂，兩端都不是現金價值。本表為公開資訊整理與相對比較，不構成投資建議或買賣推薦，投資前請自行查閱各公司財報與法說會資料。</div><p class="sub" style="margin-top:12px"><strong>存量看全貌、流量看逐項：</strong>上表是 2026-09-30 淨值存量，表中「真實／經濟 EPS」為壓力口徑（扣債券＋AC、加保險抵銷、排除股票評價）。2026 前三季每一項損益——帳面淨利、債券／股票／保險財務 OCI、殘差、綜合損益、AC 推估變動、真實經濟損益總計與完整真實 EPS（含股票評價）——逐項拆解見<a href="#realpl">專章三：真實損益逐項拆解</a>，兩種 EPS 口徑不可混用，章內有對照說明。</p></details>
 
 </section><section id="goodwill">
 <h2>5. 商譽與有形淨值：損失轉成商譽，必須反映</h2>
-<p class="sub">2026Q3 合併資產負債表（2026-09-30），金額單位：億元；股價為 2026-12-31 封關價。來源：公開資訊觀測站各家 2026Q3 合併財報；台新新光商譽經經濟日報／聯合新聞網報導交叉支持；玉山商譽依其 2026Q3 合併財報報導。</p>
+<details class="note-acc"><summary>說明：商譽表口徑與來源</summary><p class="sub">2026Q3 合併資產負債表（2026-09-30），金額單位：億元；股價為 2026-12-31 封關價。來源：公開資訊觀測站各家 2026Q3 合併財報；台新新光商譽經經濟日報／聯合新聞網報導交叉支持；玉山商譽依其 2026Q3 合併財報報導。</p></details>
 <p class="verdict">兩家極端、其餘輕微：台新新光無形資產占淨值 93.9%、玉山 47.0%，是唯二商譽主導淨值的金控，皆源於 2025–2026 年併購淨負債的壽險公司（新光人壽、三商美邦人壽）。其餘 11 家無形資產占比均在 7.5% 以下，有形與帳面淨值差距有限。</p>
 <h3>口徑先講清楚，避免重複扣</h3>
-<dl class="defs">
+<details class="note-acc"><summary>名詞說明：有形淨值＝歸屬母公司權益－無形資產總額／商譽單獨金額多數尚未核實／有形 BVPS 與有形 P/B</summary><dl class="defs">
 <dt>有形淨值＝歸屬母公司權益－無形資產總額</dt>
 <dd>MOPS 金控合併資產負債表科目「19000 無形資產－淨額」是<strong>包含商譽</strong>的無形資產總額，不是商譽以外的其他無形資產。所以有形淨值直接扣總額即可，等同「淨值－商譽－其他無形資產」，不可把總額再加商譽重複扣除。</dd>
 <dt>商譽單獨金額多數尚未核實</dt>
 <dd>MOPS 2026Q3 電子申報版附註大幅簡化，只有無形資產總額、無商譽子科目。本章僅台新新光、玉山兩家有公開來源可核實商譽金額；其餘 11 家標「尚未核實」，並以無形資產總額／淨值作為商譽占比的<strong>上限</strong>（商譽占比必然 ≤ 此值），不可冒充商譽占比。</dd>
 <dt>有形 BVPS 與有形 P/B</dt>
 <dd>有形 BVPS＝BVPS－無形資產總額÷普通股股數（普通股觀點，已扣除特別股帳面價值）；有形淨值為集團觀點（含特別股權益），兩者差異即特別股帳面價值。有形 P/B＝封關價÷有形 BVPS。</dd>
-</dl>
+</dl></details>
 <h3>台新新光金：有形淨值極薄，普通股有形 BVPS 為負</h3>
 <p>台新金 2025-07-24 合併新光金：收購對價約 2,452 億元，新光金可辨認淨資產公允價值約<strong>負 4,103 億元</strong>（保險負債評價高、債券評價損失使負債大於資產），差額認列商譽約 <strong>6,559 億元</strong>，其中下推至新光人壽約 6,454 億元。這筆損失沒有消失，而是變成商譽掛在資產負債表上。</p>
 <div class="stats">
@@ -942,11 +1300,10 @@ section,.burger{scroll-margin-top:76px}
 <caption>商譽、無形資產與有形 P/B（億元；BVPS 為普通股口徑，* 為公司法說揭露值）</caption>
 <thead><tr><th>金控</th><th>商譽</th><th>無形資產總額（含商譽）</th><th>淨值</th><th>無形／淨值（商譽占比上限）</th><th>有形淨值</th><th>BVPS（元）</th><th>有形 BVPS（元）</th><th>封關價（元）</th><th>帳面 P/B</th><th>有形 P/B</th></tr></thead>
 <tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">有形 P/B 排序（高→低）：玉山 3.53、元大 2.14、華南 1.99、永豐 1.80、中信 1.73、兆豐 1.57、第一 1.51、富邦 1.47、國泰 1.36、合庫 1.34、國票 1.07、凱基 1.04；台新新光有形 BVPS 為負，不適用。次高無形占比為元大 7.45%、中信 5.49%、永豐 4.48%（併入京城銀行後無形資產由 2025Q3 約 82.4 億增至 125.4 億，商譽增額尚未核實）；兆豐、第一、華南、國票均低於 0.7%，有形與帳面幾乎無差異。</p>
-<div class="note"><strong>風險提示：</strong>台新新光與玉山的商譽皆建立在壽險可辨認淨負債之上，未來商譽減損測試（尤其利率與股市下行情境）是淨值與股利能力的關鍵變數；玉山商譽仍為暫定數。11 家商譽單獨金額需完整 PDF 財報或年報附註，尚未核實；永豐 2026Q3 數據尚待 MOPS 原始財報複核，凱基 BVPS 27.11 元為二手整理來源、待公司簡報原文複核。</div>
+<details class="note-acc"><summary>說明：有形 P/B 排序（高→低）</summary><p class="sub" style="margin-top:10px">有形 P/B 排序（高→低）：玉山 3.53、元大 2.14、華南 1.99、永豐 1.80、中信 1.73、兆豐 1.57、第一 1.51、富邦 1.47、國泰 1.36、合庫 1.34、國票 1.07、凱基 1.04；台新新光有形 BVPS 為負，不適用。次高無形占比為元大 7.45%、中信 5.49%、永豐 4.48%（併入京城銀行後無形資產由 2025Q3 約 82.4 億增至 125.4 億，商譽增額尚未核實）；兆豐、第一、華南、國票均低於 0.7%，有形與帳面幾乎無差異。</p><div class="note"><strong>風險提示：</strong>台新新光與玉山的商譽皆建立在壽險可辨認淨負債之上，未來商譽減損測試（尤其利率與股市下行情境）是淨值與股利能力的關鍵變數；玉山商譽仍為暫定數。11 家商譽單獨金額需完整 PDF 財報或年報附註，尚未核實；永豐 2026Q3 數據尚待 MOPS 原始財報複核，凱基 BVPS 27.11 元為二手整理來源、待公司簡報原文複核。</div></details>
 </section><section id="acestimate">
 <h2>專章二：AC 未認列損失推估——13 家到底藏了多少</h2>
-<p class="sub">2026-09-30 存量推估，金額單位：億元。富邦為財報附註查證值，其餘 12 家為本報告推估值（區間＋中間值），<strong>不是查證值</strong>；股價為 2026-12-31 封關價，稅率假設 20%（與第 3 章一致，非各公司實際稅率），每股扣減以歸母淨利÷帳面 EPS 反推股數換算（推算，特別股金控誤差約 1–3%）。</p>
+<details class="note-acc"><summary>說明：2026-09-30 存量推估，金額單位</summary><p class="sub">2026-09-30 存量推估，金額單位：億元。富邦為財報附註查證值，其餘 12 家為本報告推估值（區間＋中間值），<strong>不是查證值</strong>；股價為 2026-12-31 封關價，稅率假設 20%（與第 3 章一致，非各公司實際稅率），每股扣減以歸母淨利÷帳面 EPS 反推股數換算（推算，特別股金控誤差約 1–3%）。</p></details>
 <p class="verdict">推估結論：<strong>壽險型金控的 AC 隱藏損失稅後約占淨值 23–46%，銀行型僅 0–11%</strong>。金額最大是富邦實際 −7,695 億元、國泰推估約 −6,580 億元（區間 −5,400 至 −7,761 億元），其次凱基約 −2,263 億元、中信約 −2,062 億元。扣掉 AC 後國泰 P/B 由 1.34 倍升至約 2.65 倍、凱基由 1.03 倍升至約 1.68 倍；再加回 CSM（未來利潤蓄水池）後國泰約 1.37 倍、凱基約 0.99 倍、富邦 1.79 倍——市場價格大致落在「扣 AC」與「扣 AC 加 CSM」之間，等於已部分反映隱藏損失與 CSM 價值。台新新光、玉山推估折價率低，不是債券沒虧，而是合併時已按公允價值重置、損失轉進商譽（見第 5 章），再套用 20% 折價會重複計算。</p>
 
 <h3>為什麼必須推估：負債已評價，AC 資產沒評價</h3>
@@ -967,7 +1324,7 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>合併重置（台新新光、玉山）</strong>：新光金 2025-07-24、三商美邦 2026-09-01 合併時資產按公允價值認列，舊損失已進商譽與 FVOCI，剩餘 AC 只有合併後利率變動的損失，折價率僅取 4% 與 3%。這兩家要看的是商譽，不是 AC。</li>
 </ul></div>
 </div>
-<p class="sub" style="margin-top:10px">誤差來源：各家 AC 的幣別、久期、票息與買入年份不同，壽險型推估誤差可能達 ±20–30%，所以表中給區間、中間值僅供排序與量級判讀。AC 持有到期本金全數收回，未認列損失會隨到期收斂（pull-to-par），不等於將實現的現金損失；真正的風險是被迫出售、解約潮或資本適足率被迫認列的情境。</p>
+<details class="note-acc"><summary>說明：誤差來源</summary><p class="sub" style="margin-top:10px">誤差來源：各家 AC 的幣別、久期、票息與買入年份不同，壽險型推估誤差可能達 ±20–30%，所以表中給區間、中間值僅供排序與量級判讀。AC 持有到期本金全數收回，未認列損失會隨到期收斂（pull-to-par），不等於將實現的現金損失；真正的風險是被迫出售、解約潮或資本適足率被迫認列的情境。</p></details>
 
 <h3>13 家推估結果（依稅後損失占淨值排序）</h3>
 <div class="tblwrap"><table>
@@ -988,7 +1345,7 @@ section,.burger{scroll-margin-top:76px}
 <tr><td>兆豐金 2886</td><td>3,561</td><td>2.5%（1–4%）</td><td>約 −89（−36 至 −142）</td><td>約 −71</td><td><span class="pill p-good">1.7%</span></td><td>27.53 → 約 27.05</td><td>1.57 → 約 1.60</td><td>—</td></tr>
 <tr><td>國票金 2889</td><td>28</td><td>約 3%</td><td>約 −1</td><td>約 −1</td><td><span class="pill p-good">0.1%</span></td><td>12.66 → 約 12.64</td><td>1.07 → 約 1.07</td><td>—</td></tr>
 </tbody></table></div>
-<p class="sub" style="margin-top:10px">含 CSM 調整後 P/B：富邦、國泰以公司揭露含 CSM BVPS（114.8 元、103.4 元）扣同一筆 AC 每股損失；其餘壽險金控以壽險 CSM 餘額×（1−20% 稅率假設）÷股數推算（凱基 CSM 2,462 億、中信台灣人壽 1,774.74 億、台新新光新光人壽 2,986 億、玉山人壽約 800 億、元大人壽 463.83 億）。* 台新新光、玉山含 CSM 口徑未扣商譽，須與有形淨值併看（台新新光普通股有形 BVPS −0.65 元、玉山有形 P/B 3.53 倍，見第 5 章），單看含 CSM P/B 會高估便宜程度。永豐 AC 為約值。</p>
+<details class="note-acc"><summary>說明：含 CSM 調整後 P/B</summary><p class="sub" style="margin-top:10px">含 CSM 調整後 P/B：富邦、國泰以公司揭露含 CSM BVPS（114.8 元、103.4 元）扣同一筆 AC 每股損失；其餘壽險金控以壽險 CSM 餘額×（1−20% 稅率假設）÷股數推算（凱基 CSM 2,462 億、中信台灣人壽 1,774.74 億、台新新光新光人壽 2,986 億、玉山人壽約 800 億、元大人壽 463.83 億）。* 台新新光、玉山含 CSM 口徑未扣商譽，須與有形淨值併看（台新新光普通股有形 BVPS −0.65 元、玉山有形 P/B 3.53 倍，見第 5 章），單看含 CSM P/B 會高估便宜程度。永豐 AC 為約值。</p></details>
 
 <h3>今年新增多少？流量推估（2026 前三季）</h3>
 <p>存量是歷年累積，流量是今年利率上升新增的隱藏損失。以債券 OCI 流量×（AC÷FVOCI）敏感度推算（第 6 章經濟 EPS 同一公式，假設 AC 與 FVOCI 債券同幅跌價）：國泰前三季 AC 新增未認列損失約 −2,165 億元、富邦約 −1,599 億元、台新新光約 −1,264 億元、中信約 −846 億元、凱基約 −618 億元；銀行型多在 −36 至 −307 億元之間。FVOCI 含股票使分母偏大、此法系統性低估，且台新新光、玉山有合併口徑斷點，僅供量級參考。重點是：<strong>今年帳面 EPS 沒扣的利率成本，壽險金控是千億量級</strong>，與債券 OCI 流量同一個數量級，兩邊合併才是完整的利率損益。</p>
@@ -1009,18 +1366,18 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>富邦、中信</strong>：調整後 2.83 與約 2.12、含 CSM 1.79 與約 1.68，屬「貴得有 CSM 支撐」，利率若再升、股票評價若反轉，緩衝最薄。</li>
 </ul></div>
 </div>
-<div class="note"><strong>推估限制：</strong>除富邦外 12 家 AC 公允價值附註尚未核實，本章數字為錨點校準的推估、非查證值，壽險型誤差可能達 ±20–30%；折價率區間已反映此不確定性，引用時須連區間一起引用。真正的精算需逐家完整財報 PDF 的 AC 公允價值附註，仍列待補。AC 未認列損失不是現金損失，持有到期收斂；本章判讀為相對位置，不構成買賣建議。</div>
+<details class="note-acc"><summary>說明：推估限制</summary><div class="note"><strong>推估限制：</strong>除富邦外 12 家 AC 公允價值附註尚未核實，本章數字為錨點校準的推估、非查證值，壽險型誤差可能達 ±20–30%；折價率區間已反映此不確定性，引用時須連區間一起引用。真正的精算需逐家完整財報 PDF 的 AC 公允價值附註，仍列待補。AC 未認列損失不是現金損失，持有到期收斂；本章判讀為相對位置，不構成買賣建議。</div></details>
 </section><section id="valuation">
 <h2>4. 股價位階綜合評估：跟自己的歷史比，也跟同業比</h2>
-<p class="sub">基準日 2027-01-01，股價為 2026-12-31 封關價。P/B 五年區間取 2022–2026 年每月最後交易日（共 60 個月底）的最低／最高；預估 P/E 為 2026 年前 11 月自結 EPS 機械年化（×12/11）；殖利率為 2025 年度現金股利（2026 年發放）÷封關價，五年位置對照 2022–2026 發放年度的現金殖利率區間；法人籌碼為 2026 年 12 月全月買賣超（張）。本章 P/B 採 2026Q3 淨值口徑，與證交所 2026-12-31 公布值有小差異（富邦 1.43 對證交所 1.48、台新新光 1.17 對約 1.13、中信 1.63 對約 1.60、國票 1.07 對約 1.10），位階以本章口徑計算。</p>
+<details class="note-acc"><summary>說明：股價位階口徑</summary><p class="sub">基準日 2027-01-01，股價為 2026-12-31 封關價。P/B 五年區間取 2022–2026 年每月最後交易日（共 60 個月底）的最低／最高；預估 P/E 為 2026 年前 11 月自結 EPS 機械年化（×12/11）；殖利率為 2025 年度現金股利（2026 年發放）÷封關價，五年位置對照 2022–2026 發放年度的現金殖利率區間；法人籌碼為 2026 年 12 月全月買賣超（張）。本章 P/B 採 2026Q3 淨值口徑，與證交所 2026-12-31 公布值有小差異（富邦 1.43 對證交所 1.48、台新新光 1.17 對約 1.13、中信 1.63 對約 1.60、國票 1.07 對約 1.10），位階以本章口徑計算。</p></details>
 
 <p class="verdict">先講結論：13 家的 P/B 五年區間位置大多落在 20–55%，表面看都不貴，但這是 2026 年 9–10 月股價高點把區間上緣拉高造成的假象——多數金控目前 P/B 的絕對水準仍高於 2022–2024 年多數月底。真正相對便宜的是凱基、台新新光、國泰（低 P/B、低預估 P/E、ROE 偏離為負三者同向）；華南、元大、玉山、第一偏貴，理由各不同：華南是 ROE 撐不起 1.98 倍 P/B 加上 AC 槓桿最高，元大是證券景氣高點的 ROE 支撐高 P/B，玉山與第一是低區間位置掩蓋了高絕對水準。12 月法人籌碼整體與估值不同向，主導力量是高股息 ETF 換股的土洋對作，不能當基本面表態讀。</p>
 
 <h3>P/B 五年位階橫條圖（依綜合評分排序，評分越高越便宜）</h3>
-<p class="sub">圓點位置＝區間位置＝（目前 P/B − 五年最低）÷（五年最高 − 五年最低），<strong>不是分布百分位</strong>；條內左右數字為五年最低／最高 P/B。元大、合庫同口徑區間尚未核實，改列近五年週資料的分布百分位（標 *），口徑與其他 11 家不同，不可直接混排。圓點顏色為本章分組：綠＝相對便宜、黃＝合理、紅＝偏貴。</p>
+<details class="note-acc"><summary>說明：五年位階怎麼讀</summary><p class="sub">圓點位置＝區間位置＝（目前 P/B − 五年最低）÷（五年最高 − 五年最低），<strong>不是分布百分位</strong>；條內左右數字為五年最低／最高 P/B。元大、合庫同口徑區間尚未核實，改列近五年週資料的分布百分位（標 *），口徑與其他 11 家不同，不可直接混排。圓點顏色為本章分組：綠＝相對便宜、黃＝合理、紅＝偏貴。</p></details>
 <div id="rangeChart"></div>
 <div class="axis"><span>0% 五年最低</span><span>50%</span><span>100% 五年最高</span></div>
-<p class="sub" style="margin-top:10px">怎麼讀：富邦位置 50.0%（證交所口徑 54.5%）居中，台新新光 42.3%、永豐 40.6% 次之；玉山 20.8%、國票與第一各 22.5% 最低——但玉山 P/B 1.87、第一 1.51 的絕對水準並不低，低位置純粹因為 2026 年最高衝到 2.82 與 2.13。唯一真正的分布百分位顯示元大在近五年第 89 百分位（偏貴）、合庫第 14 百分位（偏低），與區間位置的印象完全不同，這正是兩種口徑不能混讀的原因。</p>
+<details class="note-acc"><summary>說明：怎麼讀：富邦位置 50.0%（證交所口徑 54.</summary><p class="sub" style="margin-top:10px">怎麼讀：富邦位置 50.0%（證交所口徑 54.5%）居中，台新新光 42.3%、永豐 40.6% 次之；玉山 20.8%、國票與第一各 22.5% 最低——但玉山 P/B 1.87、第一 1.51 的絕對水準並不低，低位置純粹因為 2026 年最高衝到 2.82 與 2.13。唯一真正的分布百分位顯示元大在近五年第 89 百分位（偏貴）、合庫第 14 百分位（偏低），與區間位置的印象完全不同，這正是兩種口徑不能混讀的原因。</p></details>
 
 <h3>13 家綜合比較表（點欄位標題可排序）</h3>
 <div class="tblwrap"><table id="valTable">
@@ -1038,7 +1395,7 @@ section,.burger{scroll-margin-top:76px}
 <th><button type="button" data-vk="foreign">12 月外資（張）</button></th>
 <th><button type="button" data-vk="trust">12 月投信（張）</button></th>
 </tr></thead><tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">欄位說明：調整後 P/B 僅富邦查得金控層級 AC 公允價值可精算（帳面 1.43 → 扣 AC 未認列 2.83、含 CSM 約 1.79，推算），其餘 12 家 AC 公允價值尚未核實，列 AC／淨值槓桿（倍）作敏感度指標，槓桿越高、利率再升時隱藏損失越大。ROE 偏離＝目前 P/B 相對 13 家迴歸線（P/B＝0.73＋0.057×ROE，R² 僅 0.28）的偏離，負值代表同等 ROE 下 P/B 較便宜，僅作相對篩選。殖利率五年位置超過 100% 表示目前殖利率高於五年除息時最高值（兆豐 145%、第一 130%）；凱基、國票 2023 發放年度現金股利為 0，位置已剔除 0 計算。合庫 12 月籌碼為逐日加總推導的約值，金額尚未核實。</p>
+<details class="note-acc"><summary>說明：欄位說明</summary><p class="sub" style="margin-top:10px">欄位說明：調整後 P/B 僅富邦查得金控層級 AC 公允價值可精算（帳面 1.43 → 扣 AC 未認列 2.83、含 CSM 約 1.79，推算），其餘 12 家 AC 公允價值尚未核實，列 AC／淨值槓桿（倍）作敏感度指標，槓桿越高、利率再升時隱藏損失越大。ROE 偏離＝目前 P/B 相對 13 家迴歸線（P/B＝0.73＋0.057×ROE，R² 僅 0.28）的偏離，負值代表同等 ROE 下 P/B 較便宜，僅作相對篩選。殖利率五年位置超過 100% 表示目前殖利率高於五年除息時最高值（兆豐 145%、第一 130%）；凱基、國票 2023 發放年度現金股利為 0，位置已剔除 0 計算。合庫 12 月籌碼為逐日加總推導的約值，金額尚未核實。</p></details>
 
 <h3>分組判讀（相對位置，非買賣建議）</h3>
 <div class="groups3">
@@ -1083,97 +1440,20 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>綜合評分是主觀彙整。</strong>0–100 分由 P/B 位階、調整後 P/B／AC 槓桿、預估 P/E、殖利率位置、ROE 偏離與籌碼綜合判讀，非公式計算，不同權重會得到不同排序。</li>
 </ul></div>
 </div>
-<div class="note"><strong>免責聲明：</strong>本章為公開資訊的相對位階整理與主觀評分，不構成投資建議或買賣推薦。位階低不代表會漲、位階高不代表會跌；2026 年獲利含大量市場評價與處分利益，年化數字不代表 2027 年。投資前請自行查閱各公司財報與法說會資料，並評估自身風險承受度。</div>
-</section></div><div class="panel" id="panel-t5"><section id="dividend">
+<details class="note-acc"><summary>說明：免責聲明</summary><div class="note"><strong>免責聲明：</strong>本章為公開資訊的相對位階整理與主觀評分，不構成投資建議或買賣推薦。位階低不代表會漲、位階高不代表會跌；2026 年獲利含大量市場評價與處分利益，年化數字不代表 2027 年。投資前請自行查閱各公司財報與法說會資料，並評估自身風險承受度。</div></details>
+</section></div></details><details class="acc" id="acc-t5"><summary><span>股利前瞻：2027 年推估<small>機械推估非預測，逐家警訊在逐家卡片第三層</small></span></summary><div class="acc-body"><section id="dividend">
 <h2>2027 股利前瞻：配發基礎跳升，推估殖利率換了一個量級</h2>
-<p class="sub">2026 年度盈餘分派（2027 年發放）的機械推估：配發基礎＝2026 前 11 月自結（壽險型為淨利＋FVOCI 股票處分每股、其餘為 EPS，未含 12 月、下限性質）× 公司法說配發率指引。<strong>非預測</strong>；推估殖利率＝推估股利 ÷ 2026-12-31 封關股價；無數字指引者標未推估、不硬算。實際金額待 2027 年董事會決議，壽險上繳另須金管會審核（見壽險專章）。每家警訊見<a href="#companies">逐家分析</a>第三層。</p>
+<details class="note-acc"><summary>說明：2026 年度盈餘分派（2027 年發放）的機械推估</summary><p class="sub">2026 年度盈餘分派（2027 年發放）的機械推估：配發基礎＝2026 前 11 月自結（壽險型為淨利＋FVOCI 股票處分每股、其餘為 EPS，未含 12 月、下限性質）× 公司法說配發率指引。<strong>非預測</strong>；推估殖利率＝推估股利 ÷ 2026-12-31 封關股價；無數字指引者標未推估、不硬算。實際金額待 2027 年董事會決議，壽險上繳另須金管會審核（見壽險專章）。每家警訊見<a href="#companies">逐家分析</a>第三層。</p></details>
 <p class="verdict">壽險型把 FVOCI 股票處分計入配發基礎後，基礎跳升：富邦每股 18.73 元、推估股利 7.49–9.37 元（去年現金 4.25 元），國泰基礎 17.36 元、推估 6.08–9.20 元（去年 3.50 元，區間寬僅供參考）；銀行型增幅溫和（元大約 2.23–2.68 元、永豐 1.71–1.84 元、玉山 1.44–1.55 元）。警訊：中信 EPS 口徑僅 2.24–2.42 元，與公司「可超越 2.5 元」矛盾、口徑待確認；國票明言九成以上配發率很有困難。</p>
 <div class="tblwrap"><table style="min-width:720px"><caption>13 家金控 2027 股利前瞻（機械推估，非預測）</caption>
 <thead><tr><th>金控</th><th>配發基礎（前11月）</th><th>指引配發率</th><th>推估股利</th><th>推估殖利率</th><th>去年現金股利</th></tr></thead>
 <tbody><tr><td>凱基金 <span class='na'>2883</span></td><td>5.97 元</td><td class='l'>無數字指引</td><td><strong>未推估</strong></td><td>未推估</td><td>1.00 元</td></tr><tr><td>台新新光金 <span class='na'>2887</span></td><td>2.77 元</td><td class='l'>無配發率</td><td><strong>未推估</strong></td><td>未推估</td><td>1.00 元</td></tr><tr><td>國泰金 <span class='na'>2882</span></td><td>17.36 元</td><td class='l'>35–53%（歷史參考）</td><td><strong>6.08–9.20 元</strong></td><td>6.44–9.75%</td><td>3.50 元</td></tr><tr><td>國票金 <span class='na'>2889</span></td><td>1.03 元</td><td class='l'>九成以上難維持</td><td><strong>未推估</strong></td><td>未推估</td><td>0.50 元</td></tr><tr><td>合庫金 <span class='na'>5880</span></td><td>1.40 元</td><td class='l'>無配發率</td><td><strong>未推估</strong></td><td>未推估</td><td>0.80 元</td></tr><tr><td>中信金 <span class='na'>2891</span></td><td>3.73 元</td><td class='l'>60–65%</td><td><strong>2.24–2.42 元（EPS 口徑）</strong></td><td>3.87–4.18%（EPS 口徑）</td><td>2.50 元</td></tr><tr><td>永豐金 <span class='na'>2890</span></td><td>2.63 元</td><td class='l'>65–70%</td><td><strong>1.71–1.84 元</strong></td><td>5.25–5.64%</td><td>1.10 元</td></tr><tr><td>富邦金 <span class='na'>2881</span></td><td>18.73 元</td><td class='l'>40–50%</td><td><strong>7.49–9.37 元</strong></td><td>5.90–7.38%</td><td>4.25 元</td></tr><tr><td>兆豐金 <span class='na'>2886</span></td><td>2.40 元</td><td class='l'>約 70%</td><td><strong>約 1.68 元</strong></td><td>約 3.89%</td><td>1.75 元</td></tr><tr><td>第一金 <span class='na'>2892</span></td><td>2.04 元</td><td class='l'>60% 以上</td><td><strong>1.22 元以上</strong></td><td>3.77% 以上</td><td>1.30 元</td></tr><tr><td>玉山金 <span class='na'>2884</span></td><td>2.22 元</td><td class='l'>65–70%</td><td><strong>1.44–1.55 元</strong></td><td>3.90–4.20%</td><td>1.40 元</td></tr><tr><td>元大金 <span class='na'>2885</span></td><td>4.47 元</td><td class='l'>50–60%</td><td><strong>2.23–2.68 元</strong></td><td>3.83–4.60%</td><td>1.80 元</td></tr><tr><td>華南金 <span class='na'>2880</span></td><td>2.14 元</td><td class='l'>約 70%</td><td><strong>約 1.50 元</strong></td><td>約 4.23%</td><td>1.35 元</td></tr></tbody></table></div>
-<div class="note"><strong>怎麼讀：</strong>推估殖利率與總覽的歷史殖利率（2025 年度股利）不是同一回事——前者含一次性 FVOCI 處分利得，市場不好時不會重演，不可當成常態殖利率外推。凱基、台新新光、合庫、國票無數字指引，未推估。</div>
-</section></div><div class="panel" id="panel-t6"><section id="bank">
-<h2>7. 銀行專章</h2>
-<p class="sub">旗下銀行子公司，2026 年前三季法說會揭露。財管為財富管理淨手續費收入（前三季）；存放比、逾放比、備抵覆蓋率為 9 月底。</p>
-<div class="tblwrap"><table id="bankTable">
-<caption>銀行子公司關鍵指標</caption>
-<thead><tr><th>銀行</th><th>NIM 淨利差（%）</th><th>財管手收（億元）</th><th>財管年增</th><th>存放比（%）</th><th>逾放比（%）</th><th>備抵覆蓋率（%）</th><th>LCR（%）</th></tr></thead>
-<tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">LCR（流動性覆蓋比率）法定下限 100%，全體國銀 9 月底平均 120.61%。多數銀行個體 LCR 法說會未逐家揭露，標「尚未核實」；已知區間：八大公股行庫平均 112.38%，大型民營銀行約落在 117–134%。公股行庫 LCR 與存放比明顯比民營吃緊，年關前高息爭存款就是這個壓力。</p>
-
-<h3>FVOCI / AC / OCI 是什麼？為什麼重要</h3>
-<dl class="defs">
-<dt>FVOCI（透過其他綜合損益按公允價值衡量）</dt>
-<dd>債券部位按市價評價，漲跌不進當期損益、進 OCI（其他綜合損益）直接影響淨值；賣出時債券的累計損益會重分類回損益。股票若指定 FVOCI，處分利益永遠不進損益、直接進保留盈餘——這就是壽險金控 EPS 與「加計 FVOCI 處分」數字差距巨大的原因。看淨值波動與可分配盈餘，FVOCI 是主戰場。</dd>
-<dt>AC（按攤銷後成本衡量）</dt>
-<dd>打算持有到期的債券，不按市價評價，利率上升造成的帳面虧損不會出現在財報上（除非出售或減損）。AC 佔比高，淨值看起來穩定，但隱含未實現損失被「藏」起來，流動性調度時若被迫出售就會實現。壽險 AC 佔比（2026 上半年）：凱基人壽約 55%、富邦人壽 47%、台灣人壽 44–45%、國泰人壽 40%（FVOCI 53%）。</dd>
-<dt>OCI（其他綜合損益）</dt>
-<dd>FVOCI 債券評價等未進損益的淨值變動。債券 OCI 為負代表債券部位有未實現虧損壓在淨值上，殖利率回落時會回沖。要分清「累計未實現」（存量）與「前三季流量」：金控合併口徑（9/30）玉山 FVOCI 8,429.66 億元／AC 9,940 億元，債券 OCI 前三季流量 −200.88 億元（非累計）；兆豐 8,789.09／3,561.32，流量 −88.12 億元；合庫 5,641.65／8,041.06，流量 −118.57 億元；第一 4,725.92／10,257.08，累計債券未實現 −169.61 億元。13 家完整拆解見第 3 章。</dd>
-</dl>
-<div class="note">銀行層級的 FVOCI／AC 部位已於第 3 章列出查得者（央行資產負債表與財報附註）；AC 公允價值僅第一銀、凱基銀查得，其餘銀行<strong>尚未核實</strong>，不以金控合併數字冒充銀行數字。</div>
-</section><section id="securities">
-<h2>9. 證券獲利結構</h2>
-<p class="sub">證券子公司 2026 年前三季稅後淨利。台股日均量約 1.24 兆元，經紀與自營同步大增——這是景氣財，量縮時回落也最快。</p>
-<div id="secBars"></div>
-<p class="sub" style="margin-top:10px">元大證券市占約 16.5% 居冠、凱基證券約 11% 且承銷第一、台新證券承銷市占 18.2%。證券佔金控獲利比重：元大約 68%、凱基約 62%、國票約 53%（持股調整口徑）——這三家的獲利與台股成交量連動最深，估值時應以穿越景氣的平均獲利看待，不宜用 2026 年的數字直接外推。國票證券為前 11 月數字（34.11 億元），其餘為前三季。</p>
-</section></div><div class="panel" id="panel-t7"><section id="life11">
-<h2>壽險專章：11 家主要壽險公司（CSM、避險、資本、AC）</h2>
-<p class="sub">2026 年接軌 IFRS 17＋新一代清償能力制度 TIS（TW-ICS，法定 100%）；舊制 RBC（法定 200%）2025 年底為最後一期，兩者不可比。六大壽險 CSM 合計約 2 兆 1,343 億元、占全體 20 家近 78%；全體 20 家 2026Q3 淨值 4 兆 4,546 億元、CSM 餘額 2 兆 7,399.8 億元（工商時報 2026-12-09 依 Q3 財報彙整）。CSM 有財報／法說兩種口徑（國泰財報 5,720.6 億含越南子公司、法說 5,678 億），下表並列、不可混用。查不到標尚未核實。</p>
-<p class="verdict">判讀先行：CSM 水庫國泰、富邦居前，台壽新契約 CSM 僅約 102 億元、幾乎只夠補釋出，成長最慢；資本看淨值比而非揭露 TIS（上限規則使揭露值不可排名）——新光、南山、國泰淨值比較薄，南山 AC 隱藏損失 −8,846 億元金額最大；避險成本 2026 前三季降至 1.13–1.22%，2027 年換匯報價上升、利差有收窄壓力。</p>
-<div class="tblwrap"><table style="min-width:1080px">
-<caption>11 家壽險：CSM／新契約 CSM／避險成本／TIS／淨值（2026-09-30，TIS 為 2026 上半年揭露，＊＝採選擇性過渡；單位：億元）</caption>
-<thead><tr><th>壽險（所屬）</th><th>CSM 餘額（財報／法說）</th><th>新契約 CSM 前三季</th><th>避險成本前三季</th><th>TIS 揭露</th><th>淨值比／調整後（含稅後CSM）</th><th>前三季淨利</th></tr></thead>
-<tbody>
-<tr><td>國泰人壽（國泰金）</td><td>5,720.6／5,678</td><td>858.7／852.4</td><td>1.17%</td><td>139.12%＊</td><td>11.9–12.1%／17.4–17.8%</td><td>601.6</td></tr>
-<tr><td>富邦人壽（富邦金）</td><td>4,451／4,302</td><td>515.8／478</td><td>1.22%</td><td>140.00%＊（上限，實際約177%）</td><td>15.5–16.3%／21.4–22.3%</td><td>658.6–659.4</td></tr>
-<tr><td>南山人壽（非金控）</td><td>3,947.5／尚未核實</td><td>400.6／尚未核實</td><td>尚未核實</td><td>129.45%＊</td><td>11.8%／17.6%</td><td>431.8</td></tr>
-<tr><td>新光人壽（台新新光金）</td><td>2,986.1／2,986</td><td>492.9／493</td><td>1.21%</td><td>127.68%＊</td><td>10.0–10.2%／16.2%</td><td>322.4</td></tr>
-<tr><td>凱基人壽（凱基金）</td><td>2,462.2／2,462</td><td>245.6／246</td><td>1.13%</td><td>138.24%＊</td><td>15.41%／23.4%</td><td>134.5</td></tr>
-<tr><td>台灣人壽（中信金）</td><td>1,775.6／1,774.74</td><td>101.8／約101</td><td>1.13%</td><td>125.00%＊</td><td>15.6%／21.6%</td><td>149.2</td></tr>
-<tr><td>全球人壽（非金控）</td><td>868</td><td>182</td><td>尚未核實</td><td>125.00%＊</td><td>尚未核實／13.3%</td><td>129.7</td></tr>
-<tr><td>玉山人壽（玉山金，原三商美邦）</td><td>800（法說）</td><td>114（法說）</td><td>1.46%</td><td>110.00%＊（最低）</td><td>10.5%／15.2–15.3%</td><td>57</td></tr>
-<tr><td>元大人壽（元大金）</td><td>463.83（法說）</td><td>33.33（法說）</td><td>尚未核實</td><td>150.00%＊（上限）</td><td>12.63%／20.7%</td><td>27.5</td></tr>
-<tr><td>合作金庫人壽（合庫金51%）</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td><td>300.9%（未採過渡）</td><td>24.5%／35.9%</td><td>12.95</td></tr>
-<tr><td>第一金人壽（第一金）</td><td>125</td><td>尚未核實</td><td>尚未核實</td><td>125.00%＊</td><td>12%／23.3%</td><td>尚未核實</td></tr>
-</tbody></table></div>
-<p class="sub" style="margin-top:10px"><strong>TIS 揭露上限規則：</strong>採過渡措施者公告值不得高於申請目標值，125%／140%／150% 多為上限而非實際值（富邦實際約 177%、揭露 140%），<strong>揭露 TIS 不可直接排名</strong>；過渡前 TIS 多數尚未核實。CSM 攤銷率六大年化約 6–7%，攤銷占稅前盈餘凱基逾七成、國泰與南山約四成、富邦約三成。負債成本（IFRS 17 現時利率）富邦 1.97%、國泰 2.13%、凱基 2.28%、新光 2.3%。</p>
-
-<h3>FVOCI／AC 部位與 AC 未認列損失（壽險層級，2026-06-30 半年報口徑）</h3>
-<p class="sub">Q3 壽險層級拆分多數法說未揭露、尚未核實，下表為上半年財報彙整，占比為占金融資產比重。南山、凱基最保守（AC 高、淨值波動小但隱藏損失大）；新光、國泰市價反映最充分（FVOCI 高、透明但淨值波動大）；新光 AC 未實現為正屬併購會計 PPA 重設成本，非投資績效。</p>
-<div class="tblwrap"><table style="min-width:760px">
-<caption>AC 占比與未認列損益（稅前，2026-06-30；單位：億元）</caption>
-<thead><tr><th>壽險</th><th>AC 占比／金額</th><th>FVOCI 占比</th><th>AC 未認列損益（公允價值−帳面）</th></tr></thead>
-<tbody>
-<tr><td>南山人壽</td><td>68%／33,559</td><td>尚未核實</td><td class="neg">−8,846（−26.3%，約淨值1.6倍）</td></tr>
-<tr><td>凱基人壽</td><td>55%／12,387</td><td>尚未核實</td><td class="neg">−3,561（−28.6%）</td></tr>
-<tr><td>富邦人壽</td><td>47%／22,975</td><td>尚未核實</td><td class="neg">−5,645（−24.5%）</td></tr>
-<tr><td>台灣人壽</td><td>44%／8,808</td><td>46%（Q3法說）</td><td class="neg">−2,183（−24.6%）</td></tr>
-<tr><td>國泰人壽</td><td>40%／尚未核實</td><td>53%</td><td class="neg">−6,133（−22.8%）</td></tr>
-<tr><td>新光人壽</td><td>37%／尚未核實</td><td>61%</td><td class="posv">+154（+1.5%，PPA重設）</td></tr>
-<tr><td>玉山人壽（原三商）</td><td>尚未核實</td><td>尚未核實</td><td class="neg">−2,288（−33.2%，跌幅最深）</td></tr>
-<tr><td>全球／元大／合庫／第一金</td><td>尚未核實</td><td>尚未核實</td><td>尚未核實</td></tr>
-</tbody></table></div>
-<p class="sub" style="margin-top:10px">接軌資產重指定（2026-01-01）：九家壽險合計 AC 占總資產 51.9%→38.0%、FVOCI 6.5%→32.6%。新光特殊性：台新金收購新光金 PPA 商譽 6,559 億元（其中 6,454 億推至新光人壽帳上），新光人壽有形淨值約 −2,478 億元（二手分析推算），商譽 2026 年底首次完整減損測試為關鍵事件。玉山併三商商譽暫定 1,557.10 億元。</p>
-
-<h3>保險財務 OCI：債券損失與負債抵銷要淨額看</h3>
-<p>壽險個體層級前三季流量多數尚未核實；金控合併層級查證值（稅前流量，壽險為主要來源但不可直接等同壽險個體）：國泰金保險財務 OCI <strong>+3,836.0 億</strong>（累計 FVOCI 未實現 −2,311.7 億、占歸母淨值 −20.3%）、富邦金 <strong>+2,608.8 億</strong>、台新新光金 <strong>+1,874.0 億</strong>、中信金 <strong>+1,001.7 億</strong>；凱基、玉山、元大、合庫、第一金尚未核實。利率上升使債券 FVOCI 流量全數為負、保險財務 OCI 為正（負債折現抵銷），依新光財報敏感度利率每升 1bp 負債端淨值約 +28 億、資產端約 −14 億，僅抵銷約一半（二手引述）——不能只算一邊。FVOCI 股票處分利益（前三季稅後，轉保留盈餘）：國壽 1,140 億、富壽 1,170.3 億、新壽 589 億、凱壽 544.1 億、台壽 474 億、南山 268.5 億。</p>
-
-<h3>股利上繳金控：2026 年實際與 2027 年能力</h3>
-<p>2026 年壽險現金股利核准 7 家合計 246.49 億元、史上次高（金管會 2026-06-23）：富壽 114.2 億足額核准、國壽 50 億（董事會原規劃 175.86 億，增提特別盈餘公積後調整，睽違 4 年重啟）、台壽 20 億（原 85.99 億調整）、凱壽 15 億、合庫人壽 6.19 億；新壽決議不發放、南山續停發（上次現金股利為 2022 年）。2027 年監理框架（金管會 2026-12-17）：FVOCI 處分利得可納入配息財源，但檢驗資本實力與獲利品質，採過渡措施者須過渡前 TIS 較前一年進步。分化：富邦資本與獲利最強、上繳可望最大；國泰、台壽 2026 年上繳大幅低於董事會原規劃，監理與準備金提存仍是約束；新光（規範未明）、玉山（增資中，合計 220 億）短期上繳無望；合庫、第一金規模太小不影響金控股利。</p>
-<div class="note"><strong>缺口（不編造）：</strong>壽險個體 Q3 FVOCI／AC 拆分、保險財務 OCI、過渡前 TIS、全球／合庫／第一金多數細項尚未核實，需各家 Q3 財報附註原文補齊，不得以金控合併數或上半年數冒充。來源：工商時報 2026-12-09 Q3 CSM 彙整、各金控 2026 年 11–12 月法說、金管會 2026-12-17 配息標準、壽險股利核准 2026-06（連結見分析文章分頁來源）。</div>
-</section><section id="life">
-<h2>8. 壽險專章</h2>
-<p class="sub">IFRS 17 下，CSM（合約服務邊際）是未來利潤的蓄水池：餘額越大、未來逐期釋放的獲利越有保障；新契約 CSM 代表新業務的獲利品質。傳統 NBV 口徑多數公司未再揭露，以新契約 CSM 替代。避險成本為年化約當成本。</p>
-<div class="tblwrap"><table id="lifeTable">
-<caption>主要壽險子公司（2026 年前三季法說會）</caption>
-<thead><tr><th>壽險公司</th><th>所屬金控</th><th>CSM 餘額（億元）</th><th>新契約 CSM（億元）</th><th>避險成本</th><th>外匯價格變動準備金（億元）</th></tr></thead>
-<tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">判讀：國泰人壽 CSM 與新契約 CSM 雙居冠，新業務動能最強；富邦人壽 CSM 次之，新契約 CSM 口徑有 478–516 億元的揭露差異；新光人壽 CSM 2,986 億元是台新新光金合併後的重要資產；玉山人壽（原三商美邦）CSM 約 800 億元，規模最小、整合剛起步。避險成本各家約 1.13–1.22%，台幣升值時準備金水位決定損益緩衝——富邦 1,617 億元、國泰 1,425 億元最厚。</p>
-</section></div><div class="panel" id="panel-t8"><section id="cards">
+<details class="note-acc"><summary>說明：怎麼讀：推估殖利率與總覽的歷史殖利率（2025 </summary><div class="note"><strong>怎麼讀：</strong>推估殖利率與總覽的歷史殖利率（2025 年度股利）不是同一回事——前者含一次性 FVOCI 處分利得，市場不好時不會重演，不可當成常態殖利率外推。凱基、台新新光、合庫、國票無數字指引，未推估。</div></details>
+</section></div></details><details class="acc" id="acc-t8"><summary><span>法說會重點：子公司貢獻<small>各家獲利結構與法說重點</small></span></summary><div class="acc-body"><section id="cards">
 <h2>10. 各家卡片：子公司貢獻與法說重點</h2>
 <p class="sub">獲利貢獻為 2026 年前三季子公司佔金控比重（各家揭露口徑略有差異，合計可能不為 100%）。</p>
 <div class="cards" id="cardsBox"></div>
-</section></div><div class="panel" id="panel-t9"><section id="analysis">
+</section></div></details><details class="acc" id="acc-t9"><summary><span>分析文章、結論與資料來源<small>真便宜／假便宜判讀、比較表、趨勢風險、來源與缺口</small></span></summary><div class="acc-body"><section id="analysis">
 <h2>分析文章：全貌看完，誰真便宜、誰假便宜</h2>
 <p class="sub">相對位置判讀，非買賣建議。數字出自上方各家卡與列表總表（股價 2026-12-31 封關、淨值 2026-09-30、損益 2026 前三季）。</p>
 <p class="verdict">結論先行：把 AC 未認列損失扣掉、商譽扣掉、CSM 加回來之後，13 家只有凱基的全貌 P/B 略低於帳面，其餘全部更高——全貌調整戳破的是假便宜，不是製造便宜。真便宜的是凱基與國票，假便宜的是台新新光與玉山，國泰屬合理，富邦與中信貴得有 CSM 支撐。</p>
@@ -1191,7 +1471,7 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>評價獲利不可靠：</strong>2026 前三季壽險型真實損益靠股票評價與保險財務 OCI 蓋過債券與 AC 的利率成本（國泰利率真實成本約 −4,222 億元），股市反轉時股票那一邊會先吐回去，債券損失卻要等利率回落才收斂。</li>
 <li><strong>商譽與景氣：</strong>台新新光、玉山的商譽減損測試，以及元大、永豐、凱基的證券景氣循環，是估值之外最可能改寫結論的兩個變數；華南無 CSM 抵銷、全貌 P/B 約 2.23 倍為銀行型最貴，則是純估值風險。</li>
 </ul>
-<div class="note"><strong>免責聲明：</strong>本報告為公開資訊整理與相對比較，不構成投資建議或買賣推薦。推估值與查證值已在各家卡標明；投資前請自行查閱各公司財報與法說會資料，並評估自身風險承受度。</div>
+<details class="note-acc"><summary>說明：免責聲明</summary><div class="note"><strong>免責聲明：</strong>本報告為公開資訊整理與相對比較，不構成投資建議或買賣推薦。推估值與查證值已在各家卡標明；投資前請自行查閱各公司財報與法說會資料，並評估自身風險承受度。</div></details>
 </section><section id="conclusion">
 <h2>1. 結論先行</h2>
 <p class="sub">產業判讀與投資排序分組。排序是依本報告指標的相對位置，不是買賣建議。</p>
@@ -1234,10 +1514,10 @@ section,.burger{scroll-margin-top:76px}
 <li><strong>國票金（2889）</strong>：無控股銀行、靠票券與證券，樂天銀行持股 49% 仍虧損；股利配發約九成，難以長期維持。</li>
 </ul></div>
 </div>
-<div class="note"><strong>免責聲明：</strong>本報告為公開資訊整理與相對比較，不構成投資建議或買賣推薦。金控獲利含大量市場評價與處分利益，過去數字不代表未來；投資前請自行查閱各公司財報與法說會資料，並評估自身風險承受度。</div>
+<details class="note-acc"><summary>說明：免責聲明</summary><div class="note"><strong>免責聲明：</strong>本報告為公開資訊整理與相對比較，不構成投資建議或買賣推薦。金控獲利含大量市場評價與處分利益，過去數字不代表未來；投資前請自行查閱各公司財報與法說會資料，並評估自身風險承受度。</div></details>
 </section><section id="compare">
 <h2>2. 金控比較表</h2>
-<p class="sub">點欄位標題可排序。EPS 為 2026 年前三季；ROE 為前三季年化；現金殖利率與 PB 以 2026-12-31 股價計算，股利為 2025 年度盈餘（2026 年發放）；集團資本適足率（CAR）與雙重槓桿為 2026 年第三季，標 * 者為第二季或 6 月底數字（第三季尚未核實）。</p>
+<details class="note-acc"><summary>說明：點欄位標題可排序</summary><p class="sub">點欄位標題可排序。EPS 為 2026 年前三季；ROE 為前三季年化；現金殖利率與 PB 以 2026-12-31 股價計算，股利為 2025 年度盈餘（2026 年發放）；集團資本適足率（CAR）與雙重槓桿為 2026 年第三季，標 * 者為第二季或 6 月底數字（第三季尚未核實）。</p></details>
 <div class="tblwrap"><table id="holdTable">
 <caption>13 家上市金控總覽（開發金已更名凱基金 2883；臺灣金控未上市，不在表內）</caption>
 <thead><tr>
@@ -1252,7 +1532,7 @@ section,.burger{scroll-margin-top:76px}
 <th><button type="button" data-k="lev">雙重槓桿（%）</button></th>
 <th>主要獲利來源</th>
 </tr></thead><tbody></tbody></table></div>
-<p class="sub" style="margin-top:10px">怎麼讀：ROE 高代表股東資金運用效率好，但證券、壽險型金控的 ROE 隨市場波動；PB 低不必然便宜，要對照 ROE——高 ROE 配低 PB 才是價值訊號（如凱基、台新新光），低 ROE 配高 PB 則要小心（如華南）。雙重槓桿法定上限 125%，越接近上限，子公司上繳與增資彈性越受限。</p>
+<details class="note-acc"><summary>說明：怎麼讀：ROE 高代表股東資金運用效率好，但證券</summary><p class="sub" style="margin-top:10px">怎麼讀：ROE 高代表股東資金運用效率好，但證券、壽險型金控的 ROE 隨市場波動；PB 低不必然便宜，要對照 ROE——高 ROE 配低 PB 才是價值訊號（如凱基、台新新光），低 ROE 配高 PB 則要小心（如華南）。雙重槓桿法定上限 125%，越接近上限，子公司上繳與增資彈性越受限。</p></details>
 <h3>前 11 月 EPS 排行</h3>
 <div id="epsBars"></div>
 </section><section id="trend">
@@ -1310,8 +1590,7 @@ section,.burger{scroll-margin-top:76px}
 <li>專章三真實損益逐項拆解：股票 FVOCI OCI 流量 5 家（華南、兆豐、國票、第一、合庫）與保險財務 OCI 流量多數尚未核實，併入殘差推算；股票處分僅 5 家查得、債券已實現僅國泰查得（188.6 億），其餘尚未核實；商譽減損 13 家前三季未查得認列（尚未核實，不等於確定為零）；AC 變動與真實 EPS 股數為推估／推算。</li>
 <li>第 4 章：元大、合庫同口徑 P/B 五年最低／最高尚未核實</li>（僅有分布百分位）；11 家 P/B 位階為區間位置而非分布百分位，完整逐月序列未取得；合庫 2026 年 12 月法人買賣超金額尚未核實（張數為逐日加總推導約值）。</li>
 </ul>
-</section></div>
-<footer>台灣金融股比較報告 · 資料基準日 2027-01-01（2026 前三季財報／前 11 月自結／2026-12-31 股價）· 本頁為公開資訊整理，非投資建議。</footer>
+</section></div></details></section></div><footer>台灣金融股比較報告 · 資料基準日 2027-01-01（2026 前三季財報／前 11 月自結／2026-12-31 股價）· 本頁為公開資訊整理，非投資建議。</footer>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
 <div class="sheet"><h3 id="mTitle"></h3><p class="sub" id="mSub" style="margin:4px 0 0"></p>
@@ -1335,19 +1614,19 @@ var HOLD=[
 {name:"合庫金",code:"5880",eps:1.22,eps11:1.40,roe:9.19,div:"0.80＋股 0.25",yld:3.31,pb:1.32,car:127.22,lev:117.54,src:"銀行 80.94%・證券 7.75%・人壽 5.83%"}
 ];
 var BANK=[
-["中信銀",1.65,"267.25","+34.6%","75.86","0.52","294","135（9 月底）"],
-["國泰世華",1.63,"206","+28%","71","0.13","1,138","110–120 區間"],
-["凱基銀",1.45,"尚未核實","+31%","73.6","0.27","527","尚未核實"],
-["永豐銀",1.41,"淨手收 102.53","財管金額尚未核實","72.79","0.35","397","尚未核實"],
-["台新銀","1.38（Q3）","108","+26%","72.4","0.18","713","約 120"],
-["北富銀",1.32,"210.46","+42%","約 69.5","0.12","1,069","尚未核實"],
-["玉山銀","1.28（Q3）","145.1","+33.5%","約 71.5","0.15","761","個體尚未核實"],
-["新光銀",1.25,"—","—","—","—","—","尚未核實"],
-["元大銀",1.15,"72.6","+45%","67.8","0.09","1,296","尚未核實"],
-["兆豐銀",0.984,"42.5","+34%","約 75.8","0.12","1,225","9 月底尚未核實（6 月底 107.46）"],
-["華南銀","0.83（Q3，調整後 0.93）","110.29","+34%","71.63","0.15","775","尚未核實"],
-["合庫銀",0.766,"64.56","+27.5%","77.79","0.15","827","9 月底尚未核實（6 月底 107.37）"],
-["第一銀","0.75（調整後 0.98）","85.4","+30.8%","74.46","0.16","864","尚未核實"],
+["中信銀",1.65,"267.25","+34.6%","75.86","0.52","294","134.46"],
+["國泰世華",1.63,"206","+28%","71","0.13","1,138","117.22"],
+["北富銀",1.32,"210.46","+42%","約 69.5","0.12","1,069","123.32"],
+["玉山銀","1.28（Q3）","145.1","+33.5%","約 71.5","0.15","761","122.69"],
+["兆豐銀",0.984,"42.5","+34%","約 75.8","0.12","1,225","113.96"],
+["第一銀","0.75（調整後 0.98）","85.4","+30.8%","74.46","0.16","864","113.48"],
+["華南銀","0.83（Q3，調整後 0.93）","110.29","+34%","71.63","0.15","775","112.37"],
+["台新銀","1.38（Q3）","108","+26%","72.4","0.18","713","118.17"],
+["永豐銀",1.41,"淨手收 102.53","財管金額尚未核實","72.79","0.35","397","119.87"],
+["合庫銀",0.766,"64.56","+27.5%","77.79","0.15","827","115.68"],
+["元大銀",1.15,"72.6","+45%","67.8","0.09","1,296","126.57"],
+["新光銀",1.25,"—","—","—","—","—","130.83"],
+["凱基銀",1.45,"尚未核實","+31%","73.6","0.27","527","130.41"],
 ["國票金（無銀行子公司）","尚未核實","—","—","樂天銀約 82.6","樂天銀 0.02","—","尚未核實"]
 ];
 var LIFE=[
@@ -1609,14 +1888,22 @@ function renderStocks(){
     "<span class='n'><strong>"+esc(r.score)+"</strong></span></button>";
   }).join("");
   document.querySelectorAll(".stk-row").forEach(function(b){
-    b.addEventListener("click",function(){openCard(b.getAttribute("data-code"))});
+    b.addEventListener("click",function(){goStock(b.getAttribute("data-code"))});
   });
+}
+function setFilter(f){
+  curFilter=f;
+  document.querySelectorAll(".fbtn").forEach(function(x){
+    x.setAttribute("aria-pressed",x.getAttribute("data-f")===f?"true":"false")});
+  renderStocks();
 }
 document.querySelectorAll(".fbtn").forEach(function(b){
   b.addEventListener("click",function(){
-    curFilter=b.getAttribute("data-f");
-    document.querySelectorAll(".fbtn").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
-    renderStocks();
+    var f=b.getAttribute("data-f");
+    /* 評分只有金控有；篩到非金控類別時散點圖自動切回 31 檔全覽模式 */
+    if(scatterMode==="score"&&f!=="金控"&&f!=="全部")setScatterMode("pos",true);
+    setFilter(f);
+    drawScatter();
   });
 });
 document.querySelectorAll(".stk-head button").forEach(function(b){
@@ -1627,6 +1914,147 @@ document.querySelectorAll(".stk-head button").forEach(function(b){
   });
 });
 renderStocks();
+
+/* ---- 散點圖：右上最好。31 檔全覽用 P/B 五年位階（反轉，越右越便宜）× 殖利率；
+       金控版用綜合評分（只有金控有評分）× 殖利率 ---- */
+var scatterMode="pos";
+var CATCLS={"金控":"cat-hold","銀行":"cat-bank","保險":"cat-ins","證券其他":"cat-sec"};
+var SHORT={"凱基金":"凱基","台新新光金":"台新新光","國泰金":"國泰","國票金":"國票","合庫金":"合庫",
+"中信金":"中信","永豐金":"永豐","富邦金":"富邦","兆豐金":"兆豐","玉山金":"玉山","元大金":"元大",
+"華南金":"華南","臺企銀":"臺企","高雄銀":"高雄","聯邦銀":"聯邦","遠東銀":"遠東","安泰銀":"安泰",
+"統一證":"統一","王道銀行":"王道","上海商銀":"上海"};
+function setScatterMode(mode,keepFilter){
+  scatterMode=mode;
+  document.querySelectorAll(".mbtn").forEach(function(x){
+    x.setAttribute("aria-pressed",x.getAttribute("data-mode")===mode?"true":"false")});
+  if(!keepFilter)setFilter(mode==="score"?"金控":"全部");
+  drawScatter();
+}
+document.querySelectorAll(".mbtn").forEach(function(b){
+  b.addEventListener("click",function(){setScatterMode(b.getAttribute("data-mode"),false)});
+});
+function drawScatter(){
+  var box=document.getElementById("scatterBox");if(!box)return;
+  var W=box.clientWidth;if(W<60)return;
+  var mobile=W<640, score=(scatterMode==="score");
+  var H=score?(mobile?520:540):(mobile?720:560);
+  var L=mobile?38:46,R=mobile?10:18,T=30,B=48,pw=W-L-R,ph=H-T-B;
+  var font=mobile?10.5:12.5,rd=mobile?5:6.5;
+  var rows=STOCKS.filter(function(r){
+    if(score)return r.cat==="金控";
+    return curFilter==="全部"||r.cat===curFilter;});
+  var yMin=score?2.9:1.2,yMax=score?4.5:7.6;
+  var yTicks=score?[3,3.5,4,4.5]:[2,3,4,5,6,7];
+  var xTicks=score?[30,40,50,60,70,80]:[100,75,50,25,0];
+  function X(r){return score?L+(parseFloat(r.score)-25)/60*pw:L+(100-r.pos)/100*pw}
+  function Xt(v){return score?L+(v-25)/60*pw:L+(100-v)/100*pw}
+  function Y(v){return T+(yMax-v)/(yMax-yMin)*ph}
+  var threshX=Xt(score?55:50),threshY=Y(4);
+  var pts=rows.map(function(r){
+    var hollow=(r.code==="2887")||(!score&&r.code==="2884");
+    var nm=mobile?(SHORT[r.name]||r.name):r.name;
+    return {r:r,x:X(r),y:Y(r.yld),hollow:hollow,label:nm+(hollow?"*":"")};});
+  /* 標籤避讓：孤立的點先放，候選位置含上下遠距偏移，挑重疊最少者 */
+  function labelW(s){var w=0;for(var i=0;i<s.length;i++)w+=s.charCodeAt(i)>255?font:font*0.55;return w}
+  var placed=[{x0:L+2,y0:T+2,x1:L+74,y1:T+20},{x0:L+pw-74,y0:T+2,x1:L+pw-2,y1:T+20},
+              {x0:L+2,y0:T+ph-20,x1:L+74,y1:T+ph-2},{x0:L+pw-74,y0:T+ph-20,x1:L+pw-2,y1:T+ph-2}];
+  function overlap(a,b){var dx=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0);
+    var dy=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);return(dx>0&&dy>0)?dx*dy:0}
+  var order=pts.map(function(p,i){
+    var nn=1e9;pts.forEach(function(q,j){if(i!==j){
+      var d=Math.hypot(p.x-q.x,p.y-q.y);if(d<nn)nn=d;}});
+    return {i:i,nn:nn};}).sort(function(a,b){return b.nn-a.nn});
+  order.forEach(function(o){
+    var p=pts[o.i],w=labelW(p.label),cands=[];
+    [1,-1].forEach(function(side){
+      [rd+3,rd+26].forEach(function(dist){
+        [0.35,-0.85,1.6,-2.1,2.85,-3.35,4.1,-4.6,5.35,-5.85,6.6,-7.1]
+        .forEach(function(m){var dy=m*font;cands.push({x:p.x+side*dist,y:p.y+dy,
+          anchor:side>0?"start":"end",pref:Math.abs(dy)+(dist-rd-3)*0.7});});});});
+    [-rd-4,rd+font,-rd-font-11,rd+2*font+7,-rd-2*font-18,rd+3*font+13,
+     -rd-3*font-25,rd+4*font+19]
+    .forEach(function(dy){cands.push({x:p.x,y:p.y+dy,anchor:"middle",pref:Math.abs(dy)+7});});
+    var best=null,bestPen=1e18;
+    cands.forEach(function(c){
+      var x0=c.anchor==="start"?c.x:(c.anchor==="end"?c.x-w:c.x-w/2);
+      var rect={x0:x0,y0:c.y-font+2,x1:x0+w,y1:c.y+3},pen=c.pref*1.1;
+      placed.forEach(function(q){pen+=overlap(rect,q)*6});
+      pts.forEach(function(q){if(q!==p)pen+=overlap(rect,
+        {x0:q.x-rd-1,y0:q.y-rd-1,x1:q.x+rd+1,y1:q.y+rd+1})*3});
+      if(rect.x0<2)pen+=(2-rect.x0)*200;
+      if(rect.x1>W-2)pen+=(rect.x1-(W-2))*200;
+      if(rect.y0<T-16)pen+=((T-16)-rect.y0)*200;
+      if(rect.y1>H-B+8)pen+=(rect.y1-(H-B+8))*200;
+      if(pen<bestPen){bestPen=pen;best={c:c,rect:rect};}
+    });
+    p.lx=best.c.x;p.ly=best.c.y;p.anchor=best.c.anchor;placed.push(best.rect);
+  });
+  var s="<svg viewBox='0 0 "+W+" "+H+"' height='"+H+"' aria-hidden='false'>";
+  s+="<rect x='"+threshX+"' y='"+T+"' width='"+(L+pw-threshX)+"' height='"+(threshY-T)+
+     "' fill='var(--good-bg)' opacity='0.55'/>";
+  yTicks.forEach(function(v){s+="<line class='sc-grid' x1='"+L+"' x2='"+(L+pw)+
+    "' y1='"+Y(v)+"' y2='"+Y(v)+"'/><text class='sc-tick' x='"+(L-6)+"' y='"+(Y(v)+4)+
+    "' text-anchor='end'>"+v+"%</text>";});
+  xTicks.forEach(function(v){s+="<line class='sc-grid' y1='"+T+"' y2='"+(T+ph)+
+    "' x1='"+Xt(v)+"' x2='"+Xt(v)+"'/><text class='sc-tick' x='"+Xt(v)+"' y='"+(T+ph+18)+
+    "' text-anchor='middle'>"+(score?v:v+"%")+"</text>";});
+  s+="<line class='sc-thresh' x1='"+threshX+"' x2='"+threshX+"' y1='"+T+"' y2='"+(T+ph)+"'/>";
+  s+="<line class='sc-thresh' x1='"+L+"' x2='"+(L+pw)+"' y1='"+threshY+"' y2='"+threshY+"'/>";
+  s+="<line class='sc-axis' x1='"+L+"' x2='"+L+"' y1='"+T+"' y2='"+(T+ph)+"'/>";
+  s+="<line class='sc-axis' x1='"+L+"' x2='"+(L+pw)+"' y1='"+(T+ph)+"' y2='"+(T+ph)+"'/>";
+  var quad=score?["高息但評分低","高評分又高息","評分低又低息","高評分但低息"]
+                :["高息但位階高","便宜又高息","位階高又低息","便宜但低息"];
+  s+="<text class='sc-quad' x='"+(L+6)+"' y='"+(T+17)+"'>"+quad[0]+"</text>";
+  s+="<text class='sc-quad' x='"+(L+pw-6)+"' y='"+(T+17)+"' text-anchor='end'>"+quad[1]+"</text>";
+  s+="<text class='sc-quad' x='"+(L+6)+"' y='"+(T+ph-8)+"'>"+quad[2]+"</text>";
+  s+="<text class='sc-quad' x='"+(L+pw-6)+"' y='"+(T+ph-8)+"' text-anchor='end'>"+quad[3]+"</text>";
+  s+="<text class='sc-label' font-size='11' x='"+(L+pw-4)+"' y='"+(threshY-6)+
+     "' text-anchor='end'>殖利率 4%</text>";
+  s+="<text class='sc-axistitle' x='2' y='17'>現金殖利率 ↑</text>";
+  s+="<text class='sc-axistitle' x='"+(L+pw/2)+"' y='"+(H-8)+"' text-anchor='middle'>"+
+     (score?"綜合評分（越往右越便宜）→":"P/B 五年位階（越往右位階越低、相對便宜）→")+"</text>";
+  pts.forEach(function(p){
+    var info=p.r.name+" "+p.r.code+"，現金殖利率 "+p.r.yld.toFixed(2)+"%"+
+      (score?"，綜合評分 "+p.r.score:"，P/B 五年位階 "+p.r.posT);
+    s+="<g class='sc-pt' data-code='"+p.r.code+"' tabindex='0' role='button' aria-label='"+
+       esc(info)+"，看說明'><title>"+esc(info)+"</title><circle class='sc-hit' cx='"+
+       p.x.toFixed(1)+"' cy='"+p.y.toFixed(1)+"' r='14'/><circle class='"+CATCLS[p.r.cat]+
+       (p.hollow?" sc-hollow":"")+"' cx='"+p.x.toFixed(1)+"' cy='"+p.y.toFixed(1)+
+       "' r='"+rd+"'/></g>";});
+  pts.forEach(function(p){
+    s+="<text class='sc-label' font-size='"+font+"' x='"+p.lx.toFixed(1)+"' y='"+
+       p.ly.toFixed(1)+"' text-anchor='"+p.anchor+"' pointer-events='none'>"+
+       esc(p.label)+"</text>";});
+  s+="</svg>";
+  box.innerHTML=s;
+  box.querySelectorAll(".sc-pt").forEach(function(g){
+    g.addEventListener("click",function(){goStock(g.getAttribute("data-code"))});
+    g.addEventListener("keydown",function(e){
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();goStock(g.getAttribute("data-code"));}});
+  });
+  var read=document.getElementById("scatterRead"),note=document.getElementById("scatterNote");
+  if(score){
+    read.innerHTML="<strong>13 家金控裡，評分與殖利率兼具的只有中信金</strong>（評分 58、殖利率 4.32%，右上象限唯一一檔）。評分最高的凱基金 78、國泰金 70、國票金 68 殖利率都在 3.6–3.7%，落在右中；兆豐金、第一金殖利率破 4%，但評分只有 50、42。台新新光金 75* 是空心點——未含商譽減損風險，位置要打折看。";
+    note.textContent="怎麼看：橫軸綜合評分（越高越便宜，方法見明細展開的全貌淨值；非金控沒有評分，所以此模式只有 13 家金控），縱軸現金殖利率（2025 年度現金股利 ÷ 2026-12-31 封關價，只算現金、股票股利未計）。虛線為評分 55 與殖利率 4%。點金控直達逐家說明卡，其他看小字卡。";
+  }else if(curFilter==="全部"){
+    read.innerHTML="<strong>右上（位階低於 50%、殖利率 4% 以上）共 8 檔：</strong>華票、王道銀行、群益期、遠東銀、中信金、兆豐金、第一金、旺旺保。金控真便宜的凱基金（位階 26.1%、殖利率 3.59%）與國票金（22.5%、3.70%）在右中——便宜不等於高殖利率；台產殖利率 7.14% 最高，但位階 57.4% 已在左半邊。";
+    note.textContent="怎麼看：橫軸是 P/B 五年位階、刻意左右反轉（100% 在左、0% 在右），所以越往右越便宜；縱軸現金殖利率（2025 年度現金股利 ÷ 2026-12-31 封關價，只算現金、股票股利未計，台中銀、臺企銀、群益證等實際配發高於圖上位置）。虛線為位階 50% 與殖利率 4%。位階低不必然便宜——高雄銀、遠東銀 P/B 在五年最低，部分反映 EPS 偏低；安泰銀位階 100% 是併購題材；合庫金、元大金位階為分布百分位*、口徑不同。空心點台新新光金、玉山金帳面看便宜，但商譽占淨值高、全貌 P/B 分別約 4.66、2.90 倍。點金控直達逐家說明卡、其他看小字卡；上方類別篩選同時套用到本圖與下方列表。";
+  }else{
+    read.innerHTML="目前顯示 <strong>"+rows.length+" 檔（"+esc(curFilter)+"）</strong>，右上象限＝位階低於 50% 且殖利率 4% 以上。類別篩選同時套用到本圖與下方列表，點金控直達逐家說明卡，其他看小字卡。";
+    note.textContent="橫軸 P/B 五年位階左右反轉（越往右越便宜），縱軸現金殖利率（只算現金、股票股利未計）。虛線為位階 50% 與殖利率 4%。空心點為帳面看便宜但商譽風險未反映者。";
+  }
+}
+drawScatter();
+var scatterResizeT=null;
+window.addEventListener("resize",function(){
+  clearTimeout(scatterResizeT);scatterResizeT=setTimeout(drawScatter,150);});
+function goStock(code){
+  var r=STOCKS.filter(function(x){return x.code===code})[0];if(!r)return;
+  if(r.cat==="金控"){showTab("t2","co-"+code);}
+  else openCard(code);
+}
+document.querySelectorAll("[data-open]").forEach(function(b){
+  b.addEventListener("click",function(){goStock(b.getAttribute("data-open"))});});
 function openCard(code){
   var r=STOCKS.filter(function(x){return x.code===code})[0];if(!r)return;
   document.getElementById("mTitle").textContent=r.name+" "+r.code;
@@ -1654,10 +2082,10 @@ document.getElementById("mLink").addEventListener("click",function(){
   var tab=this.getAttribute("data-tab"),anchor=this.getAttribute("data-anchor");
   if(tab)showTab(tab,anchor);});
 
-var ANCHOR_TAB={entry:"t1",companies:"t2",truepnl:"t3",realeps:"t3",cathay:"t3",realpl:"t3",
- overview:"t4",panorama:"t4",goodwill:"t4",acestimate:"t4",valuation:"t4",dividend:"t5",
- bank:"t6",securities:"t6",life11:"t7",life:"t7",cards:"t8",analysis:"t9",conclusion:"t9",
- compare:"t9",trend:"t9",sources:"t9"};
+var ANCHOR_TAB={entry:"t1","conclusion-top":"t1",pricerange:"t1",companies:"t2",truepnl:"t10",realeps:"t10",cathay:"t10",realpl:"t10",
+ overview:"t10",panorama:"t10",goodwill:"t10",acestimate:"t10",valuation:"t10",dividend:"t10",
+ bank:"t6",securities:"t6",life11:"t7",life:"t7","life-funds":"t7",cards:"t10",analysis:"t10",conclusion:"t10",
+ compare:"t10",trend:"t10",sources:"t10"};
 function scrollToAnchor(anchor){
   var el=document.getElementById(anchor);if(!el)return false;
   var tabs=document.querySelector(".tabs");
@@ -1670,7 +2098,13 @@ function showTab(id,anchor){
     pn.classList.toggle("on",pn.id==="panel-"+id);});
   document.querySelectorAll(".tabbtn").forEach(function(b){
     b.setAttribute("aria-selected",b.getAttribute("data-tab")===id?"true":"false");});
+  if(id==="t1")drawScatter();
   if(anchor&&document.getElementById(anchor)){
+    var el=document.getElementById(anchor),d=el;
+    while(d){if(d.tagName==="DETAILS")d.open=true;d=d.parentElement;}
+    if(el.tagName==="DETAILS")el.open=true;
+    document.querySelectorAll(".flash").forEach(function(x){x.classList.remove("flash")});
+    el.classList.add("flash");
     /* 手機上對剛顯示的分頁用 smooth scrollIntoView 會失效並停在頂部；
        改即時捲動，並在版面穩定後再校正一次位置 */
     scrollToAnchor(anchor);
@@ -1687,51 +2121,75 @@ document.addEventListener("click",function(e){
   var tab=ANCHOR_TAB[id]||(id.indexOf("co-")===0?"t2":null);
   if(tab){e.preventDefault();showTab(tab,id);}
 });
-/* 位置圖 scatter */
-(function(){
-  var COLORS={"金控":"#0b4f9e","銀行":"#0e7a5f","保險":"#b3540e","證券其他":"#7a3ea1"};
-  function draw(mode){
-    var rows=STOCKS.filter(function(r){return mode==="A"?r.cat==="金控":true;}).map(function(r){
-      return {name:r.name,code:r.code,cat:r.cat,x:r.yld,y:mode==="A"?parseFloat(r.score):100-r.pos,
-        warn:(r.code==="2887"||r.code==="2884")};
-    });
-    var W=720,H=470,L=58,R=26,T=34,B=52;
-    var xs=rows.map(function(r){return r.x}),ys=rows.map(function(r){return r.y});
-    var x0=Math.floor(Math.min.apply(null,xs)*2)/2-0.5,x1=Math.ceil(Math.max.apply(null,xs)*2)/2+0.5;
-    var y0=mode==="A"?20:0,y1=mode==="A"?90:105;
-    function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}
-    function Y(v){return T+(y1-v)/(y1-y0)*(H-T-B)}
-    function med(a){var b=a.slice().sort(function(p,q){return p-q});return b[Math.floor(b.length/2)]}
-    var mx=med(xs),my=med(ys),g="";
-    g+='<rect x="'+X(mx)+'" y="'+T+'" width="'+(W-R-X(mx))+'" height="'+(Y(my)-T)+'" fill="#0e7a5f" opacity="0.10"/>';
-    g+='<text x="'+(W-R-6)+'" y="'+(T+18)+'" text-anchor="end" font-size="13" font-weight="700" fill="#0e7a5f">右上：領得多又便宜</text>';
-    for(var xv=Math.ceil(x0);xv<=x1;xv+=1){g+='<line x1="'+X(xv)+'" y1="'+T+'" x2="'+X(xv)+'" y2="'+(H-B)+'" stroke="#888" stroke-opacity=".25"/><text x="'+X(xv)+'" y="'+(H-B+20)+'" text-anchor="middle" font-size="12" fill="currentColor">'+xv+'%</text>';}
-    var ystep=mode==="A"?10:20;
-    for(var yv=y0;yv<=y1;yv+=ystep){g+='<line x1="'+L+'" y1="'+Y(yv)+'" x2="'+(W-R)+'" y2="'+Y(yv)+'" stroke="#888" stroke-opacity=".25"/><text x="'+(L-8)+'" y="'+(Y(yv)+4)+'" text-anchor="end" font-size="12" fill="currentColor">'+yv+'</text>';}
-    g+='<line x1="'+X(mx)+'" y1="'+T+'" x2="'+X(mx)+'" y2="'+(H-B)+'" stroke="#888" stroke-dasharray="4 4"/><line x1="'+L+'" y1="'+Y(my)+'" x2="'+(W-R)+'" y2="'+Y(my)+'" stroke="#888" stroke-dasharray="4 4"/>';
-    g+='<text x="'+((L+W-R)/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">現金殖利率 →</text>';
-    g+='<text x="16" y="'+((T+H-B)/2)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" transform="rotate(-90 16 '+((T+H-B)/2)+')">'+(mode==="A"?"綜合評分（越高越便宜）→":"便宜度＝100−P/B五年位階 →")+'</text>';
-    rows.forEach(function(r,i){
-      var cx=X(r.x),cy=Y(r.y),c=COLORS[r.cat]||"#333";
-      var anch=cx>W-120?"end":"start",dx=anch==="end"?-10:10,dy=(i%2?16:-9);
-      g+='<g class="pt" data-code="'+r.code+'"><circle cx="'+cx+'" cy="'+cy+'" r="17" fill="transparent"/>'
-        +'<circle cx="'+cx+'" cy="'+cy+'" r="6.5" fill="'+(r.warn?"none":c)+'" stroke="'+c+'" stroke-width="2.5"/>'
-        +'<text x="'+(cx+dx)+'" y="'+(cy+dy)+'" text-anchor="'+anch+'" font-size="'+(mode==="A"?13.5:12)+'" font-weight="700" fill="currentColor">'+r.name+(r.warn?"*":"")+'</text></g>';
-    });
-    document.getElementById("scatterBox").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="金融股位置圖">'+g+'</svg>';
-    document.querySelectorAll("#scatterBox .pt").forEach(function(el){
-      el.addEventListener("click",function(){openCard(el.getAttribute("data-code"));});
-    });
-    document.getElementById("scatterNote").textContent=mode==="A"
-      ?"13 家金控：評分已含全貌淨值（扣 AC、扣商譽、加 CSM）等綜合判斷。空心點＊＝台新新光、玉山，評分未含商譽減損風險，位置要打折看。虛線為中位數。"
-      :"31 檔全覽：便宜度用 P/B 五年位階換算（位階越低越便宜），非金控沒有綜合評分，所以用這個口徑一起比；元大、合庫位階為分布百分位，口徑略不同。安泰銀位階 100% 是併購題材。顏色：藍＝金控、綠＝銀行、橘＝保險、紫＝證券其他。";
-    document.getElementById("scBtnA").setAttribute("aria-pressed",mode==="A"?"true":"false");
-    document.getElementById("scBtnB").setAttribute("aria-pressed",mode==="B"?"true":"false");
-  }
-  document.getElementById("scBtnA").addEventListener("click",function(){draw("A")});
-  document.getElementById("scBtnB").addEventListener("click",function(){draw("B")});
-  draw("A");
-})();
+
+/* 股價區間推估：歷史P/B、股利、全貌淨值三錨，中位數帶 */
+var PR=[
+{name:"凱基金",code:"2883",price:27.85,bvps:27.11,pbLo:0.85,pbHi:1.54,fullBvps:27.70,fullPb:"1.01",div:1.00,divT:"去年現金 1.00（無指引，保守）",warn:""},
+{name:"玉山金",code:"2884",price:36.90,bvps:19.69,pbLo:1.62,pbHi:2.82,fullBvps:null,fullPb:"2.90",div:1.50,divT:"推估 1.44–1.55 中值",warn:"商譽墊高區間，勿照單全收",hatch:1},
+{name:"國票金",code:"2889",price:13.50,bvps:12.66,pbLo:0.98,pbHi:1.38,fullBvps:12.56,fullPb:"1.07",div:0.50,divT:"去年現金 0.50（配發難維持）",warn:""},
+{name:"華南金",code:"2880",price:35.45,bvps:17.93,pbLo:1.45,pbHi:2.90,fullBvps:15.90,fullPb:"2.23",div:1.50,divT:"推估約 1.50",warn:"全貌錨遠低於現價"},
+{name:"中信金",code:"2891",price:57.90,bvps:35.55,pbLo:1.10,pbHi:2.54,fullBvps:32.35,fullPb:"1.79",div:2.33,divT:"推估 2.24–2.42 中值",warn:"全貌錨低於現價"},
+{name:"永豐金",code:"2890",price:32.60,bvps:18.95,pbLo:1.16,pbHi:2.54,fullBvps:17.71,fullPb:"1.84",div:1.78,divT:"推估 1.71–1.84 中值",warn:"股利錨與其他兩錨分歧"},
+{name:"兆豐金",code:"2886",price:43.15,bvps:27.53,pbLo:1.37,pbHi:2.02,fullBvps:26.95,fullPb:"1.60",div:1.68,divT:"推估約 1.68",warn:""},
+{name:"國泰金",code:"2882",price:94.40,bvps:71.40,pbLo:0.89,pbHi:2.17,fullBvps:64.42,fullPb:"1.47",div:3.50,divT:"去年現金 3.50（推估含一次性，不用）",warn:"股利錨保守"},
+{name:"第一金",code:"2892",price:32.40,bvps:21.50,pbLo:1.33,pbHi:2.13,fullBvps:19.83,fullPb:"1.63",div:1.22,divT:"推估下限 1.22",warn:""},
+{name:"台新新光金",code:"2887",price:30.65,bvps:26.17,pbLo:0.87,pbHi:1.58,fullBvps:null,fullPb:"4.66",div:1.00,divT:"去年現金 1.00",warn:"商譽墊高區間，勿照單全收",hatch:1},
+{name:"合庫金",code:"5880",price:24.15,bvps:18.27,pbLo:null,pbHi:null,fullBvps:16.57,fullPb:"1.46‡",div:0.80,divT:"去年現金 0.80（股票 0.25 未計）",warn:"歷史錨缺、全貌未加 CSM"},
+{name:"元大金",code:"2885",price:58.20,bvps:29.45,pbLo:null,pbHi:null,fullBvps:28.49,fullPb:"2.04",div:2.46,divT:"推估 2.23–2.68 中值",warn:"歷史錨缺、全貌錨遠低於現價"},
+{name:"富邦金",code:"2881",price:127.00,bvps:88.90,pbLo:0.87,pbHi:1.99,fullBvps:67.03,fullPb:"1.89",div:4.25,divT:"去年現金 4.25（推估含一次性，不用）",warn:"股利錨保守"}
+];
+function prMedian(a){var b=a.slice().sort(function(x,y){return x-y;});
+ var m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+function prFmt(v){return v>=100?v.toFixed(0):v.toFixed(1);}
+function drawPriceRange(){
+ var r=parseFloat(document.getElementById("prYield").value);
+ var mult=parseFloat(document.getElementById("prMult").value);
+ document.getElementById("prYieldOut").textContent=r.toFixed(1)+"%（帶 "+(r-0.5).toFixed(1)+"–"+(r+0.5).toFixed(1)+"%）";
+ document.getElementById("prMultOut").textContent=mult.toFixed(1)+" 倍（帶 "+(mult-0.2).toFixed(1)+"–"+(mult+0.2).toFixed(1)+" 倍）";
+ var rows="",trows="<caption>逐家三錨明細（元；隨上方滑桿更新）</caption><thead><tr><th>金控</th><th>歷史 P/B 錨</th><th>股利錨</th><th>全貌淨值錨</th></tr></thead><tbody>";
+ PR.forEach(function(c){
+  var anchors=[],aHist=null,aDiv,aFull=null;
+  if(c.pbLo!==null){aHist=[c.bvps*(c.pbLo+0.25*(c.pbHi-c.pbLo)),c.bvps*(c.pbLo+0.60*(c.pbHi-c.pbLo))];anchors.push(aHist);}
+  aDiv=[c.div/((r+0.5)/100),c.div/((r-0.5)/100)];anchors.push(aDiv);
+  if(c.fullBvps!==null){aFull=[c.fullBvps*(mult-0.2),c.fullBvps*(mult+0.2)];anchors.push(aFull);}
+  var lo=prMedian(anchors.map(function(a){return a[0];}));
+  var hi=prMedian(anchors.map(function(a){return a[1];}));
+  var mid=(lo+hi)/2,dist=(c.price/mid-1)*100;
+  var verdict,cls;
+  if(c.price<lo){verdict="區間下方";cls="p-good";}
+  else if(c.price>hi){verdict="區間上方";cls="p-bad";}
+  else{var pos=(c.price-lo)/(hi-lo);
+   if(pos<1/3){verdict="區間下緣";cls="p-good";}
+   else if(pos>2/3){verdict="區間上緣";cls="p-warn";}
+   else{verdict="區間中段";cls="p-warn";}}
+  var mn=Math.min(c.price,Math.min.apply(null,anchors.map(function(a){return a[0];})))*0.94;
+  var mx=Math.max(c.price,Math.max.apply(null,anchors.map(function(a){return a[1];})))*1.04;
+  var bl=(lo-mn)/(mx-mn)*100,bw=(hi-lo)/(mx-mn)*100,nl=(c.price-mn)/(mx-mn)*100;
+  rows+='<div class="pr-row"><span class="pn">'+c.name+'<small>'+c.code+' · 現價 '+c.price.toFixed(2)+'</small></span>'
+   +'<span class="pr-track" role="img" aria-label="'+c.name+'綜合區間 '+prFmt(lo)+' 到 '+prFmt(hi)+' 元，現價 '+c.price.toFixed(2)+' 元，'+verdict+'">'
+   +'<span class="pr-band'+(c.hatch?' hatch':'')+'" style="left:'+bl.toFixed(1)+'%;width:'+bw.toFixed(1)+'%"></span>'
+   +'<span class="pr-now" style="left:'+nl.toFixed(1)+'%"></span></span>'
+   +'<span class="pr-val"><b>'+prFmt(lo)+'–'+prFmt(hi)+' 元</b> <span class="pill '+cls+'">'+verdict+'</span>'
+   +'<small>距中點 '+(dist>=0?'+':'')+dist.toFixed(0)+'%'+(c.warn?' · '+c.warn:'')+'</small></span></div>';
+  function cell(a){return a?prFmt(a[0])+'–'+prFmt(a[1]):'<span class="na">不適用／未核實</span>';}
+  trows+="<tr><td>"+c.name+" <span class='na'>"+c.code+"</span></td><td>"+cell(aHist)+"</td><td>"+cell(aDiv)
+   +"<small style='display:block;color:var(--muted)'>"+c.divT+"</small></td><td>"+cell(aFull)
+   +"<small style='display:block;color:var(--muted)'>全貌 P/B "+c.fullPb+(c.warn?" · "+c.warn:"")+"</small></td></tr>";
+ });
+ document.getElementById("prBox").innerHTML=rows;
+ document.getElementById("prTable").innerHTML=trows+"</tbody>";
+}
+document.getElementById("prYield").addEventListener("input",drawPriceRange);
+document.getElementById("prMult").addEventListener("input",drawPriceRange);
+drawPriceRange();
+
+/* 說明全展開／全收合 */
+document.getElementById("noteToggle").addEventListener("click",function(){
+ var open=this.getAttribute("aria-pressed")!=="true";
+ document.querySelectorAll("details.note-acc").forEach(function(d){d.open=open;});
+ this.setAttribute("aria-pressed",open?"true":"false");
+ this.textContent=open?"收合全部說明":"展開全部說明";
+});
 </script>
 </body>
 </html>
