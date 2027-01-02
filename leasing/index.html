@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="租賃證券報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>台灣租賃證券業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#4c6172;--line:#d5dfe8;--navy:#0d3b5c;--blue:#1d5fd1;--green:#0a7d4f;--purple:#7c3aed;--amber:#b45309;--chip:#e8eef3;--good:#e1f1e7;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e9f0f6;--mut:#a3b5c5;--line:#2b3c4c;--navy:#8fc3e5;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 52px}h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.65}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}.sliders label{font-weight:800;font-size:16px;display:block;margin-top:8px}.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}.sliders .val{color:var(--navy);font-weight:800;font-size:17px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:15.5px}.rmeta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip)}.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.rnote{color:var(--mut);font-size:13px;line-height:1.55;margin-top:3px}
+.track{position:relative;height:54px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.75}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}.anchor span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative;margin-top:8px}.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums div{background:var(--chip);border-radius:9px;padding:8px}.nums b{display:block;font-size:15.5px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.7;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}details div{font-size:14px;line-height:1.8;padding-bottom:12px}
+a{color:var(--blue)}
+@media(max-width:760px){.verdict,.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}h1{font-size:23px}.hideM{display:none}}
+</style></head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div><div class="wrap">
+<div class="top"><div>
+<h1>台灣租賃證券業比較報告</h1>
+<div class="sub">租賃3家＋獨立證券8家＋期貨2家，共13家。基準：2026年前三季財報、2026-12-31收盤價。亞東證、台中銀證未上市櫃（僅公開發行／銀行子公司），以元大期、群益期遞補；大慶證已更名美好證（6021），致和證代號為5864。</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<h2>結論先行</h2>
+<div class="verdict">
+<div class="vbox g"><b>相對便宜、槓桿可控</b><p><b>福邦證</b>（P/B 0.77、常態殖利率約7%）、<b>裕融</b>與<b>中租</b>（股價已從P/B 3–4倍下修到1倍上下，殖利率逾6%）。租賃三家EPS連年下滑是下修主因，便宜的前提是資產品質不再惡化。</p></div>
+<div class="vbox w"><b>便宜但自營風險高</b><p><b>致和證、康和證</b>帳面P/B僅0.75上下，但2026年獲利幾乎全靠自營評價利益，10–11月已回吐一大段。淨值是「市價淨值」，行情反轉時淨值跟著縮水，便宜要打折看。</p></div>
+<div class="vbox b"><b>品質好但景氣高點溢價</b><p><b>統一證</b>（P/B 1.53、股價高出三錨中點約五成）、<b>元大期</b>（P/B 1.39）是這組品質最好的，但2026年經紀與利息收入都在高點，現在買是買景氣高點的價格。<b>美好證</b>EPS暴增但股價已反映，且FVOCI股票曝險約1.1倍淨值。</p></div>
+</div>
+<div class="sub" style="margin-top:8px">一句話：2026年是證券業的超級大年，前三季EPS普遍是常態的2–4倍，本報告一律用跨景氣常態EPS算股利錨，不把自營與經紀高點資本化；租賃業則相反，獲利在下行週期，股價已先跌到淨值附近。</div>
+
+<div class="sliders">
+<label>要求殖利率 <span class="val" id="yieldVal">5.5%</span>（證券業自動加0.5個百分點，反映景氣波動）</label>
+<input type="range" id="yieldSlider" min="4" max="8" step="0.1" value="5.5" aria-label="要求殖利率">
+<label>全貌淨值倍數 <span class="val" id="multVal">1.00倍</span></label>
+<input type="range" id="multSlider" min="0.7" max="1.4" step="0.05" value="1" aria-label="全貌淨值倍數">
+<div class="sub">拉動即時重算三錨區間、距中點與評分；槓桿／資產品質扣分固定，不隨滑桿變動。</div>
+</div>
+
+<h2>位置圖（越右上越好）</h2>
+<div class="card">
+<div class="legend"><span><span class="dot" style="background:#0a7d4f"></span>租賃</span><span><span class="dot" style="background:#1d5fd1"></span>獨立證券</span><span><span class="dot" style="background:#7c3aed"></span>期貨</span><span>橫軸：現價相對三錨中點的折價（右＝便宜）；縱軸：品質分（獲利穩定度、資產品質、曝險）</span></div>
+<div id="chart"></div>
+<div class="sub">右上象限（便宜且品質可控）是裕融、中租、福邦；致和、康和在右下——便宜但品質分被自營曝險拉低；統一證、元大期在左上——品質最好、價格最貴。點圖上的點可跳到該公司卡片。</div>
+</div>
+
+<h2>三錨區間與評分（依評分排序）</h2>
+<div class="card">
+<div class="legend"><span><span class="dot" style="background:#1d5fd1"></span>歷＝五年P/B中位×淨值</span><span><span class="dot" style="background:#0a7d4f"></span>股＝常態EPS×配發率÷要求殖利率</span><span><span class="dot" style="background:#7c3aed"></span>全＝調整淨值×倍數</span><span>◆＝2026-12-31收盤；框＝三錨最低至最高，中點取三錨中位數</span></div>
+<div id="rows"></div>
+<div class="sub" style="margin-top:8px">租賃三家的「歷」錨特別高：2021–2023年市場給中租、裕融P/B 2.3–4倍，五年中位被那段高估值時代墊高；如今ROE與EPS已結構性下修，歷史錨僅供位階參考，三錨取中位數就是為了不讓單一極端值主導判讀。</div>
+</div>
+
+<h2>逐家卡片</h2>
+<div id="cards"></div>
+
+<h2>本業／業外拆解（2026年前三季）</h2>
+<div class="card">
+<div class="sub" style="margin-bottom:8px">證券商的自營損益在會計上列在「營業收益」裡面，不在業外，所以只看業外占比會低估風險。下表把自營評價、一次性利益另外標出；期貨商則相反，客戶保證金利息列業外、成本列營業內，營業利益為負是分類問題，不是本業虧損。</div>
+<table><thead><tr><th>公司</th><th>稅前淨利</th><th>業外占比</th><th style="text-align:left">獲利來源拆解</th></tr></thead><tbody id="splitBody"></tbody></table>
+</div>
+
+<h2>明細展開</h2>
+<details><summary>三把尺與評分方法</summary><div>
+<p><b>歷史錨（歷）</b>：2021–2025各年底P/B（證交所／櫃買中心本益比淨值比表）取中位數，乘以2026Q3每股淨值。</p>
+<p><b>股利錨（股）</b>：跨景氣常態EPS × 常態現金配發率 ÷ 要求殖利率。常態EPS以2023–2025年EPS與2026年本業水準校正，證券經紀／自營高點、統一證一次性重衡量利益、福邦創投評價利益一律不資本化；股票股利造成的股本膨脹已反映在常態EPS下修。證券業要求殖利率自動加0.5個百分點。</p>
+<p><b>全貌錨（全）</b>：調整淨值 × 倍數滑桿。調整淨值＝每股淨值 − 其他權益（多為FVOCI未實現利益）每股金額的50%，行情反轉時這部分淨值會先縮水，先打五折。美好證其他權益高達淨值的33%，調整幅度最大。</p>
+<p><b>評分</b>：以現價相對三錨中位數的折溢價為基礎分（中點50分，每折價1%加1.15分），再扣槓桿／資產品質分（固定扣分，見下表）。分數是相對便宜程度的排序工具，不是目標價或買賣建議。</p>
+<p><b>槓桿判讀</b>：租賃與證券的槓桿是本業，負債比高本身不扣分，扣的是資產品質與曝險——租賃看延滯／逾放與中國曝險，證券看自營部位相對淨值、融資餘額擴張速度，期貨看保證金利息對利率的依賴。負債比含客戶保證金與應付交割款，期貨商逾92%不可與一般公司直接比。</p>
+</div></details>
+
+<details><summary>EPS與股利歷史（2021–2025）</summary><div>
+<table><thead><tr><th>公司</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026前三季</th><th class="hideM">常態EPS（推估）</th></tr></thead><tbody id="epsBody"></tbody></table>
+<p class="sub">EPS為各年度申報基本EPS（元，未還原股票股利稀釋）；2026前三季為財報累計EPS。現金股利（所屬年度）：中租6.0／6.4／6.5／6.1／5.8，裕融5.5／5.6／6.1／4.38／4.38，和潤4.2／3.5／3.0／3.0／3.0，統一證1.89／0.39／1.32／1.10／2.11，群益證1.65／0.39／1.33／1.50／0.40（另股票1.31），康和1.55／0／0.65／0.23／0.16（股票股利逐年加重），宏遠1.80／0／0.25／0.50／0.55，大展2.38／0／0.90／0.51／0.27，福邦1.28／0／1.28／1.10／1.36，美好0／0／0.60／2.44／2.00，致和0.60／0.20／0.50／0.40／0.50（另股票股利0.6–1.1），元大期2.30／2.50／5.00／4.80／4.00（另股票1.50），群益期1.60／3.02／3.44／2.83／2.80。</p>
+</div></details>
+
+<details><summary>槓桿／資產品質扣分與淨現金流</summary><div>
+<table><thead><tr><th>公司</th><th>負債比</th><th>扣分</th><th>營業現金流2025／2026前三季（億）</th><th style="text-align:left" class="hideM">扣分理由</th></tr></thead><tbody id="levBody"></tbody></table>
+<p class="sub">證券商營業現金流為負多半是融資餘額與自營部位擴張占用現金（2026年融資普遍約翻倍），不是本業燒錢；判讀重點是部位擴張速度與行情反轉時的追繳壓力。租賃業營業現金流為正但裕融2026前三季僅5.7億（2025全年171億），放款成長與資產品質要一起看。</p>
+</div></details>
+
+<details><summary>資料來源與查證界線</summary><div>
+<p>股價、P/B、殖利率：證交所與櫃買中心OpenAPI（2026-12-31）及歷年年底本益比淨值比表。2026年前三季損益與資產負債：公開資訊觀測站財報彙總（證交所／櫃買OpenAPI t187ap06／07，租賃為一般業、證券期貨為證券業格式）。EPS與股利歷史、自營／融資部位、租賃資產品質、營業現金流：公開資訊觀測站、法說會與公開報導彙整查證。</p>
+<p>推估值（常態EPS、常態配發率、調整淨值、品質分、扣分）均標明方法，不是查證值。未取得查證值：宏遠自辦融資餘額（以代理融資與不限用途借貸替代）、大展2025年底融資餘額、中租延滯金額（僅採比率）、各家自營部位逐檔明細。財報季大更新時補齊。</p>
+<p>本報告為估值方法示範與相對比較，不構成投資建議；三錨區間是假設下的參考價位，不是目標價。</p>
+</div></details>
+
+<div class="sub" style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px"><b>免責聲明</b>：本報告的三錨區間與評分僅為估值方法下的相對比較參考，不是目標價，也不是買賣建議。資料基準為2026年前三季財報與2026-12-31收盤價，常態EPS、配發率、調整淨值等推估假設可能隨財報與行情變動；投資決策請自行查證最新公開資訊並評估風險。</div>
+</div>
+<script>
+var DATA=[
+{code:"5871",name:"中租-KY",group:"租賃",price:94.90,bvps:101.25,pb:0.94,pbMed:2.26,eps26:8.73,epsHist:[14.80,17.17,15.15,13.31,11.24],normEps:11.0,payout:0.55,adjBv:100.1,debt:79.5,deduct:8,quality:70,ocf:"+203／+193",preTax:"238.7億",nonOp:"6.6%",split:"租賃利息與手續費為本業，業外僅6.6%；前三季信用減損134.5億，獲利被呆帳吃掉一塊",levReason:"延滯率5.2%（2024年底3.9%）、中國信用資產占29%且延滯6.9%",note:"股價從2021年底263.5元跌到94.9元，P/B由4.08倍壓到0.94倍。EPS連四年下滑（17.17→11.24），市場已把中國風險與呆帳高峰定價進去；現在殖利率6.3%、股價低於淨值，便宜的前提是延滯率見頂。中國曝險29%、延滯率5.2%還在升，是這家唯一的判讀關鍵。"},
+{code:"9941",name:"裕融",group:"租賃",price:68.20,bvps:60.74,pb:1.12,pbMed:2.88,eps26:5.79,epsHist:[12.96,12.06,11.07,8.88,7.68],normEps:7.5,payout:0.58,adjBv:60.6,debt:85.8,deduct:3,quality:72,ocf:"+171／+6",preTax:"44.9億",nonOp:"1.5%",split:"消金與台灣企金融資為本業，業外僅1.5%，獲利最乾淨",levReason:"減損放款1.3%、覆蓋率176%，台灣逾放1.65%、大陸2.25%，三家租賃資產品質最好",note:"三家租賃裡資產品質最好：減損放款1.3%、覆蓋率176%。EPS從12.96一路降到7.68，股價也從175元修到68.2元，P/B 1.12倍、殖利率6.7%。便宜且槓桿可控，是這組租賃裡風險調整後最穩的一家；要盯的是2026前三季營業現金流只剩5.7億，放款成長吃掉現金。"},
+{code:"6592",name:"和潤企業",group:"租賃",price:52.60,bvps:51.89,pb:1.01,pbMed:2.02,eps26:3.61,epsHist:[6.10,7.04,6.41,4.44,4.72],normEps:4.8,payout:0.62,adjBv:52.2,debt:87.0,deduct:6,quality:62,ocf:"+69／+19",preTax:"37.3億",nonOp:"6.2%",split:"汽車融資占營收78%，業外6.2%；原車融資占比已由50–60%降至20%以下",levReason:"整體逾期1.49%，但海外逾期5.54%；負債比87%為三家最高",note:"和泰集團車貸龍頭，股價貼著淨值（P/B 1.01）、殖利率6.3%。EPS在4.4–4.8元打底，原車融資高風險業務占比已大幅下降是好事，但海外逾期5.54%明顯高於台灣0.97%。價格合理偏便宜，沒有裕融的資產品質優勢，也沒有中租的中國曝險。"},
+{code:"2855",name:"統一證",group:"證券",price:48.15,bvps:31.37,pb:1.53,pbMed:1.04,eps26:8.11,epsHist:[2.75,0.50,1.98,3.00,3.00],normEps:3.2,payout:0.60,adjBv:30.0,debt:85.9,deduct:6,quality:78,ocf:"−101／−147",preTax:"159.4億",nonOp:"29.9%",split:"業外47.7億中31.0億是統一投信轉子公司併表的一次性重衡量利益（非現金），經紀與自營本業亦在高點",levReason:"自營FVTPL部位1,198億、融資餘額489億（約翻倍）",note:"獨立券商龍頭，品質最好，但股價48.15元是淨值的1.53倍、三錨中點的1.5倍。前三季EPS 8.11元裡約1.7元是一次性重衡量利益，剩下的經紀與自營也在景氣高點；常態EPS用3.2元算，股利錨只有32元。好公司、壞價格，等景氣或股價修正。"},
+{code:"6005",name:"群益證",group:"證券",price:23.60,bvps:22.29,pb:1.06,pbMed:0.98,eps26:4.00,epsHist:[2.42,0.39,1.90,2.25,2.64],normEps:2.4,payout:0.55,adjBv:21.6,debt:88.8,deduct:6,quality:74,ocf:"−60／−189",preTax:"123.2億",nonOp:"32.9%",split:"經紀約47%、自營約31%、轉投資約17%，業外32.9%多為轉投資與利息",levReason:"自營部位1,269億、融資447億（市占5.12%），擴張速度快",note:"規模第二的獨立券商，獲利結構比中小型券商分散。2025年配股票股利1.31元，股本膨脹稀釋EPS，常態EPS下修到2.4元。股價23.6元略高於三錨中點，P/B 1.06倍在景氣高點不算離譜，但也沒有便宜到值得在高點追。"},
+{code:"6016",name:"康和證",group:"證券",price:14.90,bvps:19.71,pb:0.76,pbMed:0.86,eps26:5.33,epsHist:[2.33,-0.25,1.68,1.75,1.98],normEps:1.7,payout:0.35,adjBv:19.2,debt:83.3,deduct:12,quality:55,ocf:"−15／−100",preTax:"42.8億",nonOp:"8.5%",split:"自營部門利益47.7億為主、經紀手續費20.1億為輔；10月單月虧損11.3億",levReason:"自營主導獲利、融資166億翻倍，10月反轉已示範波動",note:"P/B 0.76看似便宜，但前三季EPS 5.33元幾乎是自營賺的，10月一個月就虧掉11.3億。連年配股票股利（1.0、1.25元）稀釋股本，現金配發率低，股利錨只有9.9元。淨值便宜是真的，但淨值本身會隨行情縮水，屬於便宜但自營風險高。"},
+{code:"6015",name:"宏遠證",group:"證券",price:13.45,bvps:17.63,pb:0.76,pbMed:0.79,eps26:4.13,epsHist:[3.74,-0.63,0.51,0.91,0.76],normEps:1.0,payout:0.60,adjBv:17.3,debt:64.7,deduct:4,quality:58,ocf:"+5／−2",preTax:"18.2億",nonOp:"15.5%",split:"經紀＋自營＋承銷，業外15.5%",levReason:"自營部位52億相對淨值溫和；自辦融資餘額未取得查證值",note:"中小型券商裡相對穩健，負債比64.7%偏低、自營部位不大。常態EPS約1元，股價13.45元接近三錨中點，P/B 0.76。沒有明顯便宜，也沒有明顯風險，流動性與規模是主要折價理由。"},
+{code:"6020",name:"大展證",group:"證券",price:18.70,bvps:21.68,pb:0.86,pbMed:1.05,eps26:2.63,epsHist:[3.40,-1.07,1.29,0.72,0.39],normEps:0.8,payout:0.60,adjBv:20.1,debt:32.8,deduct:6,quality:50,ocf:"+5／−4",preTax:"7.5億",nonOp:"6.1%",split:"自營與創投為主，經紀規模小",levReason:"負債比僅32.8%最低，但獲利連年衰退、成交量極低（12/31僅5張）",note:"負債比32.8%是全組最低，資產負債表最保守，但EPS從3.40一路衰退到0.39，2026年靠自營與創投回升。股價低於淨值有道理：賺錢能力弱、流動性差。便宜的是資產，不是獲利。"},
+{code:"6026",name:"福邦證",group:"證券",price:13.75,bvps:17.93,pb:0.77,pbMed:0.92,eps26:2.94,epsHist:[5.00,-0.73,1.61,1.11,1.72],normEps:1.5,payout:0.70,adjBv:17.6,debt:54.8,deduct:5,quality:60,ocf:"+5／+4",preTax:"12.6億",nonOp:"40.8%",split:"業外40.8%，Q3權益法利益5.66億來自倍利生技創投評價，實收股利僅0.68億",levReason:"自營22億、融資17億規模小；創投評價利益未實現",levReason2:"",note:"這組評分最高：P/B 0.77、現金配發率約七成、常態殖利率約7.6%，三錨都在16.5–17.6元，股價13.75元折價約兩成。扣分點是2026年獲利有四成來自創投評價利益（未實現），常態EPS已把這塊剔除後仍便宜。規模小、流動性普通是主要風險。"},
+{code:"6021",name:"美好證",group:"證券",price:39.20,bvps:41.33,pb:0.95,pbMed:0.94,eps26:7.84,epsHist:[1.05,0.17,0.35,1.44,3.76],normEps:1.6,payout:0.65,adjBv:34.7,debt:68.4,deduct:14,quality:45,ocf:"+11／−6",preTax:"24.8億",nonOp:"3.7%",split:"自營評價利益約19.8億（AI供應鏈約75%），經紀手續費9.8億；業外僅3.7%是因為自營列營業內",levReason:"FVOCI股票曝險約140億、約1.1倍淨值，其他權益占淨值33%",note:"原大慶證，2018年易主、2022年更名。前三季EPS 7.84元看似本益比只有5倍，但約八成是自營評價利益，且FVOCI股票曝險約1.1倍淨值——淨值41.33元裡有13.5元是未實現利益。調整淨值打折後全貌錨34.7元，股價39.2元已高於中點。假便宜的典型：低本益比配高曝險。"},
+{code:"5864",name:"致和證",group:"證券",price:19.25,bvps:25.72,pb:0.75,pbMed:0.91,eps26:9.95,epsHist:[2.79,-0.84,3.18,1.98,2.56],normEps:1.8,payout:0.40,adjBv:25.6,debt:32.3,deduct:18,quality:42,ocf:"−18／−7",preTax:"50.9億",nonOp:"1.1%",split:"幾乎全為自營公允價值利益（Q2單季+32.7億），經紀手續費僅3.6億；11月底自營獲利已降至15.8億",levReason:"自營FVTPL部位124億、占總資產64.5%，全組曝險最高",note:"全組最極端：前三季EPS 9.95元、年化ROE逾50%，但幾乎全是自營評價，11月底自營獲利已從高點回吐過半。P/B 0.75的淨值是市價淨值，行情反轉淨值跟著跌。扣18分後評分仍在中段，是因為折價夠深；但這是買一檔有證券牌照的自營基金，不是買經紀業務。"},
+{code:"6023",name:"元大期",group:"期貨",price:84.90,bvps:60.98,pb:1.39,pbMed:1.24,eps26:6.97,epsHist:[2.97,3.95,6.39,7.47,8.45],normEps:7.0,payout:0.55,adjBv:57.8,debt:92.2,deduct:4,quality:80,ocf:"+9／+44",preTax:"33.2億",nonOp:"分類特殊",split:"營業利益−7.2億、業外+40.3億，其中客戶保證金利息39.8億列業外，分類問題非本業虧損",levReason:"負債比92%含客戶保證金3,127億；獲利依賴利率水準",note:"期貨龍頭，EPS五年從2.97成長到8.45，靠的是保證金利息與交易量雙升，品質分全組最高。但股價84.9元、P/B 1.39，股利錨70元、全貌錨57.8元都低於現價。利率若下行，利息收入直接縮水；現在的價格已把高利率與高交易量都定價進去。"},
+{code:"6024",name:"群益期",group:"期貨",price:56.30,bvps:42.27,pb:1.33,pbMed:1.33,eps26:5.79,epsHist:[2.33,3.72,4.80,5.66,5.48],normEps:5.0,payout:0.55,adjBv:42.2,debt:92.4,deduct:6,quality:72,ocf:"+22／+17",preTax:"18.1億",nonOp:"分類特殊",split:"營業利益−8.4億（含衍生工具損失5.5億）、業外+26.5億，其中保證金利息15.1億",levReason:"負債含客戶保證金；套利與衍生部位波動大於元大期",note:"第二大期貨商，EPS五年翻倍到5.48元，營業現金流穩定為正。股價56.3元、P/B 1.33，高於股利錨50元與全貌錨42.2元。與元大期同邏輯：好生意、景氣與利率高點的價格，波動還比元大期大。"}
+];
+var COLORS={"租賃":"#0a7d4f","證券":"#1d5fd1","期貨":"#7c3aed"};
+function anchors(d,yieldPct,mult){
+  var y=(yieldPct+(d.group==="證券"?0.5:0))/100;
+  var hist=d.pbMed*d.bvps, div=d.normEps*d.payout/y, full=d.adjBv*mult;
+  var sorted=[hist,div,full].slice().sort(function(a,b){return a-b});
+  return {hist:hist,div:div,full:full,mid:sorted[1],lo:sorted[0],hi:sorted[2]};
+}
+function score(d,a){
+  var prem=(d.price/a.mid-1)*100;
+  var s=50-prem*1.15-d.deduct;
+  return Math.max(8,Math.min(92,Math.round(s)));
+}
+function fmt(n){return n>=100?n.toFixed(0):n.toFixed(1)}
+function render(){
+  var y=parseFloat(document.getElementById("yieldSlider").value);
+  var m=parseFloat(document.getElementById("multSlider").value);
+  document.getElementById("yieldVal").textContent=y.toFixed(1)+"%";
+  document.getElementById("multVal").textContent=m.toFixed(2)+"倍";
+  var rows=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,a:a,s:score(d,a)}})
+    .sort(function(x,z){return z.s-x.s});
+  document.getElementById("rows").innerHTML=rows.map(function(r){
+    var d=r.d,a=r.a;
+    var lo=Math.min(a.lo,d.price)*0.92, hi=Math.max(a.hi,d.price)*1.08;
+    function pos(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%"}
+    var disc=(1-d.price/a.mid)*100;
+    var tag=disc>=10?'<span class="tag g">折價'+disc.toFixed(0)+'%</span>':disc<=-10?'<span class="tag b">溢價'+Math.abs(disc).toFixed(0)+'%</span>':'<span class="tag w">'+(disc>=0?"折價":"溢價")+Math.abs(disc).toFixed(0)+'%</span>';
+    return '<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'・'+d.group+'<br>評分 <b style="font-size:17px">'+r.s+'</b>（扣'+d.deduct+'）</div></div>'
+    +'<div><div class="rhead"><span class="rprice">'+fmt(d.price)+'元</span>'+tag+'<span class="tag">P/B '+d.pb.toFixed(2)+'</span><span class="tag">淨值 '+fmt(d.bvps)+'</span><span class="tag">常態EPS '+d.normEps.toFixed(1)+'</span></div>'
+    +'<div class="track"><div class="band" style="left:'+pos(a.lo)+';width:calc('+pos(a.hi)+' - '+pos(a.lo)+')"></div>'
+    +'<div class="anchor" style="left:'+pos(a.hist)+';background:#1d5fd1"><span style="color:#1d5fd1">歷'+fmt(a.hist)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.div)+';background:#0a7d4f"><span style="color:#0a7d4f">股'+fmt(a.div)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.full)+';background:#7c3aed"><span style="color:#7c3aed">全'+fmt(a.full)+'</span></div>'
+    +'<div class="cur" style="left:'+pos(d.price)+'"></div></div>'
+    +'<div class="sbar"><div class="sfill" style="width:'+r.s+'%"></div><div class="smid"></div></div>'
+    +'</div></div>';
+  }).join("");
+  renderChart(y,m);
+}
+function renderChart(y,m){
+  var W=720,H=400,padL=44,padR=16,padT=18,padB=40;
+  var pts=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,disc:(1-d.price/a.mid)*100}});
+  var xMin=-60,xMax=35,yMin=30,yMax=92;
+  function X(v){return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR)}
+  function Y(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="位置圖">';
+  s+='<rect x="'+X(0)+'" y="'+padT+'" width="'+(X(xMax)-X(0))+'" height="'+(Y(60)-padT)+'" fill="var(--good)" opacity="0.55"/>';
+  [-50,-25,0,25].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+padT+'" x2="'+X(v)+'" y2="'+(H-padB)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-padB+18)+'" font-size="12" fill="var(--mut)" text-anchor="middle">'+(v>0?"折價"+v+"%":v<0?"溢價"+(-v)+"%":"中點")+'</text>'});
+  [40,60,80].forEach(function(v){s+='<line x1="'+padL+'" y1="'+Y(v)+'" x2="'+(W-padR)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">'+v+'</text>'});
+  s+='<text x="'+(W-padR)+'" y="'+(padT+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">品質分</text>';
+  var offsets={"中租-KY":[8,-8],"裕融":[8,4],"和潤企業":[8,12],"統一證":[-8,-8],"群益證":[8,-6],"康和證":[8,4],"宏遠證":[8,12],"大展證":[-8,14],"福邦證":[8,-6],"美好證":[8,4],"致和證":[8,4],"元大期":[-8,-8],"群益期":[8,12]};
+  pts.forEach(function(p){
+    var cx=X(Math.max(xMin,Math.min(xMax,p.disc))), cy=Y(p.d.quality);
+    var o=offsets[p.d.name]||[8,4];
+    var anchorTxt=o[0]<0?"end":"start";
+    s+='<a href="#card-'+p.d.code+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+COLORS[p.d.group]+'" stroke="var(--card)" stroke-width="2"><title>'+p.d.name+'</title></circle>'
+      +'<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="'+anchorTxt+'">'+p.d.name+'</text></a>';
+  });
+  s+='</svg>';
+  document.getElementById("chart").innerHTML=s;
+}
+function renderStatic(){
+  var groups=["租賃","證券","期貨"];
+  document.getElementById("cards").innerHTML=groups.map(function(g){
+    var items=DATA.filter(function(d){return d.group===g});
+    return '<h3>'+(g==="租賃"?"租賃（槓桿是本業，看資產品質）":g==="證券"?"獨立證券（經紀＋自營，看曝險）":"期貨（保證金利息，看利率）")+'</h3><div class="grid">'
+    +items.map(function(d){
+      return '<div class="card stock" id="card-'+d.code+'"><h3>'+d.name+' <span class="sub">'+d.code+'</span></h3>'
+      +'<div class="nums"><div><b>'+fmt(d.price)+'元</b><span>12/31收盤</span></div><div><b>'+fmt(d.bvps)+'</b><span>每股淨值（Q3）</span></div><div><b>'+d.pb.toFixed(2)+'倍</b><span>P/B（五年中位'+d.pbMed.toFixed(2)+'）</span></div>'
+      +'<div><b>'+d.eps26.toFixed(2)+'</b><span>2026前三季EPS</span></div><div><b>'+d.normEps.toFixed(1)+'</b><span>常態EPS（推估）</span></div><div><b>'+d.debt.toFixed(1)+'%</b><span>負債比</span></div></div>'
+      +'<p>'+d.note+'</p></div>';
+    }).join("")+'</div>';
+  }).join("");
+  document.getElementById("splitBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.preTax+'</td><td>'+d.nonOp+'</td><td style="text-align:left;white-space:normal">'+d.split+'</td></tr>';
+  }).join("");
+  document.getElementById("epsBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td>'+d.epsHist.map(function(e){return '<td>'+e.toFixed(2)+'</td>'}).join("")
+      +'<td><b>'+d.eps26.toFixed(2)+'</b></td><td class="hideM">'+d.normEps.toFixed(1)+'</td></tr>';
+  }).join("");
+  document.getElementById("levBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.debt.toFixed(1)+'%</td><td>−'+d.deduct+'</td><td>'+d.ocf+'</td><td style="text-align:left;white-space:normal" class="hideM">'+d.levReason+'</td></tr>';
+  }).join("");
+}
+document.getElementById("yieldSlider").addEventListener("input",render);
+document.getElementById("multSlider").addEventListener("input",render);
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  this.textContent=dark?"淺色":"深色";
+});
+renderStatic();render();
+</script>
+</body></html>
