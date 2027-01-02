@@ -318,29 +318,23 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
  .pr-track{grid-column:1/-1;order:3}
  .pr-ctrl input[type=range]{width:120px}
 }
-/* 綜合評分重估表：手機改直向卡片，不左右滑 */
-#rescore table{min-width:860px}
+/* 綜合評分表：手機改直向卡片，不左右滑 */
+#rescore table{min-width:560px}
 @media(max-width:640px){
  #rescore .tblwrap{overflow:visible;border:0;border-radius:0}
  #rescore table{min-width:0;display:block}
  #rescore caption{display:block;border-radius:10px;margin-bottom:10px}
  #rescore thead{display:none}
  #rescore tbody{display:grid;gap:10px}
- #rescore tr{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 6px;
+ #rescore tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;
   border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
- #rescore td{border:0;padding:3px 2px;white-space:normal;text-align:right;position:static}
- #rescore td:first-child{grid-column:1/4;text-align:left;font-size:16px}
- #rescore td:nth-child(2){color:var(--muted)}
- #rescore td:nth-child(2)::before{content:"舊 ";font-size:12px}
- #rescore td:nth-child(3)::before{content:"新 ";font-size:12px;font-weight:700}
- #rescore td:nth-child(4)::before{content:"A ";color:var(--muted);font-size:12px}
- #rescore td:nth-child(5)::before{content:"B ";color:var(--muted);font-size:12px}
- #rescore td:nth-child(6)::before{content:"C ";color:var(--muted);font-size:12px}
- #rescore td:nth-child(7)::before{content:"D ";color:var(--muted);font-size:12px}
- #rescore td:nth-child(8)::before{content:"E ";color:var(--muted);font-size:12px}
- #rescore td:nth-child(9){grid-column:1/-1;text-align:left;min-width:0;color:var(--muted);font-size:13px}
+ #rescore td{border:0;padding:3px 2px;white-space:normal;position:static}
+ #rescore td:first-child{text-align:left;font-size:16px}
+ #rescore td:nth-child(2){text-align:right}
+ #rescore td:nth-child(3){grid-column:1/-1;text-align:left;min-width:0;color:var(--muted);font-size:13px}
 }
 </style>
+<link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
 <link rel="manifest" href="manifest.json">
@@ -354,7 +348,7 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 <header class="top"><div class="wrap">
 <p class="kicker">產業分析報告 · 2027-01-01</p>
 <h1>台灣金融股比較報告</h1>
-<p class="lede">先看位置圖：越往右上越便宜、殖利率越高，圖下直接給結論與 13 家股價區間推估。點圖上的金控直達該家說明卡；所有明細都收在下方展開區，想看再點開。</p>
+<p class="lede">先看位置圖與結論，再看 13 家股價區間與評分；明細都收在分頁與展開區裡，想看再點開。</p>
 <div class="meta">
 <span>財報 2026 前三季・自結前 11 月</span><span>股價 2026-12-31 封關</span><span>AC／OCI 2026Q3</span>
 <button id="themeBtn" type="button" aria-pressed="false">切換深色</button>
@@ -389,72 +383,60 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 </div>
 <div class="concl" id="conclusion-top">
 <h3>結論：哪幾家比較 OK</h3>
-<p class="sub" style="margin-bottom:0">相對位置判讀，非買賣建議。綜合評分已於 2027-01-02 依修正後三錨全面重估（50 分≈合理、60 分以上相對便宜、35 分以下偏貴或假便宜；舊分數未含全貌調整、尺度偏高，不可直接比絕對值，舊→新對照與分項在下方「綜合評分重估」）；點名字看該家說明。</p>
+<p class="sub" style="margin-bottom:0">相對位置判讀，非買賣建議。評分 50 分≈合理、60 分以上相對便宜、35 分以下偏貴或假便宜；點名字看該家說明。</p>
 <div class="groups3">
 <div class="group g-core"><span class="tag">真便宜，先看這兩家</span><h3>凱基、國票</h3>
-<ul><li><strong>凱基金</strong>重估 69 分最高（舊 78）：扣 AC 後被 CSM 補回，全貌 P/B 約 1.01 倍、現價在修正區間下緣，相對便宜；但不是嚴重低估，見複核。</li>
-<li><strong>國票金</strong>重估 66 分（舊 68）：幾乎無 AC 隱藏損失，全貌 P/B 1.07 倍；但配發約九成難維持、規模小。</li></ul>
+<ul><li><strong>凱基金</strong>69 分最高：扣 AC 後被 CSM 補回，全貌 P/B 約 1.01 倍、現價在合理區間下緣，相對便宜，但不是嚴重低估。</li>
+<li><strong>國票金</strong>66 分：幾乎無 AC 隱藏損失，全貌 P/B 1.07 倍；但配發約九成難維持、規模小。</li></ul>
 <div class="chips"><a href="#co-2883">凱基金 2883 →</a><a href="#co-2889">國票金 2889 →</a></div></div>
 <div class="group g-growth"><span class="tag">合理至合理偏貴</span><h3>國泰、兆豐、中信、永豐、第一、合庫</h3>
-<ul><li><strong>國泰金</strong>重估 48 分（舊 70）、CSM 雙居冠，全貌 P/B 約 1.47 倍、現價在修正區間中段，屬合理不是便宜。</li>
+<ul><li><strong>國泰金</strong>48 分、CSM 雙居冠，全貌 P/B 約 1.47 倍、現價在區間中段，屬合理不是便宜。</li>
 <li><strong>兆豐金</strong>46 分、殖利率 4.06%、配息紀律最強；<strong>中信金</strong>43 分、殖利率 4.32% 金控最高，但全貌 P/B 約 1.79 倍、貴得有 CSM 支撐。</li>
-<li><strong>永豐金</strong>43 分、<strong>第一金</strong>42 分、<strong>合庫金</strong>40 分（舊 62）：都在合理偏貴帶，合庫兩錨偏保守（歷史錨缺、CSM 未加）已在評分中性化處理。</li></ul>
+<li><strong>永豐金</strong>43 分、<strong>第一金</strong>42 分、<strong>合庫金</strong>40 分：都在合理偏貴帶。</li></ul>
 <div class="chips"><a href="#co-2882">國泰金 →</a><a href="#co-2886">兆豐金 →</a><a href="#co-2891">中信金 →</a><a href="#co-2890">永豐金 →</a><a href="#co-2892">第一金 →</a><a href="#co-5880">合庫金 →</a></div></div>
 <div class="group g-watch"><span class="tag">假便宜與偏貴，別被帳面騙</span><h3>台新新光、玉山；富邦、元大、華南</h3>
-<ul><li><strong>台新新光金</strong>重估 23 分墊底（舊 75）：商譽撐起淨值，全貌 P/B 4.66 倍，舊評分未含商譽風險、已作廢。</li>
-<li><strong>玉山金</strong>24 分，商譽占淨值 44.6%，全貌 P/B 約 2.90 倍；<strong>富邦金</strong>26 分、<strong>元大金</strong>26 分現價都在修正區間上方約兩成，品質好但價格已反映；<strong>華南金</strong>33 分全貌 P/B 2.23 倍。</li>
+<ul><li><strong>台新新光金</strong>23 分墊底：商譽撐起淨值，全貌 P/B 4.66 倍，帳面便宜是假的。</li>
+<li><strong>玉山金</strong>24 分，商譽占淨值 44.6%，全貌 P/B 約 2.90 倍；<strong>富邦金</strong>26 分、<strong>元大金</strong>26 分現價都在區間上方約兩成，品質好但價格已反映；<strong>華南金</strong>33 分全貌 P/B 2.23 倍。</li>
 <li>非金控右上：華票、王道銀行、遠東銀位階低檔，但部分反映 EPS 偏低；產險股 IFRS 17 下 EPS 偏高，勿直接比。</li></ul>
 <div class="chips"><a href="#co-2887">台新新光金 →</a><a href="#co-2884">玉山金 →</a><a href="#co-2881">富邦金 →</a><a href="#co-2885">元大金 →</a><a href="#co-2880">華南金 →</a><button type="button" data-open="2820">華票 →</button><button type="button" data-open="2897">王道銀行 →</button><button type="button" data-open="2845">遠東銀 →</button></div></div>
 </div></div>
 
 <div class="concl" id="recheck-2883-2887">
-<h3>複核：凱基、台新新光為什麼看起來「嚴重低估」？</h3>
-<p class="sub" style="margin-bottom:0">2027-01-02 複核。先講結論：<strong>兩家的原始數字都查證無誤，怪的是估值算法，不是數字</strong>——凱基是相對便宜、不是嚴重低估；台新新光根本不是低估，是區間圖把最關鍵的一把尺拿掉後製造出來的便宜。</p>
-<div class="groups">
-<div class="group g-core"><span class="tag">凱基金 2883 · 相對便宜，非嚴重低估</span><h3>現價 27.85 元，修正後落在合理帶下緣</h3>
-<ul>
-<li><strong>數字屬實：</strong>前 11 月 FVOCI 股票處分利益 621.34 億元（每股約 3.64 元）、還原基礎 5.97 元為公司自結揭露；凱基人壽 CSM 餘額 2,462 億元（2026-09-30）。AC 未認列損失推估稅後每股約 10.67 元、CSM 稅後每股約 11.60 元，扣 AC 後被 CSM 補回、全貌 BVPS 約 27.70 元、全貌 P/B 約 1.01 倍，這部分成立。即使 AC 折價率拉到推估上緣 21%，全貌 P/B 也只升到約 1.11 倍；假設折價 25%（接近富邦人壽水準）約 1.22 倍，仍低於國泰 1.47、富邦 1.89、中信 1.79。</li>
-<li><strong>原區間 33.2–44.3 元高估，兩個原因，下方圖已修正：</strong>（1）全貌錨把「已加回 CSM 的淨值」再乘 1.2–1.6 倍——CSM 本身就是未來利潤，加回後再給倍數，等於同一份未來利潤算兩次；預設倍數已降為 1.0–1.4 倍，用 1.0 倍看全貌錨就是 27.70 元，現價幾乎貼著它。（2）股利錨把推估股利 1.79 元整筆除以殖利率，其中大半來自一次性處分利得；處分是把早已計入淨值的未實現利益實現掉，不是新賺的錢，除以殖利率等於假設它年年重演。已改為常態股利（今年 EPS 2.31×去年配發率 57% 約 1.32 元）÷殖利率＋一次性增額約 0.47 元只加一次，股利錨 29.7–38.1 元；常態若改用去年股利 1.00 元則約 25.8 元，兩者夾出合理帶——原本用去年股利方向接近對，只是太舊。</li>
-<li><strong>三錨中位數這次沒救回來：</strong>國泰、富邦、中信的股利錨同樣灌水（國泰股利錨曾高達 170–218 元），但被另外兩錨的中位數擋下；凱基是股利錨與全貌錨同時偏高，中位數直接落在灌水的那把尺上。修正後三錨分歧直接標在圖上（細線＋「三錨分歧大」），不再只給中位數。</li>
-<li><strong>修正後判讀：</strong>三錨為歷史 27.7–34.3 元、股利 29.7–38.1 元、全貌 27.7–38.8 元，綜合區間 27.7–38.1 元，現價 27.85 元在下緣、距中點約 −15%，不是原圖的 −28%。便宜的來源是市場只給約 1.0 倍全貌淨值，前提仍是 CSM 如期釋放、證券景氣高點獲利（前三季年增 197%）不要被當常態——常態 EPS 含景氣財，股利錨仍偏上限。</li>
-</ul>
+<h3>凱基、台新新光為什麼看起來「嚴重低估」？</h3>
+<div class="groups" style="margin-top:12px">
+<div class="group g-core"><span class="tag">凱基金 2883 · 相對便宜，非嚴重低估</span>
+<p style="margin:6px 0 0">數字都屬實：FVOCI 處分 621 億元、CSM 2,462 億元，扣 AC 後被 CSM 補回、全貌 P/B 約 1.01 倍。先前區間偏高，是把一次性處分利得當成年年都有的股利；修正後合理區間 27.7–38.1 元，現價 27.85 元在下緣。</p>
 <div class="chips"><a href="#co-2883">凱基金說明卡 →</a></div></div>
-<div class="group g-watch"><span class="tag">台新新光金 2887 · 不是低估，是圖漏了尺</span><h3>現價 30.65 元，便宜感來自排除全貌錨</h3>
-<ul>
-<li><strong>AC 損失小是真的，但損失沒消失、只是換位置：</strong>2025-07-24 合併時資產按公允價值重置，新光人壽舊債券損失大部分已轉進商譽 6,559 億元，剩餘 AC 折價推估僅約 4%（稅後每股約 2.28 元）。所以「AC 沒算進去所以看起來便宜」的直覺方向對，只是要扣的是商譽、不是 AC。</li>
-<li><strong>區間 29.8–37.7 元不可比：</strong>全貌 BVPS 扣商譽後只剩 6.58 元（全貌 P/B 4.66 倍），原圖把全貌錨標「不適用」排除，只剩歷史錨 27.4–33.9 元與股利錨 32.3–41.5 元兩把建立在商譽墊高帳面淨值與 EPS 上的尺，平均後現價自然落在「區間下緣」，與上方「假便宜」結論自相矛盾。下方圖已改標「帳面口徑・不可比」，不再給綠色便宜標籤（玉山同理），並在逐家三錨明細表列出商譽情境（全扣／認一半／全算）。</li>
-<li><strong>估值全看商譽認多少：</strong>商譽全扣全貌 P/B 4.66 倍、全算（帳面−AC＋CSM 約 33.40 元）0.92 倍、認一半約 19.2 元、P/B 約 1.60 倍。現價等於市場已認列相當一部分商譽價值，不能再用帳面區間宣稱低估。CSM 2,986 億元、新光人壽處分利益 589 億元（前三季）都屬實，但公司股利試算暫不計壽險上繳、待主管機關規範，股利錨用的 52.4% 又是合併前台新金的配發率，這把尺本身也不可靠。</li>
-<li><strong>修正後判讀：</strong>維持假便宜。帳面 EPS 2.47 元、P/E 約 10.1 倍看似全場最低，但債券＋AC 市價成本扣完、加回保險負債抵銷後經濟 EPS 約 0.01 元；便宜與否取決於商譽減損測試與合併綜效，不是區間圖的位置。</li>
-</ul>
+<div class="group g-watch"><span class="tag">台新新光金 2887 · 不是低估，是假便宜</span>
+<p style="margin:6px 0 0">AC 損失小是合併時資產重置、損失轉進商譽 6,559 億元；商譽全扣後全貌淨值只剩每股 6.58 元、全貌 P/B 4.66 倍。帳面區間建立在商譽墊高的淨值上、不可比，便宜與否看商譽減損測試與合併綜效。</p>
 <div class="chips"><a href="#co-2887">台新新光金說明卡 →</a></div></div>
 </div>
-<details class="note-acc"><summary>說明：複核來源與算法</summary><p class="sub" style="margin-top:10px">凱基前 11 月自結（EPS 2.31 元、處分利益 621.34 億元、保留盈餘貢獻每股 5.97 元）：<a href="https://www.cna.com.tw/postwrite/chi/452998">中央社訊息平台</a>；凱基人壽 CSM 2,462 億元、股票未實現利益約 655 億元（2026-09-30）：<a href="https://www.cna.com.tw/news/afe/202612030321.aspx">中央社法說報導</a>。台新新光前三季淨利 641.69 億元、新光人壽處分利益 589 億元、CSM 2,986 億元：<a href="https://newtalk.tw/news/view/2026-11-27/1074117">Newtalk 法說報導</a>。AC 折價、商譽與全貌 BVPS 沿用本報告推估（AC 除富邦外為推估、非查證值，方法見明細展開專章二）；複核的修正帶為情境試算（常態股利取去年現金 1.00 元、要求殖利率 4%），非目標價。</p></details>
 </div>
 
 <div class="pr" id="pricerange">
 <h3>股價區間推估：13 家金控，現價落在哪</h3>
-<p class="sub" style="margin-bottom:0">三把尺交叉——歷史 P/B、股利、全貌淨值——各自獨立估價、取中位數帶當綜合區間，<strong>兩錨不相加、沒有混在一起</strong>：全貌錨量「淨值值多少」，股利錨量「每年領多少」。股利錨已修正（2027-01-02）：<strong>常態股利（今年帳面 EPS × 配發率）÷ 要求殖利率 ＋ 一次性 FVOCI 處分增額只加一次</strong>——處分利得是把早已計入淨值的未實現利益實現掉，只配這一次，除以殖利率等於假設它年年重演。原本用去年股利的方向其實接近對（去年股利接近常態），問題只是太舊；新版用今年常態 EPS 取代，一次性另外只加一次。全貌錨預設倍數同步由 1.2–1.6 倍降為 1.0–1.4 倍，避免 CSM 加回後再給倍數、同一份未來利潤算兩次。◆ 是 2026-12-31 封關價；依現價距區間中點由低到高排，越上面相對越便宜。區間是推估、不是目標價；斜紋帶＝商譽墊高、全貌錨被排除，標「帳面口徑・不可比」，位置不代表便宜（台新新光商譽情境見下方說明）。</p>
+<p class="sub" style="margin-bottom:0">三把尺交叉估價——歷史 P/B、股利、全貌淨值（扣 AC、扣商譽、加 CSM）——取中位數帶當綜合區間；股利只算常態部分，一次性 FVOCI 處分增額只加一次、不當成年年都配。◆ 是 2026-12-31 封關價，越上面相對越便宜；斜紋帶＝商譽墊高、帳面口徑不可比（台新新光、玉山），位置不代表便宜。區間是推估、不是目標價。</p>
 <div class="pr-ctrl">
 <label>要求殖利率 <input type="range" id="prYield" min="3" max="5" step="0.1" value="4" aria-label="要求殖利率（百分比）"><output id="prYieldOut"></output></label>
 <label>全貌淨值倍數 <input type="range" id="prMult" min="0.8" max="1.6" step="0.1" value="1.2" aria-label="全貌淨值倍數中心值"><output id="prMultOut"></output></label>
 </div>
-<p class="pr-legend">◆＝現價；軌道上的細線＝三把尺各自的中點（歷史／股利／全貌，滑鼠停留看名稱）——細線散得越開，三錨分歧越大，中位數區間越不能照單全收。</p>
+<p class="pr-legend">軌道細線＝三把尺各自的中點，散得越開代表三錨分歧越大，區間越不能照單全收。</p>
 <div id="prBox"></div>
-<details class="note-acc"><summary>說明：三把尺怎麼算、逐家錨點、哪幾家要打折</summary>
-<p class="sub" style="margin-top:10px"><strong>先分清楚：全貌錨和股利錨沒有混在一起。</strong>兩把尺各自獨立估價、最後取中位數，不是相加——全貌錨＝全貌 BVPS（扣 AC、扣商譽、加 CSM）× 倍數，從「淨值值多少」估價；股利錨＝未來股利折現，從「每年領多少」估價。CSM 在全貌錨加回來、常態 EPS 裡也含 CSM 釋放，看起來重複，但那是兩把尺量同一家公司，本來就該量出接近的數字；量出來差很多，才是要標出來的分歧（圖上細線與「三錨分歧大」標籤）。會混在一起的是把全貌 BVPS 和股利錨相加，本圖沒有這樣做。</p><p class="sub"><strong>歷史 P/B 錨</strong>＝帳面 BVPS（2026-09-30）× 五年 P/B 區間的 25%–60% 位置（不用區間上緣，因為 2026 年高點把上緣拉高，見明細展開股價位階章）；合庫、元大五年區間尚未核實，此錨缺席，綜合區間只剩兩錨、要打折看（合庫全貌又未加 CSM，兩錨都偏保守，現價落在區間上方不直接等於貴）。<strong>股利錨（2027-01-02 修正）</strong>＝常態股利 ÷（要求殖利率 ±0.5 個百分點）＋ 一次性增額只加一次。常態股利＝今年帳面 EPS（2026 前 11 月自結，未含 12 月）× 配發率；一次性增額＝FVOCI 股票處分每股 × 配發率，只加一次、不除殖利率——處分是把早已記在淨值 OCI 裡的未實現利益實現掉，配息只是把淨值轉成現金，不是新增價值，舊版把含一次性處分的推估股利整筆除以殖利率，等於假設它年年重演，是凱基、國泰、富邦、中信看起來「嚴重低估」的主因。原本用去年股利的解法方向接近對（去年股利接近常態股利、不會把一次性資本化），問題只是舊——今年 EPS 成長與配發率變化都沒反映；新版等於把兩邊接起來：永續部分用今年常態 EPS × 配發率，一次性另外只加一次。四家壽險型拆分（前 11 月）：國泰 EPS 7.83＋處分約 9.53＝還原基礎 17.36，配發率歷史參考 35–53% 取中值 44%，常態股利約 3.45 元、一次性增額約 4.19 元；富邦 EPS 8.76＋處分約 9.97＝18.73，指引 40–50% 取中值，常態約 3.94 元、增額約 4.49 元；中信 EPS 3.73＋處分約 3.73＝還原約 7.46，常態股利 3.73×62.5% 約 2.33 元，一次性增額依三情境總股利（公司下限 2.50／本土法人中間 2.85／還原口徑上限 4.85 元）扣常態後為 0.17–2.52 元，落點看金管會壽險上繳審核；凱基無指引，常態股利改用去年 EPS 配發率 57%×EPS 2.31 約 1.32 元，一次性增額＝還原口徑 30% 情境總股利 1.79 元扣常態約 0.47 元（常態 EPS 含證券景氣高點獲利、未扣除景氣財，凱基股利錨仍偏上限；若常態改用去年股利 1.00 元，股利錨約 25.8 元，兩者夾出合理帶）。其餘各家配發基礎就是 EPS、無一次性拆分，股利錨算法不變：無指引者用前一年現金配發率——台新新光 52.4%（現金 1.00÷2025 EPS 1.91；新光人壽處分 589 億元公司明說股利規劃先不計入壽險貢獻，故不還原進股利錨）、合庫 58.8%（0.80÷1.36，股票股利未計入）——國票去年總配發率 93.5% 公司已明言難維持，改用五年平均現金配發率約 72.5%。去年現金配發率來源：<a href="https://www.cna.com.tw/postwrite/chi/431920">凱基（中央社訊息）</a>、<a href="https://www.ctee.com.tw/news/20260423702053-430301">台新新光（工商時報）</a>、<a href="https://www.chinatimes.com/newspapers/20260324000250-260205">合庫（中國時報）</a>、<a href="https://udn.com/news/story/7252/9374503">國票（聯合新聞網）</a>。<strong>全貌淨值錨</strong>＝全貌 BVPS（扣 AC、扣商譽／無形資產、加 CSM）× 倍數帶，預設 1.0–1.4 倍（2027-01-02 由 1.2–1.6 倍下修：CSM 本身就是未來利潤、加回淨值後再給高倍數等於算兩次，1.0 倍即全貌淨值本身；滑桿可調回）。台新新光、玉山商譽全扣後全貌淨值過低（6.58、12.71 元），此錨不進中位數、改用兩錨，且兩家的歷史錨建立在商譽撐起的帳面淨值上、區間被墊高，現價看似在區間下緣也不等於便宜——全貌 P/B 台新新光 4.66 倍、玉山 2.90 倍才是警訊。台新新光商譽情境：商譽全扣全貌 BVPS 6.58 元、全算（帳面−AC＋CSM）約 33.40 元、認一半約 19.2 元（P/B 約 1.60 倍）；現價 30.65 元等於市場已認列相當一部分商譽價值，便宜與否取決於商譽減損測試與合併綜效，不是區間圖的位置。</p><p class="sub"><strong>綜合區間</strong>＝三錨低點的中位數 ～ 三錨高點的中位數（一把尺離群時不被它綁架），但中位數會把分歧藏起來，所以圖上同時標三錨中點細線，三錨中點最高／最低達 1.5 倍以上標「三錨分歧大」（預設假設下為華南、永豐、元大、中信、第一）：這幾家的全貌錨遠低於現價、股利或歷史錨卻在現價附近，就是「帳面貴、全貌更貴」的訊號，逐家錨點見下表。要提醒的是：歷史與股利兩錨本身含市場定價，現價落在區間內只代表「不貴於市場過去願意付的價」，不代表便宜；真正的便宜要三錨同向偏低（如凱基、國票）。拉動上方滑桿可改假設：要求殖利率越高、股利錨越低；全貌倍數越高、淨值錨越高。相對位置判讀，非買賣建議。</p>
+<details class="note-acc"><summary>說明：三把尺怎麼算、逐家錨點</summary>
+<p class="sub" style="margin-top:10px"><strong>歷史 P/B 錨</strong>＝帳面 BVPS × 五年 P/B 區間 25%–60% 位置（合庫、元大區間未核實，此錨缺席，區間只剩兩錨要打折看）。<strong>股利錨</strong>＝常態股利（今年帳面 EPS × 配發率）÷ 要求殖利率（±0.5 個百分點）＋一次性 FVOCI 處分增額只加一次；無指引者配發率用前一年現金配發率（台新新光 52.4%、合庫 58.8%），國票用五年平均約 72.5%。<strong>全貌錨</strong>＝全貌 BVPS × 1.0–1.4 倍；台新新光、玉山商譽全扣後全貌淨值過低，此錨不進中位數，改標帳面口徑不可比。台新新光商譽情境：全扣每股 6.58 元、認一半約 19.2 元、全算約 33.40 元。</p>
+<p class="sub">綜合區間＝三錨低點與高點的中位數；三錨中點最高／最低達 1.5 倍以上標「三錨分歧大」（華南、永豐、元大、中信、第一），代表全貌錨遠低於現價。歷史與股利錨含市場定價，現價在區間內只代表不貴於市場過去願意付的價；真正的便宜要三錨同向偏低（如凱基、國票）。AC 未認列損失除富邦外為推估、非查證值，方法見明細展開專章二。相對位置判讀，非買賣建議。</p>
 <div class="tblwrap"><table id="prTable"></table></div>
 </details>
 </div>
 
 <div class="concl" id="rescore">
-<h3>綜合評分重估：要，13 家全部重算（2027-01-02）</h3>
-<p class="sub" style="margin-bottom:0"><strong>要重估，而且舊分數不能再用。</strong>舊綜合評分是第 4 章的主觀彙整，頁面原本就註明「未含全貌調整」，台新新光 75 分、玉山 38 分還要另外打折；這次股利錨常態化（一次性處分只加一次）、全貌錨倍數下修後，三錨位置全變，評分若不跟著改，就會出現「區間圖說富邦在區間上方、評分卻說它合理」這種自相矛盾。新分數改用可稽核公式、50 分≈合理重新定錨：<strong>60 分以上相對便宜、40–59 分合理至合理偏貴、35 分以下偏貴或假便宜</strong>。舊分數整體尺度偏高（國泰舊 70 分其實只是合理），所以舊→新的落差有一半是尺度重錨、不是基本面一夜變差；要看的是新排序與相對差距。</p>
-<div class="tblwrap" style="margin-top:12px"><table><caption>13 家金控綜合評分重估（依新分數排序；分項為四捨五入顯示，加總與新分可能差 1 分）</caption>
-<thead><tr><th>金控</th><th>舊分</th><th>新分</th><th>A 三錨位置<br>（25）</th><th>B 全貌 P/B<br>（30）</th><th>C 常態殖利率<br>（15）</th><th>D 歷史位階／<br>ROE 偏離（15）</th><th>E 風險品質<br>（15）</th><th>主要理由</th></tr></thead>
-<tbody><tr><td>凱基金 <span class='na'>2883</span></td><td>78</td><td><span class='score'>69</span></td><td>20.2</td><td>20.9</td><td>11.2</td><td>11.4</td><td>5</td><td class='l'>距中點 −15%、全貌 P/B 1.01；證券景氣 EPS 扣分</td></tr><tr><td>國票金 <span class='na'>2889</span></td><td>68</td><td><span class='score'>66</span></td><td>19.3</td><td>19.9</td><td>11.2</td><td>10.3</td><td>5</td><td class='l'>距中點 −14%、全貌 P/B 1.07；配發難維持扣分</td></tr><tr><td>國泰金 <span class='na'>2882</span></td><td>70</td><td><span class='score'>48</span></td><td>11.0</td><td>14.0</td><td>4.9</td><td>8.5</td><td>10</td><td class='l'>區間中段、全貌 P/B 1.47；CSM 雙居冠加分</td></tr><tr><td>兆豐金 <span class='na'>2886</span></td><td>50</td><td><span class='score'>46</span></td><td>11.9</td><td>12.0</td><td>6.7</td><td>4.1</td><td>11</td><td class='l'>距中點 +1%、全貌 P/B 1.60；配息紀律加分</td></tr><tr><td>中信金 <span class='na'>2891</span></td><td>58</td><td><span class='score'>43</span></td><td>14.7</td><td>9.2</td><td>7.7</td><td>5.2</td><td>6</td><td class='l'>距中點 −4% 但全貌 P/B 1.79、三錨分歧</td></tr><tr><td>永豐金 <span class='na'>2890</span></td><td>57</td><td><span class='score'>43</span></td><td>13.2</td><td>8.4</td><td>11.2</td><td>5.8</td><td>4</td><td class='l'>距中點 −2% 但全貌 P/B 1.84、三錨分歧最大</td></tr><tr><td>第一金 <span class='na'>2892</span></td><td>42</td><td><span class='score'>42</span></td><td>12.5</td><td>11.5</td><td>7.0</td><td>6.3</td><td>5</td><td class='l'>區間中點、全貌 P/B 1.63；經濟 EPS 為負扣分</td></tr><tr><td>合庫金 <span class='na'>5880</span></td><td>62</td><td><span class='score'>40</span></td><td>10.0</td><td>14.1</td><td>3.1</td><td>5.9</td><td>7</td><td class='l'>兩錨偏保守已中性化；常態殖利率低、ROE 最低</td></tr><tr><td>華南金 <span class='na'>2880</span></td><td>32</td><td><span class='score'>33</span></td><td>14.7</td><td>2.6</td><td>9.2</td><td>2.9</td><td>4</td><td class='l'>全貌 P/B 2.23、全貌錨遠低於現價</td></tr><tr><td>富邦金 <span class='na'>2881</span></td><td>52</td><td><span class='score'>26</span></td><td>1.8</td><td>7.6</td><td>0.8</td><td>5.2</td><td>11</td><td class='l'>現價高於區間中點 +21%、常態殖利率 3.10%；品質加分救不回價格</td></tr><tr><td>元大金 <span class='na'>2885</span></td><td>36</td><td><span class='score'>26</span></td><td>2.3</td><td>5.4</td><td>9.2</td><td>5.6</td><td>4</td><td class='l'>現價高於區間中點 +21%、全貌 P/B 2.04、位階高檔</td></tr><tr><td>玉山金 <span class='na'>2884</span></td><td>38</td><td><span class='score'>24</span></td><td>8.0</td><td>0.0</td><td>8.0</td><td>4.9</td><td>3</td><td class='l'>商譽占淨值 44.6%、全貌 P/B 2.90；帳面區間不可比</td></tr><tr><td>台新新光金 <span class='na'>2887</span></td><td>75</td><td><span class='score'>23</span></td><td>8.0</td><td>0.0</td><td>8.0</td><td>4.0</td><td>3</td><td class='l'>商譽占淨值 91.4%、全貌 P/B 4.66、經濟 EPS 約 0.01</td></tr></tbody></table></div>
-<details class="note-acc"><summary>說明：評分公式與特殊處理（可稽核）</summary>
-<p class="sub" style="margin-top:10px"><strong>A 三錨位置（25 分）</strong>＝12.5 − 0.5×距綜合區間中點 %（預設假設：要求殖利率 4%、全貌倍數帶 1.0–1.4 倍，即上方區間圖預設值；拉滑桿改假設時評分不跟著動，評分錨定預設假設）。台新新光、玉山全貌錨被排除、區間只剩帳面口徑，A 封頂 8 分，不讓帳面便宜灌分；合庫歷史錨缺、全貌未加 CSM，兩錨系統性偏保守，距中點由 +18% 中性化為 +5% 計分（不中性化合庫只剩約 34 分，會把「資料缺口」誤算成「貴」）。<strong>B 全貌 P/B（30 分）</strong>＝18 −（全貌 P/B − 1.2）×15，夾在 0–30：1.2 倍為合理錨（全貌倍數帶中心），台新新光 4.66 倍、玉山 2.90 倍得 0 分。<strong>C 常態股利殖利率（15 分）</strong>＝（常態股利÷現價，封頂 4.5% − 3%）÷2×15：常態股利就是股利錨的永續部分（今年帳面 EPS×配發率），一次性處分不計入——這正是這次修正的核心，國泰、富邦、中信、凱基不再靠一次性利得拿高分；台新新光配發基礎含合併扭曲、壽險上繳未定，C 封頂 8 分。<strong>D 歷史位階／ROE 偏離（15 分）</strong>沿用第 4 章兩個相對指標各 7.5 分；合庫、元大位階是分布百分位、口徑不同，該半項給中性 3.75 分不混排；台新新光 ROE 偏離建立在商譽墊高的淨值上，D 封頂 4 分。<strong>E 風險品質（15 分）</strong>基準 8 分，依三錨分歧、商譽、景氣財、配發可持續性、CSM 與配息紀律加減（理由見表末欄）：兆豐、富邦 +3，國泰 +2，台新新光 −5，玉山 −5，永豐、元大、華南 −4，其餘 −1 至 −3。</p>
-<p class="sub"><strong>變化最大的是誰：</strong>台新新光 75→23（舊分未含商譽，作廢）、富邦 52→26 與元大 36→26（現價在修正區間上方約兩成，舊分還在用含一次性利得的股利與帳面 P/B）、合庫 62→40（舊分靠低位階，中性化後仍因常態殖利率與 ROE 低而下修）、國泰 70→48（合理被舊尺度寫成便宜）。凱基 78→69、國票 68→66 仍是唯二相對便宜，但分數已回到「相對便宜、非嚴重低估」的級距，與上方複核一致。第一金 42→42、華南 32→33 幾乎不動——它們本來就被舊評分判偏貴，修正只是換了理由（全貌錨遠低於現價）。評分是相對位置工具、不是目標價也不是買賣建議；A、B 兩項都含全貌錨成分（權重合計 55 分），是刻意讓「扣 AC、扣商譽、加 CSM」成為評分主軸，代價是對 AC 推估誤差敏感，壽險型分數須連推估區間一起看。</p></details>
+<h3>綜合評分：13 家排序</h3>
+<p class="sub" style="margin-bottom:0">50 分≈合理、60 分以上相對便宜、35 分以下偏貴或假便宜。分數綜合三錨位置、全貌 P/B、常態殖利率、歷史位階與風險品質；相對位置工具，不是目標價也不是買賣建議。</p>
+<div class="tblwrap" style="margin-top:12px"><table><caption>13 家金控綜合評分（依分數排序）</caption>
+<thead><tr><th>金控</th><th>評分</th><th>判讀</th></tr></thead>
+<tbody><tr><td>凱基金 <span class='na'>2883</span></td><td><span class='score'>69</span></td><td class='l'>現價在區間下緣、全貌 P/B 1.01，相對便宜</td></tr><tr><td>國票金 <span class='na'>2889</span></td><td><span class='score'>66</span></td><td class='l'>全貌 P/B 1.07、幾乎無隱藏損失；配發難維持</td></tr><tr><td>國泰金 <span class='na'>2882</span></td><td><span class='score'>48</span></td><td class='l'>區間中段、全貌 P/B 1.47，合理</td></tr><tr><td>兆豐金 <span class='na'>2886</span></td><td><span class='score'>46</span></td><td class='l'>配息紀律最強、殖利率 4.06%</td></tr><tr><td>中信金 <span class='na'>2891</span></td><td><span class='score'>43</span></td><td class='l'>殖利率金控最高，但全貌 P/B 1.79 偏貴</td></tr><tr><td>永豐金 <span class='na'>2890</span></td><td><span class='score'>43</span></td><td class='l'>全貌 P/B 1.84、三錨分歧大</td></tr><tr><td>第一金 <span class='na'>2892</span></td><td><span class='score'>42</span></td><td class='l'>區間中點、全貌 P/B 1.63</td></tr><tr><td>合庫金 <span class='na'>5880</span></td><td><span class='score'>40</span></td><td class='l'>常態殖利率與 ROE 偏低</td></tr><tr><td>華南金 <span class='na'>2880</span></td><td><span class='score'>33</span></td><td class='l'>全貌 P/B 2.23，全貌錨遠低於現價</td></tr><tr><td>富邦金 <span class='na'>2881</span></td><td><span class='score'>26</span></td><td class='l'>品質好，但現價高於區間中點約兩成</td></tr><tr><td>元大金 <span class='na'>2885</span></td><td><span class='score'>26</span></td><td class='l'>現價高於區間中點約兩成、位階高檔</td></tr><tr><td>玉山金 <span class='na'>2884</span></td><td><span class='score'>24</span></td><td class='l'>商譽占淨值 44.6%、全貌 P/B 2.90</td></tr><tr><td>台新新光金 <span class='na'>2887</span></td><td><span class='score'>23</span></td><td class='l'>商譽占淨值 91.4%、全貌 P/B 4.66，假便宜</td></tr></tbody></table></div>
+<details class="note-acc"><summary>說明：評分權重</summary>
+<p class="sub" style="margin-top:10px">三錨位置 25、全貌 P/B 30、常態股利殖利率 15（一次性處分不計入）、歷史位階／ROE 偏離 15、風險品質 15。台新新光、玉山因全貌錨被排除，相關分項封頂，不讓帳面便宜灌分；合庫因資料缺口中性化處理。三錨位置與全貌 P/B 都含全貌成分，壽險型分數對 AC 推估誤差敏感，須連推估區間一起看。</p></details>
 </div>
 <details class="acc" id="stocklist-acc"><summary><span>31 檔清單（可排序）<small>金控 13＋銀行 9＋保險 5＋證券其他 4；點一檔看說明</small></span></summary><div class="acc-body"><section>
 <details class="note-acc"><summary>說明：EPS 為 2026 前三季累計</summary><p class="sub">EPS 為 2026 前三季累計；殖利率為 2025 年度現金股利 ÷ 封關價（只算現金，股票股利另見字卡）；五年位階為 P/B 五年區間位置（2022–2026 月底，* 為分布百分位、口徑不同），位階低不必然代表相對歷史便宜。金控本益比沿用本報告口徑、非金控為證交所 TTM，不可直接混比；金控封關漲跌尚未核實。點欄位標題排序。</p></details>
@@ -468,11 +450,11 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 <button type="button" data-k="score">評分／判讀</button>
 </div>
 <div id="stkBox"></div>
-<details class="note-acc"><summary>說明：評分與資料來源</summary><p class="sub" style="margin-top:10px">評分：金控用 2027-01-02 重估綜合評分（越高越便宜，50 分≈合理，公式與舊→新對照見上方「綜合評分重估」；舊評分未含全貌調整已作廢）；非金控給位階判讀（低檔／中段／高檔）。來源：證交所 2026-12-31 個股日本益比、殖利率及股價淨值比 CSV；HiStock 金融保險類股（漲跌、股利拆分）；P/B 五年區間經台股盤後站彙整證交所月底值（查閱 2027-01-01）。</p></details>
+<details class="note-acc"><summary>說明：評分與資料來源</summary><p class="sub" style="margin-top:10px">評分：金控用綜合評分（越高越便宜，50 分≈合理）；非金控給位階判讀（低檔／中段／高檔）。來源：證交所 2026-12-31 個股日本益比、殖利率及股價淨值比 CSV；HiStock 金融保險類股（漲跌、股利拆分）；P/B 五年區間經台股盤後站彙整證交所月底值（查閱 2027-01-01）。</p></details>
 </section></div></details>
 </section></div><div class="panel" id="panel-t2"><section id="companies">
 <h2>一家一家看：13 家漢堡式分層拆解</h2>
-<p class="sub">依 2027-01-02 重估綜合評分排序（越高越便宜，50 分≈合理）。點任一張卡展開三層拆解：全貌淨值、真實損益、股利前瞻。</p><details class="howto"><summary>怎麼讀這張卡（口徑，先看再展開）</summary><p>依重估綜合評分排序（越高越便宜，50 分≈合理；公式見首頁「綜合評分重估」）。每家分三層加底層判讀：<strong>第一層全貌淨值</strong>（存量）＝帳面 BVPS − AC 未認列稅後每股 − 無形資產／商譽每股 + 稅後 CSM 每股，全貌 P/B＝2026-12-31 封關價 ÷ 全貌 BVPS；<strong>第二層真實損益逐項</strong>（2026 前三季流量）每一項都列，股票處分進保留盈餘僅並列揭露、不可重複加總；<strong>第三層 2027 股利前瞻</strong>（2026 年度盈餘分派）＝2026 前 11 月自結配發基礎（壽險型為淨利＋FVOCI 股票處分每股、其餘為 EPS）× 公司法說配發率指引的機械推估，<strong>非預測、未含 12 月、下限性質</strong>，推估殖利率＝推估股利 ÷ 2026-12-31 封關股價，無數字指引者標未推估、不算殖利率，實際金額待 2027 年董事會與金管會壽險上繳審核；<strong>底層一句判讀</strong>。AC 每股富邦為財報附註查證值，其餘 12 家為推估（區間見各卡，方法見<a href="#acestimate">專章二</a>）；稅率假設 20%。紅字為正、綠字為負。13 家看完後，<a href="#overview">列表總表</a>與<a href="#analysis">分析文章</a>在後面。</p></details>
+<p class="sub">依綜合評分排序（越高越便宜，50 分≈合理）。點任一張卡展開三層拆解：全貌淨值、真實損益、股利前瞻。</p><details class="howto"><summary>怎麼讀這張卡（口徑，先看再展開）</summary><p>依重估綜合評分排序（越高越便宜，50 分≈合理；權重見首頁「綜合評分」）。每家分三層加底層判讀：<strong>第一層全貌淨值</strong>（存量）＝帳面 BVPS − AC 未認列稅後每股 − 無形資產／商譽每股 + 稅後 CSM 每股，全貌 P/B＝2026-12-31 封關價 ÷ 全貌 BVPS；<strong>第二層真實損益逐項</strong>（2026 前三季流量）每一項都列，股票處分進保留盈餘僅並列揭露、不可重複加總；<strong>第三層 2027 股利前瞻</strong>（2026 年度盈餘分派）＝2026 前 11 月自結配發基礎（壽險型為淨利＋FVOCI 股票處分每股、其餘為 EPS）× 公司法說配發率指引的機械推估，<strong>非預測、未含 12 月、下限性質</strong>，推估殖利率＝推估股利 ÷ 2026-12-31 封關股價，無數字指引者標未推估、不算殖利率，實際金額待 2027 年董事會與金管會壽險上繳審核；<strong>底層一句判讀</strong>。AC 每股富邦為財報附註查證值，其餘 12 家為推估（區間見各卡，方法見<a href="#acestimate">專章二</a>）；稅率假設 20%。紅字為正、綠字為負。13 家看完後，<a href="#overview">列表總表</a>與<a href="#analysis">分析文章</a>在後面。</p></details>
 <nav class="toc" aria-label="各家快速跳轉"><a href="#co-2883">凱基金</a><a href="#co-2889">國票金</a><a href="#co-2882">國泰金</a><a href="#co-2886">兆豐金</a><a href="#co-2891">中信金</a><a href="#co-2890">永豐金</a><a href="#co-2892">第一金</a><a href="#co-5880">合庫金</a><a href="#co-2880">華南金</a><a href="#co-2881">富邦金</a><a href="#co-2885">元大金</a><a href="#co-2884">玉山金</a><a href="#co-2887">台新新光金</a></nav>
 <div class="burgers"><details class="burger" id="co-2883">
 <summary class="b-top"><div class="b-name"><h3>凱基金 <small>2883 · 證券型†</small></h3><span class="pill p-good">真便宜</span></div>
@@ -500,7 +482,7 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 <div class="b-row"><span>2025 年度股利（去年）<small>現金股利</small></span><b>1.00 元</b></div>
 <p class="b-note"><strong>警訊：</strong>無數字指引、未推估，勿以 30% 情境試算當預期值。金管會 12/17 表示壽險 OCI 賣股利得可納入配息財源，但須檢驗 TIS 資本與獲利品質、個案審酌，壽險上繳須經金管會審核；實際金額待 2027 年董事會決議。</p>
 </div>
-<footer class="b-bottom"><strong>判讀：</strong>扣 AC 後被 CSM 幾乎完全補回，全貌 P/B 約 1.01 倍與帳面相同，相對便宜；原股價區間圖的 33.2–44.3 元把 CSM 與一次性處分利得各算兩次，已修正為綜合區間 27.7–38.1 元、現價在下緣，不是嚴重低估（見首頁複核）。前提是 AC 折價不超推估上緣、CSM 如期釋放，保險財務 OCI 尚未核實是主要未知。</footer>
+<footer class="b-bottom"><strong>判讀：</strong>扣 AC 後被 CSM 幾乎完全補回，全貌 P/B 約 1.01 倍與帳面相同，相對便宜；原股價區間圖的 33.2–44.3 元把 CSM 與一次性處分利得各算兩次，已修正為綜合區間 27.7–38.1 元、現價在下緣，不是嚴重低估。前提是 AC 折價不超推估上緣、CSM 如期釋放，保險財務 OCI 尚未核實是主要未知。</footer>
 </details><details class="burger" id="co-2889">
 <summary class="b-top"><div class="b-name"><h3>國票金 <small>2889 · 證券型</small></h3><span class="pill p-good">真便宜（有條件）</span></div>
 <div class="b-headnums"><div><b>13.50</b><span>股價（元）<br>2026-12-31 封關</span></div><div><b>66</b><span>綜合評分<br>越高越便宜</span></div></div>
@@ -2209,7 +2191,7 @@ document.addEventListener("click",function(e){
    處分利得已計入淨值OCI，整筆除以殖利率等於假設年年重演，是舊版高估主因。
    eps＝2026前11月帳面EPS，disp＝FVOCI處分每股（還原基礎−EPS）；其餘各家 disp=0。 */
 var PR=[
-{name:"凱基金",code:"2883",price:27.85,bvps:27.11,pbLo:0.85,pbHi:1.54,fullBvps:27.70,fullPb:"1.01",eps:2.31,disp:3.66,recPay:57,totalDiv:1.79,divT:"常態 EPS 2.31×去年配發率57%＋一次性增額（30%情境總股利1.79−常態）只加一次；常態含證券景氣財、偏上限",warn:"相對便宜非嚴重低估（見上方複核）"},
+{name:"凱基金",code:"2883",price:27.85,bvps:27.11,pbLo:0.85,pbHi:1.54,fullBvps:27.70,fullPb:"1.01",eps:2.31,disp:3.66,recPay:57,totalDiv:1.79,divT:"常態 EPS 2.31×去年配發率57%＋一次性增額（30%情境總股利1.79−常態）只加一次；常態含證券景氣財、偏上限",warn:"相對便宜，非嚴重低估"},
 {name:"玉山金",code:"2884",price:36.90,bvps:19.69,pbLo:1.62,pbHi:2.82,fullBvps:null,fullPb:"2.90",eps:2.22,disp:0,payLo:65,payHi:70,divT:"常態 EPS 2.22 × 指引 65–70%",warn:"商譽墊高區間，勿照單全收",hatch:1,gw:"商譽全扣全貌 BVPS 12.71 元（全貌 P/B 2.90 倍），此錨不進中位數"},
 {name:"國票金",code:"2889",price:13.50,bvps:12.66,pbLo:0.98,pbHi:1.38,fullBvps:12.56,fullPb:"1.07",eps:1.03,disp:0,payLo:72.5,payHi:72.5,divT:"常態 EPS 1.03 × 五年平均現金配發率 72.5%",warn:"去年九成配發難維持"},
 {name:"華南金",code:"2880",price:35.45,bvps:17.93,pbLo:1.45,pbHi:2.90,fullBvps:15.90,fullPb:"2.23",eps:2.14,disp:0,payLo:70,payHi:70,divT:"常態 EPS 2.14 × 約70%",warn:"全貌錨遠低於現價"},
