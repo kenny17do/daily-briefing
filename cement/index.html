@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="水泥建材報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>台灣水泥建材業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#43586a;--line:#cfdce6;--navy:#0d3b5c;--blue:#1d5fd1;--chip:#e8eef3;--good:#dff0e5;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e9f0f6;--mut:#a9bccd;--line:#2b3c4c;--navy:#8fc3e5;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 52px}h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.65}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}.sliders label{font-weight:800;font-size:16px;display:block;margin-top:8px}.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}.sliders .val{color:var(--navy);font-weight:800;font-size:17px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:15.5px}.rmeta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip)}.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.track{position:relative;height:54px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.75}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}.anchor span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative;margin-top:8px}.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:#b45309}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums div{background:var(--chip);border-radius:9px;padding:8px}.nums b{display:block;font-size:15.5px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.7;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+.twrap{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}details div{font-size:14px;line-height:1.8;padding-bottom:12px}
+@media(max-width:760px){.verdict,.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}h1{font-size:23px}.hideM{display:none}}
+</style></head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div><div class="wrap">
+<div class="top"><div>
+<h1>台灣水泥建材業比較報告</h1>
+<div class="sub">水泥雙雄2家＋區域水泥5家＋混凝土與建材6家，共13家。基準：2026年前三季財報、2026-12-31收盤價（證交所／櫃買中心官方檔）。代號已核對：台泥1101、亞泥1102、嘉泥1103、環泥1104、幸福1108、信大1109、東泥1110（東南水泥）、冠軍1806、國產2504、力泰5520（上櫃）、惠普8424（上櫃）、青鋼8930（上櫃）、中聯資源9930。原名單「盛餘9930」代號有誤：9930是中聯資源（國內最大爐石粉廠，與水泥鏈直接相關），盛餘為2029（烤漆鋼板，屬鋼鐵），故以中聯資源入列。力泰12/31無成交，以參考價82.00元計。2026年主軸：房市量縮、進口水泥市占近三成、碳費開徵，科技廠房與公共工程是少數支撐。</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<h2>結論先行</h2>
+<div class="verdict">
+<div class="vbox g"><b>相對便宜、槓桿可控</b><p><b>環泥</b>78分（P/B 0.70、常態殖利率6.8%、負債比僅19%，毛利率逆勢衝27%）、<b>亞泥</b>75分（P/B 0.60、常態殖利率7.0%，但獲利六成靠業外轉投資）、<b>惠普</b>61分與<b>力泰</b>60分（無借款、配息實，折價約一成；力泰流動性極差）。</p></div>
+<div class="vbox w"><b>便宜但風險高</b><p><b>信大</b>59分（P/B 0.47、淨現金，但本業已虧損、中國占營收45%）、<b>幸福</b>53分（9.85%殖利率是一次性獲利墊高的假象，2026前三季EPS只剩0.18）、<b>嘉泥</b>49分（稅前獲利95%是業外、利息保障不足）、<b>冠軍</b>48分（P/B 0.44資產折價深，但本業虧損、近四季EPS約0）。</p></div>
+<div class="vbox b"><b>品質好但價格合理／轉型中</b><p><b>中聯資源</b>58分、<b>青鋼</b>52分、<b>國產</b>51分品質前段、常態殖利率6–7.6%，但P/B 1.5–2.3倍，折價淺、屬合理價。<b>台泥</b>47分走出2025年火災與中國減損虧損，但常態殖利率僅2.8%、淨負債約1,198億；<b>東泥</b>43分殖利率撐不起股價，墊底。</p></div>
+</div>
+
+<h2>位置圖（越右上越好）</h2>
+<div class="card">
+<div class="legend">
+<span><span class="dot" style="background:#0a7d4f"></span>水泥雙雄</span>
+<span><span class="dot" style="background:#1d5fd1"></span>區域水泥</span>
+<span><span class="dot" style="background:#7c3aed"></span>混凝土與建材</span>
+<span>橫軸：現價對三錨中點的折價／溢價；縱軸：獲利品質分。點圖上的點跳到該公司卡片。</span>
+</div>
+<div id="chart"></div>
+</div>
+
+<div class="sliders">
+<label for="yieldSlider">要求殖利率 <span class="val" id="yieldVal">5.0%</span></label>
+<input type="range" id="yieldSlider" min="3.5" max="7.0" step="0.1" value="5.0" aria-label="要求殖利率">
+<div class="sub">股利錨＝常態EPS×常態配發率÷要求殖利率。個股依品質微調：國產、力泰、惠普、中聯資源 −0.5個百分點，亞泥、環泥 −0.3，信大、青鋼 ＋0.2，台泥、嘉泥、幸福、東泥、冠軍 ＋0.5。</div>
+<label for="multSlider">全貌淨值倍數 <span class="val" id="multVal">1.00倍</span></label>
+<input type="range" id="multSlider" min="0.7" max="1.5" step="0.05" value="1" aria-label="全貌淨值倍數">
+<div class="sub">全貌錨＝調整淨值×倍數。調整淨值含土地礦權、轉投資與金融資產推估（亞泥含遠東集團轉投資、嘉泥含金融資產與亞灣土地、東泥含左營舊廠開發潛力、環泥含六和機械等轉投資），明細見下方展開區，屬推估值。</div>
+</div>
+
+<h2>三錨區間與評分（依評分排序）</h2>
+<div class="card">
+<div class="legend"><span><span class="dot" style="background:#1d5fd1"></span>歷＝歷史錨（常態EPS×五年本益比中位與淨值×五年P/B中位取平均，本益比上限20倍）</span><span><span class="dot" style="background:#0a7d4f"></span>股＝股利錨</span><span><span class="dot" style="background:#7c3aed"></span>全＝全貌錨</span><span>◆＝現價；框＝三錨區間，中點取三錨中位數。評分＝52−溢價%×0.9−槓桿扣分。</span></div>
+<div id="rows"></div>
+</div>
+
+<h2>逐家卡片</h2>
+<div id="cards"></div>
+
+<details><summary>本業／業外拆解（2026年前三季，逐家對稱口徑）</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>營業利益</th><th>業外淨額</th><th style="text-align:left">拆解重點</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+<div>台泥2025年業外淨損195億主因高雄三元電池廠火災損失約139.6億＋中國產能減損約50億，一次性影響歸母約174億，排除後2025年EPS約0.72元；2026年配0.80元為資本公積發放，非盈餘股利。亞泥2026前三季權益法收益34.92億（遠東新16.26億含土地處分、裕民20.19億、山水虧損6.61億）加金融資產評價利益24.30億，投資相關收益占歸母淨利約49%。幸福2025年第二季營益率61.7%為一次性利益墊高，2026年已消失。嘉泥水泥部門本身虧損2,143萬，獲利靠裝卸倉儲、資產管理與業外金融資產。</div>
+</details>
+
+<details><summary>EPS 與股利歷史</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>2023</th><th>2024</th><th>2025</th><th>2026前三季</th><th class="hideM">常態EPS*</th><th>2026發放股利</th></tr></thead><tbody id="epsBody"></tbody></table></div>
+<div>*常態EPS為跨景氣推估：台泥剔除2025年火災與中國減損、不用資本公積配發資本化；亞泥下修金融評價與遠東新土地處分的一次性貢獻；幸福不用2025年2.17元一次性高點；信大用崩落後中段值；力泰、惠普、中聯不用2025年高點全額資本化。股利為發放年現金股利；環泥2023、2024年另配股票股利0.30、0.20元。冠軍2023、2024年未配息，2025年配1.00元、2026年僅0.15元，配息不連續。</div>
+</details>
+
+<details><summary>槓桿風險與淨現金流扣分</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>負債比</th><th>扣分</th><th>現金流線索</th><th class="hideM" style="text-align:left">扣分理由</th></tr></thead><tbody id="levBody"></tbody></table></div>
+<div>扣分依淨負債水準、利息保障與扣除資本支出後自由現金流（FCF）綜合判斷，借款含短期借款、長期借款、一年內到期與公司債，現金為現金及約當現金（2026年第三季底）。台泥淨負債約1,198億、亞泥約696億，規模大但FCF為正；嘉泥營業利益0.31億覆蓋不了利息費用1.84億，扣分最重。力泰、惠普、信大、青鋼為淨現金或無借款，扣分來自流動性、獲利品質與曝險而非槓桿。</div>
+</details>
+
+<details><summary>方法、來源與資料缺口</summary>
+<div>
+三把尺互相獨立、取中位數而非相加：歷史錨＝（常態EPS×五年本益比中位數［上限20倍］＋每股淨值×五年P/B中位數）÷2，倍數中位數以2022–2026年逐日本益比／股價淨值比計算（本益比僅取0–60倍區間，虧損期排除）；股利錨＝常態EPS×常態配發率÷要求殖利率，並以FCF方向交叉驗證；全貌錨＝調整淨值×倍數，調整含土地礦權、轉投資市值溢價與金融資產推估（亞泥調整淨值58元、嘉泥34元、環泥40元、台泥33元、東泥20元，其餘接近帳面淨值，皆為推估）。<br>
+主要來源：證交所與櫃買中心2026-12-31收盤／本益比／股價淨值比官方檔、證交所OpenAPI 2026年前三季損益與資產負債彙整、FinMind歷年EPS／股利／逐日倍數／現金流量彙整、各公司法說彙整（台泥、亞泥、嘉泥、環泥、信大、東泥、中聯資源、青鋼、力泰）。查閱日2027-01-02。<br>
+未取得查證值：各公司土地與礦權帳面價值及市價、亞泥轉投資逐項市值、台泥能源事業分部損益明細、冠軍與幸福一次性利益的確切科目。以上均以推估標明或明說未查得，財報季大更新時補齊。<br>
+EPS因基本／稀釋與股票股利還原，各來源有0.01–0.03元差異，取多數來源值；亞泥前三季EPS法說彙整有2.68與2.86兩種口徑，本頁採財報彙整2.86元。
+</div>
+</details>
+
+<div class="sub" style="margin-top:18px">免責聲明：本報告為估值比較參考，區間與評分是依上述假設的推估，不是目標價或買賣建議。水泥建材受房市景氣、進口水泥競爭、煤炭與電價、碳費及中國水泥需求影響大，常態EPS假設可能與實際差異甚大；投資前請以公開資訊觀測站原始財報複核。</div>
+</div>
+<script>
+var DATA=[
+{code:"1101",name:"台泥",group:"水泥雙雄",price:24.25,bvps:31.24,pb:0.78,eps26:0.63,epsHist:[1.06,1.45,-1.61],div:0.80,normEps:0.90,payout:0.75,peMed:27.5,pbrMed:1.06,adjBv:33,debt:49.5,deduct:10,quality:55,yAdj:0.5,ocf:"FCF約−28億（前三季）；2025年約+73億",op:"95.72億",nonOp:"+18.96億",split:"2026前三季轉盈靠葡萄牙、土耳其水泥與和平電力；歸母淨利50.9億僅占稅前114.7億四成多，非控制權益分走大半。2025年火災＋中國減損一次性影響歸母約174億",levReason:"淨負債約1,198億、利息費用前三季42.4億，營益利息保障約2.3倍；能源擴張資本支出大，FCF前三季為負",note:"轉型陣痛的代表：2025年EPS −1.61元是火災與中國減損的一次性重擊，排除後約0.72元；2026前三季EPS 0.63元走出虧損，歐洲水泥是亮點。但常態殖利率僅2.8%、2026年配0.80元是資本公積，股價24.25元對三錨中點折價僅約5%。買的是低碳建材與能源轉型的選擇權，不是便宜的定存股；淨負債與非控制權益稀釋是兩道折扣。"},
+{code:"1102",name:"亞泥",group:"水泥雙雄",price:31.80,bvps:52.96,pb:0.60,eps26:2.86,epsHist:[3.29,3.87,3.00],div:2.30,normEps:3.20,payout:0.70,peMed:12.2,pbrMed:0.87,adjBv:58,debt:36.3,deduct:7,quality:68,yAdj:-0.3,ocf:"FCF約+54億（前三季）",op:"39.18億",nonOp:"+62.64億",split:"營業利益年減41%（台灣水泥年減21%、中國水泥轉虧13.6億含湖北減損5.65億）；EPS逆增靠權益法34.92億（遠東新、裕民）與金融評價利益24.30億，投資收益占歸母約49%",levReason:"淨負債約696億、借款827億對現金131億；FCF前三季約+54億、利息保障尚可，扣7分",note:"全組折價最深之一：P/B 0.60、常態殖利率7.0%、股價31.8元對中點折價約33%。但要看清獲利結構——兩岸水泥本業同步衰退，EPS靠遠東集團轉投資與金融評價撐住，其中遠東新土地處分與評價利益不可資本化，常態EPS已下修至3.20元。便宜是真的，前提是接受它現在更像「水泥＋遠東集團投資控股」的混合體。"},
+{code:"1103",name:"嘉泥",group:"區域水泥",price:12.15,bvps:28.55,pb:0.43,eps26:0.88,epsHist:[0.12,0.48,0.84],div:0.52,normEps:0.60,payout:0.80,peMed:21.2,pbrMed:0.52,adjBv:34,debt:42.4,deduct:12,quality:42,yAdj:0.5,ocf:"OCF約−2.5億（前三季）",op:"0.31億",nonOp:"+6.07億",split:"稅前6.38億中業外占95%，來自長期金融資產評價與轉投資；水泥部門虧損2,143萬，裝卸倉儲獲利1.01億、資產管理1.33億、旅宿剛轉盈",levReason:"淨負債約83億、利息費用1.84億遠超營業利益0.31億，OCF為負；流動比259%是唯一緩衝，扣12分",note:"P/B 0.43全組最低，資產折價深（淨值28.55元、亞灣土地、嘉新大樓、旅宿資產），本業毛利率也改善到21%。但獲利幾乎全是業外金融資產，水泥本業還在虧，利息保障不足1倍。買的是資產價值與資產活化進度，不是獲利能力；業外一翻臉，EPS與配息都會跟著翻。便宜但風險高。"},
+{code:"1104",name:"環泥",group:"區域水泥",price:25.00,bvps:35.72,pb:0.70,eps26:1.78,epsHist:[3.14,2.17,2.57],div:1.85,normEps:2.50,payout:0.68,peMed:10.5,pbrMed:0.83,adjBv:40,debt:19.0,deduct:2,quality:74,yAdj:-0.3,ocf:"FCF約+11.9億（前三季）",op:"8.06億",nonOp:"+5.86億",split:"混凝土占營收62%、石膏板與新併入的Tekscan電子事業成第三支柱；業外5.86億含六和機械等轉投資，占比仍高但本業營益率15%紮實",levReason:"負債比19%全組最低之一、淨負債僅約18億，FCF為正，扣2分",note:"全組評分最高：營收年減7%之下毛利率逆勢衝到27%、EPS 1.78元幾乎持平，混凝土待提合約67億、新廠供貨台積電，Tekscan感測事業打開第二曲線。P/B 0.70、常態殖利率6.8%、折價約31%，槓桿又低。缺點是業外占比仍高、阿蓮廠整改資本支出在前，但這是水泥組裡少數「便宜且本業還在進步」的一家。"},
+{code:"1108",name:"幸福",group:"區域水泥",price:10.15,bvps:13.48,pb:0.75,eps26:0.18,epsHist:[1.29,1.22,2.17],div:1.00,normEps:0.75,payout:0.65,peMed:11.9,pbrMed:1.10,adjBv:14.5,debt:45.5,deduct:12,quality:40,yAdj:0.5,ocf:"FCF約+1.1億（前三季）",op:"1.16億",nonOp:"−0.07億",split:"2025年EPS 2.17元靠第二季一次性利益（單季營益率61.7%）墊高；2026前三季營收年減18%、第三季毛利率僅5.5%且轉虧，EPS只剩0.18元",levReason:"淨負債約21億、現金僅2.3億偏薄，獲利崩落時緩衝不足，扣12分",note:"9.85%殖利率是全組最典型的假便宜：1.00元股利配的是2025年一次性獲利，2026年前三季EPS只剩0.18元、第三季已虧損，2027年配息必然縮水。常態EPS用0.75元算折價約15%，但本業還沒止血、現金又薄。先等毛利率與銷量止跌，再談便宜。"},
+{code:"1109",name:"信大",group:"區域水泥",price:11.50,bvps:24.33,pb:0.47,eps26:0.19,epsHist:[2.01,1.38,1.03],div:0.90,normEps:0.80,payout:0.75,peMed:10.7,pbrMed:0.74,adjBv:26,debt:9.2,deduct:5,quality:48,yAdj:0.2,ocf:"FCF約+0.3億（前三季）",op:"−0.48億",nonOp:"+0.78億",split:"營收年減18.5%、毛利率從16.45%崩到5.92%，營業利益轉虧；EPS 0.19元靠業外與非控制權益分攤虧損。大陸子公司占營收45%，兩岸同步逆風",levReason:"負債比9.2%、無借款、淨現金約18億，槓桿零風險；扣分來自本業虧損與中國曝險",note:"資產負債表是全組最乾淨的：淨現金、P/B 0.47、淨值24.33元對股價11.5元。但損益表正在惡化——進口水泥市占近三成、碳費與煤價夾擊，本業已虧損，EPS三年從2.01崩到前三季0.19元。折價約13%買的是資產與等待景氣反轉的耐心，不是當下獲利；反傾銷申請與貨物稅減半延長是變數。"},
+{code:"1110",name:"東泥",group:"區域水泥",price:14.85,bvps:16.75,pb:0.89,eps26:0.49,epsHist:[0.26,0.61,0.35],div:0.30,normEps:0.40,payout:0.70,peMed:38.9,pbrMed:1.20,adjBv:20,debt:26.7,deduct:4,quality:45,yAdj:0.5,ocf:"FCF約+4.7億（前三季）",op:"1.62億",nonOp:"+1.48億",split:"營收年減11.6%、營業利益年減15%；EPS年增69%靠其他收入1.48億（年增212%），本業與業外各半",levReason:"淨負債約16億、FCF前三季約+4.7億改善，扣4分",note:"南台灣區域水泥轉型通路商，左營舊廠土地開發與再生粒料是故事，2027年商場開幕可望挹注租金。但常態EPS僅0.40元、常態殖利率1.9%，股價14.85元已高於三錨中點，五年本益比中位數38.9倍顯示市場長期給它資產股定價。故事未兌現前，價格先行，評分墊底。"},
+{code:"1806",name:"冠軍",group:"混凝土與建材",price:6.02,bvps:13.66,pb:0.44,eps26:-0.05,epsHist:[0.15,0.31,0.29],div:0.15,normEps:0.18,payout:0.60,peMed:28.8,pbrMed:0.68,adjBv:14.5,debt:32.4,deduct:10,quality:35,yAdj:0.5,ocf:"FCF約+0.2億（前三季）",op:"−0.43億",nonOp:"+0.33億",split:"磁磚本業營業虧損0.43億、毛利率16.1%；業外0.33億補不滿，近四季EPS約0。2023、2024年未配息",levReason:"淨負債約0.4億、現金14.2億不缺錢；扣分來自本業虧損、配息不連續與董監設質",note:"P/B 0.44、淨值13.66元對股價6.02元，資產折價是真的，現金也夠。但磁磚本業在虧錢、EPS連年只有0.15–0.31元、配息有一年沒一年，股利錨只有約2元。買的是資產清算價值與轉機，不是獲利；沒有獲利止血訊號前，折價可能長期存在。"},
+{code:"2504",name:"國產",group:"混凝土與建材",price:34.00,bvps:22.83,pb:1.49,eps26:2.24,epsHist:[3.00,3.90,3.30],div:2.60,normEps:3.30,payout:0.78,peMed:10.8,pbrMed:1.51,adjBv:27,debt:42.5,deduct:4,quality:82,yAdj:-0.5,ocf:"FCF約−1.6億（前三季擴產）；2025年約+13.2億",op:"32.72億",nonOp:"+1.32億",split:"台灣預拌占營收86%、營益率21.1%，科技廠辦訂單占比升至三成；大陸預拌連續虧損但占比僅4%。業外占比小，獲利幾乎全是本業",levReason:"淨負債約121億，利息費用前三季僅0.55億；FCF為負是擴產資本支出，非本業失血，扣4分",note:"混凝土龍頭品質全組前段：毛利率三年從23.7%升到27.4%、低碳高端產品打入科技廠房，EPS跨年穩定3.0–3.9元，常態殖利率7.6%。但P/B 1.49倍、股價34元僅折價約3%，市場已給品質定價。好公司、合理價；房市量縮是逆風，科技建廠是對沖，等回檔比追價划算。"},
+{code:"5520",name:"力泰",group:"混凝土與建材",price:82.00,priceLabel:"12/31參考價（無成交）",bvps:56.87,pb:1.44,eps26:7.44,epsHist:[7.80,8.98,9.97],div:7.00,normEps:8.80,payout:0.68,peMed:9.4,pbrMed:1.79,adjBv:58,debt:26.3,deduct:2,quality:85,yAdj:-0.5,ocf:"FCF約+4.3億（前三季）",op:"5.44億",nonOp:"+0.31億",split:"預拌混凝土占營收91%（雙北、北部市占約10%，供應台北101、陶朱隱園等指標案），業外占比小，獲利全是本業",levReason:"無借款、淨現金約4.4億，FCF穩定；扣分來自成交量極低的流動性風險（12/31僅成交337股）",note:"隱形冠軍：EPS連年成長到9.97元、配息7元、無借款、高磅數混凝土技術領先，股價82元折價約11%、常態殖利率7.3%。唯一大缺點是流動性——12/31整天只成交337股，買賣都要有耐心，部位大小受限。能接受流動性折價的人，這是全組品質最好的便宜之一。"},
+{code:"8424",name:"惠普",group:"混凝土與建材",price:63.40,bvps:32.01,pb:1.98,eps26:4.56,epsHist:[4.24,4.61,5.80],div:5.00,normEps:5.00,payout:0.88,peMed:14.2,pbrMed:2.29,adjBv:33,debt:13.7,deduct:2,quality:80,yAdj:-0.5,ocf:"FCF約+1.6億（前三季）",op:"1.75億",nonOp:"+0.12億",split:"矽酸鈣板與纖維水泥板防火建材占營收100%，營益率約22%；國產持股50.7%為母公司，業外占比小",levReason:"無借款、淨現金約1.1億、負債比13.7%；扣分來自母公司國產持股質押約60%的治理觀察點",note:"小而美的防火建材廠：股本僅3.6億，EPS從4.24成長到5.80元、配息5元、配發率近九成，常態殖利率6.9%，股價63.4元折價約12%。P/B 1.98倍不便宜，買的是穩定配息與國產集團通路。注意母公司持股質押比例高、成交量低，屬小部位定存型標的。"},
+{code:"8930",name:"青鋼",group:"混凝土與建材",price:29.40,bvps:17.37,pb:1.69,eps26:1.70,epsHist:[3.11,3.01,2.40],div:2.20,normEps:2.50,payout:0.85,peMed:12.0,pbrMed:1.74,adjBv:18.5,debt:33.5,deduct:2,quality:66,yAdj:0.2,ocf:"FCF約+1.6億（前三季）",op:"1.45億",nonOp:"+0.25億",split:"輕鋼架與金屬天花板占營收83%，國內市占三至四成；2026年受鍍鋅鋼捲與鋁價急漲、歐洲CBAM衝擊出口，毛利率降至26%",levReason:"淨現金約0.5億、FCF為正；現金5.6億含借款保留的流動性，扣2分",note:"輕鋼架龍頭，接單能見度到2027年第三季，公共建設、醫院與科技廠辦補上住宅缺口，管理層寧缺勿濫守毛利。EPS從3.11降到前三季1.70元是原料成本衝擊，第三季為谷底。股價29.4元僅折價約2%、常態殖利率7.2%，屬合理價；原料價格回落是獲利彈性來源。"},
+{code:"9930",name:"中聯資源",group:"混凝土與建材",price:59.20,bvps:26.00,pb:2.28,eps26:3.21,epsHist:[3.38,4.67,4.96],div:4.00,normEps:4.40,payout:0.82,peMed:15.5,pbrMed:2.46,adjBv:27,debt:40.8,deduct:3,quality:78,yAdj:-0.5,ocf:"FCF約+9.9億（前三季）",op:"9.72億",nonOp:"+0.39億",split:"國內最大爐石粉廠，高爐水泥加資源再生雙事業；業外占比小，獲利全是本業。2026前三季營益年減20%是高爐水泥銷量減少與成本上升",levReason:"淨負債約15億、FCF前三季約+9.9億，研磨廠擴建有國發基金專案借款，扣3分",note:"低碳建材的結構性受惠者：飛灰供應遞減、爐石粉替代需求上升，EPS從3.38成長到4.96元、配息4元。2026年獲利年減是房市與基期問題，10–11月已回溫。P/B 2.28倍全組最高、股價59.2元折價約10%，品質已反映在價格裡，屬合理偏便宜；擴產完工後的量能是下一個催化劑。"}
+];
+var COLORS={"水泥雙雄":"#0a7d4f","區域水泥":"#1d5fd1","混凝土與建材":"#7c3aed"};
+function anchors(d,yieldPct,mult){
+  var y=(yieldPct+d.yAdj)/100;
+  var hist=(d.normEps*Math.min(d.peMed,20)+d.bvps*d.pbrMed)/2, div=d.normEps*d.payout/y, full=d.adjBv*mult;
+  var sorted=[hist,div,full].slice().sort(function(a,b){return a-b});
+  return {hist:hist,div:div,full:full,mid:sorted[1],lo:sorted[0],hi:sorted[2]};
+}
+function score(d,a){var prem=(d.price/a.mid-1)*100;return Math.max(5,Math.min(92,Math.round(52-prem*0.9-d.deduct)));}
+function fmt(n){return n>=100?n.toFixed(0):n.toFixed(1)}
+function render(){
+  var y=parseFloat(document.getElementById("yieldSlider").value);
+  var m=parseFloat(document.getElementById("multSlider").value);
+  document.getElementById("yieldVal").textContent=y.toFixed(1)+"%";
+  document.getElementById("multVal").textContent=m.toFixed(2)+"倍";
+  var rows=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,a:a,s:score(d,a)}}).sort(function(x,z){return z.s-x.s});
+  document.getElementById("rows").innerHTML=rows.map(function(r){
+    var d=r.d,a=r.a;
+    var lo=Math.min(a.lo,d.price)*0.92, hi=Math.max(a.hi,d.price)*1.08;
+    function pos(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%"}
+    var disc=(1-d.price/a.mid)*100;
+    var tag=disc>=10?'<span class="tag g">折價'+disc.toFixed(0)+'%</span>':disc<=-10?'<span class="tag b">溢價'+Math.abs(disc).toFixed(0)+'%</span>':'<span class="tag w">'+(disc>=0?"折價":"溢價")+Math.abs(disc).toFixed(0)+'%</span>';
+    return '<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'・'+d.group+'<br>評分 <b style="font-size:17px">'+r.s+'</b>（扣'+d.deduct+'）</div></div>'
+    +'<div><div class="rhead"><span class="rprice">'+fmt(d.price)+'元</span>'+tag+'<span class="tag">P/B '+d.pb.toFixed(2)+'</span><span class="tag">淨值 '+fmt(d.bvps)+'</span><span class="tag">常態EPS '+d.normEps.toFixed(2)+'</span><span class="tag">常態殖利率 '+(d.normEps*d.payout/d.price*100).toFixed(1)+'%</span></div>'
+    +'<div class="track"><div class="band" style="left:'+pos(a.lo)+';width:calc('+pos(a.hi)+' - '+pos(a.lo)+')"></div>'
+    +'<div class="anchor" style="left:'+pos(a.hist)+';background:#1d5fd1"><span style="color:#1d5fd1">歷'+fmt(a.hist)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.div)+';background:#0a7d4f"><span style="color:#0a7d4f">股'+fmt(a.div)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.full)+';background:#7c3aed"><span style="color:#7c3aed">全'+fmt(a.full)+'</span></div>'
+    +'<div class="cur" style="left:'+pos(d.price)+'"></div></div>'
+    +'<div class="sbar"><div class="sfill" style="width:'+r.s+'%"></div><div class="smid"></div></div>'
+    +'</div></div>';
+  }).join("");
+  renderChart(y,m);
+}
+function renderChart(y,m){
+  var W=720,H=400,padL=44,padR=16,padT=18,padB=40;
+  var pts=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,disc:(1-d.price/a.mid)*100}});
+  var xMin=-20,xMax=45,yMin=25,yMax=95;
+  function X(v){return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR)}
+  function Y(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="位置圖">';
+  s+='<rect x="'+X(10)+'" y="'+padT+'" width="'+(X(xMax)-X(10))+'" height="'+(Y(60)-padT)+'" fill="var(--good)" opacity="0.55"/>';
+  [-20,0,20,40].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+padT+'" x2="'+X(v)+'" y2="'+(H-padB)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-padB+18)+'" font-size="12" fill="var(--mut)" text-anchor="middle">'+(v>0?"折價"+v+"%":v<0?"溢價"+(-v)+"%":"中點")+'</text>'});
+  [40,60,80].forEach(function(v){s+='<line x1="'+padL+'" y1="'+Y(v)+'" x2="'+(W-padR)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">'+v+'</text>'});
+  s+='<text x="'+(W-padR)+'" y="'+(padT+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">品質分</text>';
+  var offsets={"台泥":[-8,4],"亞泥":[8,12],"嘉泥":[8,12],"環泥":[-8,-8],"幸福":[8,4],"信大":[-8,-6],"東泥":[8,4],"冠軍":[8,4],"國產":[-8,-6],"力泰":[8,-8],"惠普":[8,12],"青鋼":[8,-6],"中聯資源":[-8,-6]};
+  pts.forEach(function(p){
+    var cx=X(Math.max(xMin,Math.min(xMax,p.disc))), cy=Y(p.d.quality);
+    var o=offsets[p.d.name]||[8,4];
+    s+='<a href="#card-'+p.d.code+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+COLORS[p.d.group]+'" stroke="var(--card)" stroke-width="2"><title>'+p.d.name+'</title></circle>'
+      +'<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="'+(o[0]<0?"end":"start")+'">'+p.d.name+'</text></a>';
+  });
+  s+='</svg>';
+  document.getElementById("chart").innerHTML=s;
+}
+function renderStatic(){
+  var groups=["水泥雙雄","區域水泥","混凝土與建材"];
+  var gtitle={"水泥雙雄":"水泥雙雄（轉型與轉投資，獲利結構先拆清楚）","區域水泥":"區域水泥（資產折價對上本業衰退）","混凝土與建材":"混凝土與建材（科技廠房支撐，品質組）"};
+  document.getElementById("cards").innerHTML=groups.map(function(g){
+    var items=DATA.filter(function(d){return d.group===g});
+    return '<h3>'+gtitle[g]+'</h3><div class="grid">'
+    +items.map(function(d){
+      return '<div class="card stock" id="card-'+d.code+'"><h3>'+d.name+' <span class="sub">'+d.code+'</span></h3>'
+      +'<div class="nums"><div><b>'+fmt(d.price)+'元</b><span>'+(d.priceLabel||'12/31收盤')+'</span></div><div><b>'+fmt(d.bvps)+'</b><span>每股淨值（Q3）</span></div><div><b>'+d.pb.toFixed(2)+'倍</b><span>P/B</span></div>'
+      +'<div><b>'+d.eps26.toFixed(2)+'</b><span>2026前三季EPS</span></div><div><b>'+d.normEps.toFixed(2)+'</b><span>常態EPS（推估）</span></div><div><b>'+d.debt.toFixed(1)+'%</b><span>負債比</span></div></div>'
+      +'<p>'+d.note+'</p></div>';
+    }).join("")+'</div>';
+  }).join("");
+  document.getElementById("splitBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.op+'</td><td>'+d.nonOp+'</td><td style="text-align:left;white-space:normal">'+d.split+'</td></tr>';
+  }).join("");
+  document.getElementById("epsBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td>'+d.epsHist.map(function(e){return '<td>'+e.toFixed(2)+'</td>'}).join("")
+      +'<td><b>'+d.eps26.toFixed(2)+'</b></td><td class="hideM">'+d.normEps.toFixed(2)+'</td><td>'+d.div.toFixed(2)+'</td></tr>';
+  }).join("");
+  document.getElementById("levBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.debt.toFixed(1)+'%</td><td>−'+d.deduct+'</td><td style="white-space:normal">'+d.ocf+'</td><td style="text-align:left;white-space:normal" class="hideM">'+d.levReason+'</td></tr>';
+  }).join("");
+}
+document.getElementById("yieldSlider").addEventListener("input",render);
+document.getElementById("multSlider").addEventListener("input",render);
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  this.textContent=dark?"淺色":"深色";
+});
+renderStatic();render();
+</script>
+</body></html>

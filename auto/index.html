@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="汽車零組件報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>台灣汽車與零組件業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#43586a;--line:#cfdce6;--navy:#0d3b5c;--blue:#1d5fd1;--chip:#e8eef3;--good:#dff0e5;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e9f0f6;--mut:#a9bccd;--line:#2b3c4c;--navy:#8fc3e5;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 52px}h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.65}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}.sliders label{font-weight:800;font-size:16px;display:block;margin-top:8px}.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}.sliders .val{color:var(--navy);font-weight:800;font-size:17px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:15.5px}.rmeta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip)}.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.track{position:relative;height:54px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.75}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}.anchor span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative;margin-top:8px}.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:#b45309}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums div{background:var(--chip);border-radius:9px;padding:8px}.nums b{display:block;font-size:15.5px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.7;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+.twrap{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}details div{font-size:14px;line-height:1.8;padding-bottom:12px}
+@media(max-width:760px){.verdict,.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}h1{font-size:23px}.hideM{display:none}}
+</style></head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div><div class="wrap">
+<div class="top"><div>
+<h1>台灣汽車與零組件業比較報告</h1>
+<div class="sub">整車與通路3家＋AM售後市場4家＋OEM與精密零組件6家，共13家。基準：2026年前三季財報、2026-12-31收盤價（證交所／櫃買中心官方檔，世德2066為上櫃）。代號已核對：和泰車2207、裕隆2201、中華車2204、東陽1319、堤維西1522、耿鼎1524、江申1525、劍麟2228、為升2231、宇隆2233、智伸科4551、世德2066、永新-KY 4557。原名單「永新2485」代號有誤：2485是兆赫（通訊網路業），永新-KY為4557（北美AM煞車總泵／分泵廠），故以4557入列。2026年主軸：台灣車市約43萬輛（貨物稅補助＋AI財富效果，進口車占比續升）、美國232汽車零組件關稅5月起由27.5%降至合計15%，AM廠拉貨分化、OEM廠受中國車市與電動化轉型夾擊。</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<h2>結論先行</h2>
+<div class="verdict">
+<div class="vbox g"><b>相對便宜、槓桿可控</b><p><b>中華車</b>81分（P/B 0.67、常態殖利率7.7%、淨現金，本業營益年增30%）、<b>世德</b>64分（P/B 0.84、折價20%，但成交量小）、<b>東陽</b>62分（AM塑膠件龍頭、淨現金、常態殖利率6.1%）、<b>耿鼎</b>55分（毛利率28.6%、折價11%）。</p></div>
+<div class="vbox w"><b>便宜但風險高</b><p><b>裕隆</b>67分是資產折價不是獲利便宜：股價23.95元約等於鴻華先進持股市值，股利錨僅14元、合併獲利四分之三歸非控制權益。<b>堤維西</b>53分（前三季仍虧損、負債比74.5%、FCF為負）、<b>永新-KY</b>50分（2025年信用減損5.1億、馬來西亞擴產FCF −5.4億）同屬此類。</p></div>
+<div class="vbox b"><b>品質好但價格合理／溢價</b><p><b>劍麟</b>47分、<b>和泰車</b>42分品質前段、價格約在三錨中點附近至溢價8%。<b>智伸科</b>與<b>宇隆</b>各24分，半導體／AI散熱與減速機題材已定價、常態殖利率僅3.3%。<b>江申</b>30分獲利靠業外；<b>為升</b>5分墊底，前三季轉盈靠處分不動產1.52億，股價對中點溢價181%。</p></div>
+</div>
+
+<h2>位置圖（越右上越好）</h2>
+<div class="card">
+<div class="legend">
+<span><span class="dot" style="background:#0a7d4f"></span>整車與通路</span>
+<span><span class="dot" style="background:#1d5fd1"></span>AM售後市場</span>
+<span><span class="dot" style="background:#7c3aed"></span>OEM與精密零組件</span>
+<span>橫軸：現價對三錨中點的折價／溢價；縱軸：獲利品質分。為升溢價181%超出圖幅，貼左緣顯示。點圖上的點跳到該公司卡片。</span>
+</div>
+<div id="chart"></div>
+</div>
+
+<div class="sliders">
+<label for="yieldSlider">要求殖利率 <span class="val" id="yieldVal">5.0%</span></label>
+<input type="range" id="yieldSlider" min="3.5" max="7.0" step="0.1" value="5.0" aria-label="要求殖利率">
+<div class="sub">股利錨＝常態EPS×常態配發率÷要求殖利率。個股依品質微調：和泰車 −1.0個百分點，宇隆、智伸科 −0.8，東陽 −0.5，中華車 −0.3，世德、江申 ＋0.2，永新-KY ＋0.3，裕隆 ＋0.5，堤維西、為升 ＋0.7。</div>
+<label for="multSlider">全貌淨值倍數 <span class="val" id="multVal">1.00倍</span></label>
+<input type="range" id="multSlider" min="0.7" max="1.5" step="0.05" value="1" aria-label="全貌淨值倍數">
+<div class="sub">全貌錨＝調整淨值×倍數。調整淨值含轉投資市值與土地推估（裕隆含鴻華先進持股市價、和泰車含國瑞與產險租賃事業、江申含土地與中國轉投資），明細見下方展開區，屬推估值。</div>
+</div>
+
+<h2>三錨區間與評分（依評分排序）</h2>
+<div class="card">
+<div class="legend"><span><span class="dot" style="background:#1d5fd1"></span>歷＝歷史錨（常態EPS×五年本益比中位與淨值×五年P/B中位取平均，本益比上限20倍）</span><span><span class="dot" style="background:#0a7d4f"></span>股＝股利錨</span><span><span class="dot" style="background:#7c3aed"></span>全＝全貌錨</span><span>◆＝現價；框＝三錨區間，中點取三錨中位數。評分＝52−溢價%×0.9−槓桿扣分。</span></div>
+<div id="rows"></div>
+</div>
+
+<h2>逐家卡片</h2>
+<div id="cards"></div>
+
+<details><summary>本業／業外拆解（2026年前三季，逐家對稱口徑）</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>營業利益</th><th>業外淨額</th><th style="text-align:left">拆解重點</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+<div>和泰車合併報表含產險與租賃事業，財報彙整未揭露營業利益口徑，故以稅前255.47億、歸母177.47億拆解：併購日本日野經銷商廉價購買利益12.8億（自結數，待收購價格分攤報告調整）與和泰產險投資收入年增27.3億，是一次性與市場性貢獻，常態EPS已剔除廉價購買利益。裕隆合併淨利28.79億中歸母僅7.55億（26%），裕融等子公司非控制權益分走四分之三；納智捷2026年4月以7.876億售予鴻華先進、第二季起不再併表。江申第三季高公局土地徵收處分利益1.12億、為升第三季處分不動產利益1.52億，皆為一次性，不資本化。中華車認列新安產險減資彌補虧損稅務抵減，所得稅費用年減2.56億，常態EPS已下修。永新-KY 2025年預期信用減損損失5.10億，第三季單季EPS −6.44元。</div>
+</details>
+
+<details><summary>EPS 與股利歷史</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>2023</th><th>2024</th><th>2025</th><th>2026前三季</th><th class="hideM">常態EPS*</th><th>2026發放股利</th></tr></thead><tbody id="epsBody"></tbody></table></div>
+<div>*常態EPS為跨景氣推估：和泰車剔除廉價購買利益、不用產險投資高點全額資本化；裕隆不用2023–2024年納智捷併表期EPS；中華車剔除新安稅盾與中國轉投資高點；堤維西用谷底回升中段值、不用2024年4.76元；江申、為升剔除土地與不動產處分利益；永新-KY剔除2025年信用減損但也不用2023–2024年9–10元高點；宇隆、智伸科不用AI題材高點EPS全額資本化。股利為2026年發放之現金股利（2025年度盈餘分配）；世德為半年度配息2.15元；為升0.50元配發率遠高於當年獲利，屬非常態。</div>
+</details>
+
+<details><summary>槓桿風險與淨現金流扣分</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>負債比</th><th>扣分</th><th>現金流線索</th><th class="hideM" style="text-align:left">扣分理由</th></tr></thead><tbody id="levBody"></tbody></table></div>
+<div>扣分依淨負債水準、利息保障與扣除資本支出後自由現金流（FCF）綜合判斷，借款含短期借款、長期借款、一年內到期與公司債，現金為現金及約當現金（2026年第三季底）。和泰車與裕隆負債比逾74%含租賃、融資子公司借款（和泰淨負債約937億、裕隆約500億），與製造業不可直接比，扣分看FCF與利息保障：和泰前三季FCF約+172億、利息費用58.5億，裕隆FCF約+7億、利息費用40.0億。堤維西淨負債約137億且FCF為負，扣分最重。</div>
+</details>
+
+<details><summary>方法、來源與資料缺口</summary>
+<div>
+三把尺互相獨立、取中位數而非相加：歷史錨＝（常態EPS×五年本益比中位數［上限20倍］＋每股淨值×五年P/B中位數）÷2，倍數中位數以2022–2026年逐日本益比／股價淨值比計算（本益比僅取0–60倍區間，虧損期排除）；股利錨＝常態EPS×常態配發率÷要求殖利率，並以FCF方向交叉驗證；全貌錨＝調整淨值×倍數，調整含轉投資市值溢價與土地推估（和泰車調整淨值220元、裕隆72元、江申78元、智伸科88元、宇隆74元，其餘接近帳面淨值，皆為推估）。裕隆調整淨值主要來自鴻華先進持股：2026年6月底帳面49.66億、市價251.47億，裕日車與中華車持股市價低於帳面部分抵減，非控制權益歸屬比例為推估。<br>
+主要來源：證交所與櫃買中心2026-12-31收盤／本益比／股價淨值比官方檔、FinMind 2026年前三季損益與資產負債及現金流量彙整、歷年EPS／股利／逐日倍數彙整、各公司法說彙整（和泰車、裕隆、中華車、東陽、江申、劍麟、宇隆、智伸科、世德、永新-KY）。查閱日2027-01-02。<br>
+未取得查證值：和泰車營業利益口徑與國瑞汽車逐項市值、裕隆納智捷處分損益確切科目、堤維西海外據點逐項損益、永新-KY信用減損對象明細。以上均以推估標明或明說未查得，財報季大更新時補齊。<br>
+EPS因基本／稀釋與股票股利還原，各來源有0.01–0.10元差異，取多數來源值；中華車前三季EPS法說彙整4.35元、逐季加總4.36元，本頁採4.35元；智伸科前三季EPS法說彙整7.13元、逐季加總7.14元，採7.13元；世德前三季EPS彙整有3.26與3.37兩種口徑，採財報逐季加總3.37元。
+</div>
+</details>
+
+<div class="sub" style="margin-top:18px">免責聲明：本報告為估值比較參考，區間與評分是依上述假設的推估，不是目標價或買賣建議。汽車與零組件受台灣車市景氣、進口車關稅與貨物稅政策、美國232關稅、匯率、中國車市競爭及電動化轉型影響大，常態EPS假設可能與實際差異甚大；投資前請以公開資訊觀測站原始財報複核。</div>
+</div>
+<script>
+var DATA=[
+{code:"2207",name:"和泰車",group:"整車與通路",price:570,bvps:166.70,pb:3.42,eps26:31.86,epsHist:[41.21,36.74,33.93],div:20.0,normEps:37.0,payout:0.57,peMed:16.7,pbrMed:4.83,adjBv:220,debt:75.7,deduct:3,quality:88,yAdj:-1.0,ocf:"FCF約+172億（前三季）",op:"—（含產險租賃）",nonOp:"稅前255.47億",split:"前三季營收2,456.56億創同期新高，日本日野經銷商4月併表貢獻222.9億；獲利年增靠和泰產險投資收入年增27.3億與廉價購買利益12.8億，TOYOTA＋LEXUS市占37.6%",levReason:"負債比75.7%含租賃與產險子公司借款，淨負債約937億；FCF前三季約+172億、利息費用58.5億，保障充足，扣3分",note:"全組品質最高：市占近四成、配息連三年20元、FCF強，日本日野併表打開第二成長曲線，國瑞回銷日本NOAH／VOXY是新動能。但股價570元對三錨中點溢價8%、常態殖利率3.7%，P/B 3.42倍雖低於五年中位4.83倍，股利錨527元顯示市場已給品質定價。2022年防疫險虧損EPS −35.39元的記憶猶在，產險投資收入波動是估值折扣來源。好公司、合理偏貴，等回檔。"},
+{code:"2201",name:"裕隆",group:"整車與通路",price:23.95,bvps:60.72,pb:0.39,eps26:0.72,epsHist:[4.63,3.79,0.93],div:0.56,normEps:1.4,payout:0.55,peMed:14.4,pbrMed:0.84,adjBv:72,debt:74.3,deduct:14,quality:48,yAdj:0.5,ocf:"FCF約+7億（前三季）",op:"50.29億",nonOp:"−9.66億",split:"營業利益年增11%至50.29億，但業外虧9.66億、合併淨利28.79億中歸母僅7.55億；納智捷4月售予鴻華先進不再併表，三義廠轉代工n7、Bria與三菱紐澳電動車",levReason:"負債比74.3%含裕融融資借款，淨負債約500億、利息費用前三季40.0億；非控制權益分走四分之三獲利，扣14分",note:"資產折價的極端案例：P/B 0.39、淨值60.72元對股價23.95元，鴻華先進持股市價約251億幾乎等於裕隆全部市值，裕隆城租金與裕融獲利等於免費。但股利錨僅14元、常態殖利率3.2%，EPS從4.63崩到前三季0.72元，價值兌現靠鴻華品牌成功與集團治理，不是配息。67分是三錨中點折價33%的結果，買的是資產選擇權，部位要能承受長期折價。"},
+{code:"2204",name:"中華車",group:"整車與通路",price:47.45,bvps:70.76,pb:0.67,eps26:4.35,epsHist:[10.35,7.33,5.47],div:3.6,normEps:5.6,payout:0.65,peMed:9.9,pbrMed:0.92,adjBv:74,debt:21.8,deduct:3,quality:72,yAdj:-0.3,ocf:"FCF約+9億（前三季）",op:"12.21億",nonOp:"+12.27億",split:"本業營業利益年增29.9%（XFORCE、MG G50 PLUS、J SPACE），業外12.27億年減21%（中國轉投資受價格戰拖累），新安減資稅盾使稅費年減2.56億為一次性",levReason:"負債比21.8%、淨現金約9億、利息費用前三季僅0.61億，扣3分",note:"全組評分最高：本益比8.1倍、P/B 0.67、常態殖利率7.7%、淨現金，股價47.45元對中點折價36%。要看清的是EPS三年從10.35降到5.47元、業外占稅前一半、中國轉投資還在衰退，常態EPS已下修至5.6元。國產電動商用車ET35與新車矩陣守住本業，折價買的是獲利止跌與配息延續，風險在進口車壓境與MG品牌政策變數。"},
+{code:"1319",name:"東陽",group:"AM售後市場",price:79.7,bvps:46.98,pb:1.70,eps26:4.36,epsHist:[5.10,7.40,6.43],div:5.0,normEps:6.2,payout:0.78,peMed:16.0,pbrMed:1.81,adjBv:50,debt:22.7,deduct:2,quality:82,yAdj:-0.5,ocf:"FCF約+36億（前三季）",op:"27.62億",nonOp:"+4.51億",split:"AM占營收約75%、北美占AM七成，毛利率約32%；前三季稅前EPS 5.42元，前11月稅前EPS 6.84元，業外占比小、獲利全是本業",levReason:"負債比22.7%、淨現金約19億、FCF前三季約+36億，扣2分",note:"AM塑膠碰撞件全球龍頭，CAPA認證與數萬套模具是護城河，美國232關稅降至15%後北美補庫存，七股新廠2027年投產。股價79.7元折價14%、常態殖利率6.1%、配發率近八成，是零組件組裡少數便宜且本業紮實的一家。缺點是前11月營收年減6%、匯率與關稅政策仍是變數，P/B 1.70倍也不算資產便宜。"},
+{code:"1522",name:"堤維西",group:"AM售後市場",price:22.65,bvps:30.65,pb:0.81,eps26:-0.74,epsHist:[3.31,4.76,1.72],div:1.2,normEps:1.5,payout:0.60,peMed:14.8,pbrMed:1.38,adjBv:28,debt:74.5,deduct:16,quality:35,yAdj:0.7,ocf:"FCF約−6億（前三季）",op:"−0.45億",nonOp:"−1.08億",split:"營收前三季201.96億規模不小，但毛利率僅約16.8%、營業虧損0.45億，第三季才轉盈0.02元；OEM比重與海外據點成本結構與帝寶截然不同",levReason:"負債比74.5%、淨負債約137億、利息費用前三季3.88億，FCF為負，扣16分全組最重",note:"同為車燈廠，毛利率只有帝寶的一半：前三季EPS −0.74元、股價一年腰斬至22.65元，P/B 0.81的資產折價是真的，但本業還在虧、槓桿又高，2026年配1.2元股利靠的是過去盈餘。53分來自三錨中點折價19%，品質分僅35。先等毛利率與營業利益連續兩季轉正，再談便宜；在此之前是價值陷阱候選。"},
+{code:"1524",name:"耿鼎",group:"AM售後市場",price:25.6,bvps:18.43,pb:1.39,eps26:1.52,epsHist:[2.13,3.61,1.95],div:1.4,normEps:2.2,payout:0.65,peMed:13.1,pbrMed:1.68,adjBv:19.5,debt:42.2,deduct:6,quality:66,yAdj:0.0,ocf:"FCF約+1.7億（前三季）",op:"2.81億",nonOp:"+0.31億",split:"AM金屬鈑金（引擎蓋、葉子板）毛利率28.6%，營業利益2.81億、業外占比小；前三季營收18.08億年減6%，規模為AM四雄最小",levReason:"淨負債約12億、現金僅3.5億偏薄，鋼價波動直接衝擊毛利，扣6分",note:"小而美的鈑金專家：毛利率守住28–30%、股價25.6元折價11%、常態殖利率5.6%，本益比11.6倍。規模小、現金薄、鋼材成本與北美拉貨節奏是主要變數，2025年營收年減12.8%顯示景氣敏感度。便宜程度中等，勝在獲利結構乾淨，屬小部位定存型AM標的。"},
+{code:"4557",name:"永新-KY",group:"AM售後市場",price:51.0,bvps:54.15,pb:0.94,eps26:1.96,epsHist:[9.02,10.19,-0.67],div:2.0,normEps:4.5,payout:0.55,peMed:12.5,pbrMed:2.11,adjBv:56,debt:52.6,deduct:10,quality:55,yAdj:0.3,ocf:"FCF約−5.4億（前三季）",op:"1.65億",nonOp:"−0.63億",split:"北美AM煞車總泵／分泵大廠，2025年預期信用減損5.10億使EPS轉虧；2026前三季營益率回升至6.3%、第三季毛利率27.1%，11月營收創18個月高",levReason:"負債比52.6%、淨負債約10億，馬來西亞新產能資本支出使FCF前三季約−5.4億，扣10分",note:"從9–10元EPS崩到虧損再爬回來：2025年信用減損5.1億是一次性重擊，2026年前三季EPS 1.96元、接單回到年增，股價51元折價9%、P/B 0.94。常態EPS用4.5元（不用高點、也不用谷底），關鍵在馬來西亞產能效益與OE剎車片新平台訂單能否把EPS推回5元以上。FCF為負與減損前科是折扣理由，便宜但要驗證。"},
+{code:"1525",name:"江申",group:"OEM與精密零組件",price:65.9,bvps:70.08,pb:0.94,eps26:1.33,epsHist:[5.50,4.12,3.21],div:2.8,normEps:2.8,payout:0.75,peMed:16.1,pbrMed:0.99,adjBv:78,debt:12.5,deduct:8,quality:45,yAdj:0.2,ocf:"FCF約−0.5億（前三季）",op:"0.26億",nonOp:"+2.04億",split:"電動巴士車架出貨年增170%帶動營收年增8.3%、毛利率14.9%，但營業利益僅0.26億；業外2.04億含土地徵收處分利益1.12億與中國轉投資收益1.10億",levReason:"無借款、淨現金約20億、負債比12.5%；扣分來自OCF連兩年為負與獲利靠業外",note:"資產負債表乾淨、損益表虛弱的代表：淨值70.08元、淨現金20億，但本業營益率僅2.6%，EPS三年從5.50降到前三季1.33元（還含土地處分利益），配息2.8元配發率已超過獲利。股價65.9元對中點溢價15%，買的是電巴車架成長與資產價值，不是當下獲利；成交量極低（12/31僅12張）也是折扣。"},
+{code:"2228",name:"劍麟",group:"OEM與精密零組件",price:67.4,bvps:63.62,pb:1.06,eps26:2.68,epsHist:[6.76,9.51,5.24],div:4.5,normEps:4.6,payout:0.70,peMed:15.2,pbrMed:1.51,adjBv:66,debt:23.3,deduct:3,quality:64,yAdj:0.0,ocf:"FCF約+3.3億（前三季）",op:"2.87億",nonOp:"+0.10億",split:"安全帶與安全氣囊占營收85%，中國內銷安全帶衰退、美國關稅使高毛利氣囊訂單轉單、人民幣升值匯損，毛利率降至21.9%；波蘭廠營收年增15%部分抵銷",levReason:"淨現金約3億、負債比23.3%、FCF為正，扣3分",note:"獲利下修中的合理價：EPS從9.51降到前三季2.68元，股價也從111.5元高點腰斬至67.4元，P/B 1.06低於五年中位1.51倍、常態殖利率4.8%，三錨中點66元幾乎等於現價。波蘭廠擴產與AI伺服器散熱鰭管是新故事，但占比仍低。便宜與否取決於中國安全帶市場與產線移轉成本，先以合理價看待。"},
+{code:"2231",name:"為升",group:"OEM與精密零組件",price:78.6,bvps:25.94,pb:3.03,eps26:1.31,epsHist:[3.32,3.37,-1.64],div:0.5,normEps:1.5,payout:0.45,peMed:35.4,pbrMed:4.24,adjBv:28,debt:60.0,deduct:12,quality:38,yAdj:0.7,ocf:"FCF約−2.8億（前三季）",op:"0.52億",nonOp:"+1.54億",split:"胎壓偵測器本業營收年減14%、營業利益0.52億；前三季EPS 1.31元靠第三季處分不動產利益1.52億，扣掉後稅前僅約0.51億。無人機反制與通訊工程為新事業",levReason:"負債比60.0%、淨負債約42億、FCF連兩年為負，扣12分",note:"全組墊底：2025年EPS −1.64元、2026年轉盈靠賣資產，本業營益率2.3%，股價78.6元對三錨中點溢價181%、P/B 3.03倍、常態殖利率0.9%。市場定價的是無人機反制與國防通訊題材，不是汽車零組件獲利；用三把尺量完全不合格。題材股與價值股是兩套邏輯，這份報告只量後者。"},
+{code:"2233",name:"宇隆",group:"OEM與精密零組件",price:117.5,bvps:69.95,pb:1.68,eps26:4.18,epsHist:[8.86,10.96,6.69],div:4.0,normEps:6.5,payout:0.60,peMed:15.4,pbrMed:2.31,adjBv:74,debt:42.6,deduct:4,quality:70,yAdj:-0.8,ocf:"FCF約+0.7億（前三季）",op:"2.73億",nonOp:"+0.43億",split:"精密金屬零件（Bosch首選供應商），毛利率從2024年37.2%降至前三季28.2%、第三季僅25.5%；TUF ONE減速機與AI液冷快接頭為成長故事，占比仍低",levReason:"淨負債約6億、FCF前三季約+0.7億，扣4分",note:"股價從2026年5月394元高點崩到117.5元，題材退潮後仍溢價27%：EPS從10.96降到前三季4.18元、毛利率連三年下滑，常態殖利率3.3%。減速機進機器人與液冷快接頭若放量，獲利彈性大，但目前占比與毛利貢獻都未驗證。品質不差、價格先行，等毛利率止跌或股價再回檔。"},
+{code:"4551",name:"智伸科",group:"OEM與精密零組件",price:126,bvps:83.19,pb:1.51,eps26:7.13,epsHist:[4.47,8.30,6.04],div:4.2,normEps:7.5,payout:0.55,peMed:16.0,pbrMed:1.93,adjBv:88,debt:32.2,deduct:3,quality:80,yAdj:-0.8,ocf:"FCF約+5.2億（前三季）",op:"9.96億",nonOp:"+0.40億",split:"汽車動力安全零件為主，半導體與AI伺服器散熱占比升至20%（年增一倍），前三季營收年增20.7%、營業利益9.96億，業外占比小",levReason:"淨現金約32億、負債比32.2%、FCF為正，扣3分",note:"轉型最成功的一家：前三季EPS 7.13元已超越去年全年，半導體閥體與AI水冷零件成第二事業，越南新廠產能陸續釋放。但股價126元對中點溢價28%、常態殖利率3.3%，2026年7月高點291.5元顯示題材定價劇烈。常態EPS 7.5元已給成長溢價，仍量出偏貴；好公司等好價格，或接受成長股邏輯另行評估。"},
+{code:"2066",name:"世德",group:"OEM與精密零組件",price:41.45,bvps:49.27,pb:0.84,eps26:3.37,epsHist:[8.08,6.20,1.34],div:2.15,normEps:3.8,payout:0.60,peMed:13.5,pbrMed:1.84,adjBv:52,debt:36.4,deduct:6,quality:58,yAdj:0.2,ocf:"FCF約+1.3億（前三季）",op:"1.37億",nonOp:"+0.46億",split:"車用精密扣件占營收約97%，歐洲事業部（德國Max Mothes）占61%；前三季營收年增8.7%、毛利率33.8%，但單季EPS逐季下滑1.96→0.98→0.42元",levReason:"淨負債約0.2億、FCF為正；扣分來自獲利波動、美國新廠費用與成交量小（12/31僅18張）",note:"上櫃扣件廠走出2025年谷底：前三季EPS 3.37元已超越去年全年1.34元，美國廠2027年第一季量產、訂單能見度到第二季。股價41.45元折價20%、P/B 0.84、常態殖利率5.5%。缺點是單季獲利逐季下滑、EPS歷史波動大（8.08→1.34），且流動性差。便宜是真的，部位大小受成交量限制。"}
+];
+var COLORS={"整車與通路":"#0a7d4f","AM售後市場":"#1d5fd1","OEM與精密零組件":"#7c3aed"};
+function anchors(d,yieldPct,mult){
+  var y=(yieldPct+d.yAdj)/100;
+  var hist=(d.normEps*Math.min(d.peMed,20)+d.bvps*d.pbrMed)/2, div=d.normEps*d.payout/y, full=d.adjBv*mult;
+  var sorted=[hist,div,full].slice().sort(function(a,b){return a-b});
+  return {hist:hist,div:div,full:full,mid:sorted[1],lo:sorted[0],hi:sorted[2]};
+}
+function score(d,a){var prem=(d.price/a.mid-1)*100;return Math.max(5,Math.min(92,Math.round(52-prem*0.9-d.deduct)));}
+function fmt(n){return n>=100?n.toFixed(0):n.toFixed(1)}
+function render(){
+  var y=parseFloat(document.getElementById("yieldSlider").value);
+  var m=parseFloat(document.getElementById("multSlider").value);
+  document.getElementById("yieldVal").textContent=y.toFixed(1)+"%";
+  document.getElementById("multVal").textContent=m.toFixed(2)+"倍";
+  var rows=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,a:a,s:score(d,a)}}).sort(function(x,z){return z.s-x.s});
+  document.getElementById("rows").innerHTML=rows.map(function(r){
+    var d=r.d,a=r.a;
+    var lo=Math.min(a.lo,d.price)*0.92, hi=Math.max(a.hi,d.price)*1.08;
+    function pos(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%"}
+    var disc=(1-d.price/a.mid)*100;
+    var tag=disc>=10?'<span class="tag g">折價'+disc.toFixed(0)+'%</span>':disc<=-10?'<span class="tag b">溢價'+Math.abs(disc).toFixed(0)+'%</span>':'<span class="tag w">'+(disc>=0?"折價":"溢價")+Math.abs(disc).toFixed(0)+'%</span>';
+    return '<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'・'+d.group+'<br>評分 <b style="font-size:17px">'+r.s+'</b>（扣'+d.deduct+'）</div></div>'
+    +'<div><div class="rhead"><span class="rprice">'+fmt(d.price)+'元</span>'+tag+'<span class="tag">P/B '+d.pb.toFixed(2)+'</span><span class="tag">淨值 '+fmt(d.bvps)+'</span><span class="tag">常態EPS '+d.normEps.toFixed(2)+'</span><span class="tag">常態殖利率 '+(d.normEps*d.payout/d.price*100).toFixed(1)+'%</span></div>'
+    +'<div class="track"><div class="band" style="left:'+pos(a.lo)+';width:calc('+pos(a.hi)+' - '+pos(a.lo)+')"></div>'
+    +'<div class="anchor" style="left:'+pos(a.hist)+';background:#1d5fd1"><span style="color:#1d5fd1">歷'+fmt(a.hist)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.div)+';background:#0a7d4f"><span style="color:#0a7d4f">股'+fmt(a.div)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.full)+';background:#7c3aed"><span style="color:#7c3aed">全'+fmt(a.full)+'</span></div>'
+    +'<div class="cur" style="left:'+pos(d.price)+'"></div></div>'
+    +'<div class="sbar"><div class="sfill" style="width:'+r.s+'%"></div><div class="smid"></div></div>'
+    +'</div></div>';
+  }).join("");
+  renderChart(y,m);
+}
+function renderChart(y,m){
+  var W=720,H=400,padL=44,padR=16,padT=18,padB=40;
+  var pts=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,disc:(1-d.price/a.mid)*100}});
+  var xMin=-55,xMax=45,yMin=25,yMax=95;
+  function X(v){return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR)}
+  function Y(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="位置圖">';
+  s+='<rect x="'+X(10)+'" y="'+padT+'" width="'+(X(xMax)-X(10))+'" height="'+(Y(60)-padT)+'" fill="var(--good)" opacity="0.55"/>';
+  [-40,-20,0,20,40].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+padT+'" x2="'+X(v)+'" y2="'+(H-padB)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-padB+18)+'" font-size="12" fill="var(--mut)" text-anchor="middle">'+(v>0?"折價"+v+"%":v<0?"溢價"+(-v)+"%":"中點")+'</text>'});
+  [40,60,80].forEach(function(v){s+='<line x1="'+padL+'" y1="'+Y(v)+'" x2="'+(W-padR)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">'+v+'</text>'});
+  s+='<text x="'+(W-padR)+'" y="'+(padT+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">品質分</text>';
+  var offsets={"和泰車":[-8,-8],"裕隆":[8,12],"中華車":[-8,-8],"東陽":[8,-8],"堤維西":[8,4],"耿鼎":[8,12],"永新-KY":[8,-6],"江申":[8,4],"劍麟":[-8,12],"為升":[8,4],"宇隆":[-8,-8],"智伸科":[8,-8],"世德":[8,-8]};
+  pts.forEach(function(p){
+    var cx=X(Math.max(xMin,Math.min(xMax,p.disc))), cy=Y(p.d.quality);
+    var o=offsets[p.d.name]||[8,4];
+    s+='<a href="#card-'+p.d.code+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+COLORS[p.d.group]+'" stroke="var(--card)" stroke-width="2"><title>'+p.d.name+'</title></circle>'
+      +'<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="'+(o[0]<0?"end":"start")+'">'+p.d.name+'</text></a>';
+  });
+  s+='</svg>';
+  document.getElementById("chart").innerHTML=s;
+}
+function renderStatic(){
+  var groups=["整車與通路","AM售後市場","OEM與精密零組件"];
+  var gtitle={"整車與通路":"整車與通路（市占、資產與配息三種邏輯）","AM售後市場":"AM售後市場（北美修車財，關稅降至15%後分化）","OEM與精密零組件":"OEM與精密零組件（中國逆風與AI轉型並存）"};
+  document.getElementById("cards").innerHTML=groups.map(function(g){
+    var items=DATA.filter(function(d){return d.group===g});
+    return '<h3>'+gtitle[g]+'</h3><div class="grid">'
+    +items.map(function(d){
+      return '<div class="card stock" id="card-'+d.code+'"><h3>'+d.name+' <span class="sub">'+d.code+'</span></h3>'
+      +'<div class="nums"><div><b>'+fmt(d.price)+'元</b><span>12/31收盤</span></div><div><b>'+fmt(d.bvps)+'</b><span>每股淨值（Q3）</span></div><div><b>'+d.pb.toFixed(2)+'倍</b><span>P/B</span></div>'
+      +'<div><b>'+d.eps26.toFixed(2)+'</b><span>2026前三季EPS</span></div><div><b>'+d.normEps.toFixed(2)+'</b><span>常態EPS（推估）</span></div><div><b>'+d.debt.toFixed(1)+'%</b><span>負債比</span></div></div>'
+      +'<p>'+d.note+'</p></div>';
+    }).join("")+'</div>';
+  }).join("");
+  document.getElementById("splitBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.op+'</td><td>'+d.nonOp+'</td><td style="text-align:left;white-space:normal">'+d.split+'</td></tr>';
+  }).join("");
+  document.getElementById("epsBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td>'+d.epsHist.map(function(e){return '<td>'+e.toFixed(2)+'</td>'}).join("")
+      +'<td><b>'+d.eps26.toFixed(2)+'</b></td><td class="hideM">'+d.normEps.toFixed(2)+'</td><td>'+d.div.toFixed(2)+'</td></tr>';
+  }).join("");
+  document.getElementById("levBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.debt.toFixed(1)+'%</td><td>−'+d.deduct+'</td><td style="white-space:normal">'+d.ocf+'</td><td style="text-align:left;white-space:normal" class="hideM">'+d.levReason+'</td></tr>';
+  }).join("");
+}
+document.getElementById("yieldSlider").addEventListener("input",render);
+document.getElementById("multSlider").addEventListener("input",render);
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  this.textContent=dark?"淺色":"深色";
+});
+renderStatic();render();
+</script>
+</body></html>

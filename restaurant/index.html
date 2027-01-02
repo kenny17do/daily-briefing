@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="連鎖餐飲報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>台灣連鎖餐飲業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#43586a;--line:#cfdce6;--navy:#0d3b5c;--blue:#1d5fd1;--chip:#e8eef3;--good:#dff0e5;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e9f0f6;--mut:#a9bccd;--line:#2b3c4c;--navy:#8fc3e5;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 52px}h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.65}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}.sliders label{font-weight:800;font-size:16px;display:block;margin-top:8px}.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}.sliders .val{color:var(--navy);font-weight:800;font-size:17px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:15.5px}.rmeta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip)}.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.track{position:relative;height:54px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.75}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}.anchor span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative;margin-top:8px}.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:#b45309}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums div{background:var(--chip);border-radius:9px;padding:8px}.nums b{display:block;font-size:15.5px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.7;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+.twrap{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}details div{font-size:14px;line-height:1.8;padding-bottom:12px}
+@media(max-width:760px){.verdict,.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}h1{font-size:23px}.hideM{display:none}}
+</style></head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div><div class="wrap">
+<div class="top"><div>
+<h1>台灣連鎖餐飲業比較報告</h1>
+<div class="sub">純餐飲13家：大型連鎖6家（王品、瓦城、美食-KY、豆府、八方雲集、漢來美食）＋中小型連鎖4家（亞洲藏壽司、揚秦、全家餐飲、築間）＋興櫃3家（乾杯、路易莎、橘焱胡同）。旅行社與飯店住宿另行安排，不在本報告。基準：2026年前三季財報（興櫃3家僅半年報）、2026-12-31收盤價（證交所／櫃買中心官方檔）。代號已核對：王品2727、瓦城2729（上櫃）、美食-KY 2723、豆府2752（上櫃）、八方雲集2753、漢來美食1268（上櫃）、亞洲藏壽司2754（上櫃）、揚秦2755（上櫃）、全家餐飲7708（上櫃）、築間7723（上櫃，2025年4月掛牌）、乾杯1269（興櫃）、路易莎2758（興櫃）、橘焱胡同2761（興櫃）。2026年主軸：外食營收續創新高，但食材、人力、租金三大成本增速超過營收，獲利分化劇烈——豆府、漢來、全家餐飲賺逾半個股本，瓦城獲利腰斬，築間、橘焱胡同陷入虧損。判讀兩把鑰匙：租賃負債（店租）是真槓桿、預收餐券禮券是無息浮存金，不可混為一談；小型與興櫃股成交量小，流動性折價逐家註明。</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<h2>結論先行</h2>
+<div class="verdict">
+<div class="vbox g"><b>相對便宜、槓桿可控</b><p><b>豆府</b>80分（折價33%、常態殖利率7.7%）、<b>全家餐飲</b>67分（折價20%、負債比45%）、<b>八方雲集</b>62分（折價16%）、<b>漢來美食</b>53分（折價7%、島語成長）。前三家流動性都偏低，部位大小受限。</p></div>
+<div class="vbox w"><b>合理價或便宜但風險高</b><p><b>美食-KY</b>54分（中國重整、FCF為負）、<b>王品</b>52分好公司合理價、<b>揚秦</b>40分品質好但溢價10%、<b>橘焱胡同</b>31分（P/B 0.42但連年虧損）、<b>乾杯</b>28分（興櫃、上半年EPS 0.42元）。</p></div>
+<div class="vbox b"><b>溢價或虧損墊底</b><p><b>亞洲藏壽司</b>25分（配息保守、溢價24%）、<b>瓦城</b>25分（EPS腰斬再腰斬）、<b>路易莎</b>19分（負債比85.7%、上半年EPS 0.33元）、<b>築間</b>5分墊底（連六季虧損、現金僅0.8億）。</p></div>
+</div>
+
+<h2>位置圖（越右上越好）</h2>
+<div class="card">
+<div class="legend">
+<span><span class="dot" style="background:#0a7d4f"></span>大型連鎖</span>
+<span><span class="dot" style="background:#1d5fd1"></span>中小型連鎖</span>
+<span><span class="dot" style="background:#7c3aed"></span>興櫃</span>
+<span>橫軸：現價對三錨中點的折價／溢價；縱軸：獲利品質分。點圖上的點跳到該公司卡片。</span>
+</div>
+<div id="chart"></div>
+</div>
+
+<div class="sliders">
+<label for="yieldSlider">要求殖利率 <span class="val" id="yieldVal">5.5%</span></label>
+<input type="range" id="yieldSlider" min="4.0" max="7.5" step="0.1" value="5.5" aria-label="要求殖利率">
+<div class="sub">股利錨＝常態EPS×常態配發率÷要求殖利率。餐飲景氣敏感，基準5.5%高於一般製造業；個股依品質微調：王品、豆府 −0.8個百分點，八方雲集 −0.6，漢來美食 −0.5，揚秦、全家餐飲 −0.3，瓦城、亞洲藏壽司、美食-KY ＋0.3，乾杯、路易莎、築間、橘焱胡同 ＋0.7。</div>
+<label for="multSlider">全貌淨值倍數 <span class="val" id="multVal">1.00倍</span></label>
+<input type="range" id="multSlider" min="0.7" max="1.5" step="0.05" value="1" aria-label="全貌淨值倍數">
+<div class="sub">全貌錨＝調整淨值×倍數。調整淨值以帳面淨值加現金品質、品牌與加盟權利金價值、虧損公司資產減損折價推估（漢來美食66元、八方雲集65元、王品62元、豆府58元、瓦城55元、乾杯48元、全家餐飲46元、亞洲藏壽司42元、美食-KY 68元、揚秦30元、路易莎28元、橘焱胡同10元、築間9元），明細見下方展開區，屬推估值。</div>
+</div>
+
+<h2>三錨區間與評分（依評分排序）</h2>
+<div class="card">
+<div class="legend"><span><span class="dot" style="background:#1d5fd1"></span>歷＝歷史錨（常態EPS×五年本益比中位與淨值×五年P/B中位取平均，本益比上限20倍）</span><span><span class="dot" style="background:#0a7d4f"></span>股＝股利錨</span><span><span class="dot" style="background:#7c3aed"></span>全＝全貌錨</span><span>◆＝現價；框＝三錨區間，中點取三錨中位數。評分＝52−溢價%×0.9−槓桿扣分。</span></div>
+<div id="rows"></div>
+</div>
+
+<h2>逐家卡片</h2>
+<div id="cards"></div>
+
+<details><summary>本業／業外拆解（2026年前三季，逐家對稱口徑；興櫃3家為上半年）</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>營業利益</th><th>業外淨額</th><th style="text-align:left">拆解重點</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+<div>本業純度最高的是加盟與日常食模式：揚秦、全家餐飲、八方雲集業外占比近乎零，獲利全靠店數與加盟金。業外拖累最重的是築間（−1.20億，關店與海外清算）與亞洲藏壽司（−0.52億，利息與上海子公司）。美食-KY 2025年第三季認列中國關店減損逾10億、單季EPS −6.06元，2026年前三季業外已回正0.82億。漢來美食業外0.25億含金融資產評價、占比小。路易莎與橘焱胡同虧損主因在本業費用率，不在業外。</div>
+</details>
+
+<details><summary>EPS 與股利歷史</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>2023</th><th>2024</th><th>2025</th><th>2026前三季</th><th class="hideM">常態EPS*</th><th>2026發放股利</th></tr></thead><tbody id="epsBody"></tbody></table></div>
+<div>*常態EPS為跨景氣推估（疫後復甦高點不全額資本化）：王品不用2023年17.68元高點；揚秦歷年EPS為股票股利稀釋前口徑，常態EPS以現行股本計；築間與橘焱胡同連年虧損，常態EPS以損益兩平0元計、配發率0；路易莎常態EPS 3.0元已假設獲利自上半年低點回升；亞洲藏壽司配發率低（約45%）使股利錨保守；漢來美食不用2026年高成長全額資本化。股利為2026年發放之現金股利；八方雲集為半年度配息合計12.45元，路易莎為半年度合計2.0元，揚秦另配股票股利2.46元；美食-KY、築間、橘焱胡同2026年未配息。興櫃3家2026年EPS為上半年數。</div>
+</details>
+
+<details><summary>槓桿風險與淨現金流扣分（含租賃負債與預收合約負債判讀）</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>負債比</th><th>扣分</th><th>現金流線索</th><th class="hideM" style="text-align:left">扣分理由</th></tr></thead><tbody id="levBody"></tbody></table></div>
+<div>判讀原則：預收合約負債（王品餐券禮券33.71億、漢來美食9.39億）是客人先付的無息浮存金，履約成本低於面額，不算槓桿、反而是現金流優勢；租賃負債（以使用權資產規模與租賃本金償還衡量：王品50.17億、美食-KY 30.16億、亞洲藏壽司21.59億、漢來美食20.86億、路易莎12.60億、築間10.71億）是每月真金白銀的店租，FCF一律扣除租賃本金後計算。扣分依借款與租賃負債水準、利息保障、扣資本支出與租賃本金後FCF、以及流動性（興櫃與小型股成交量）綜合判斷（2026年前三季，興櫃上半年）。</div>
+</details>
+
+<details><summary>方法、來源與資料缺口</summary>
+<div>
+三把尺互相獨立、取中位數而非相加：歷史錨＝（常態EPS×五年本益比中位數［上限20倍］＋每股淨值×五年P/B中位數）÷2，倍數中位數以2022–2026年逐日本益比／股價淨值比計算（本益比僅取0–60倍區間，虧損期排除；築間2025年4月才上櫃、倍數樣本僅約一年半，全家餐飲2024年11月上櫃；興櫃3家無逐日倍數資料，本益比與P/B中位數為推估）；股利錨＝常態EPS×常態配發率÷要求殖利率，並以FCF方向交叉驗證；全貌錨＝調整淨值×倍數，調整含現金品質、品牌價值與虧損資產折價推估（美食-KY 68元、漢來美食66元、八方雲集65元、王品62元、豆府58元、瓦城55元、乾杯48元、全家餐飲46元、亞洲藏壽司42元、揚秦30元、路易莎28元、橘焱胡同10元、築間9元，皆為推估）。<br>
+主要來源：證交所與櫃買中心2026-12-31收盤／本益比／股價淨值比官方檔、FinMind歷年EPS／股利／逐日倍數／財務報表彙整、各公司法說與財報新聞彙整（王品、瓦城、美食-KY、豆府、八方雲集、漢來美食、亞洲藏壽司、揚秦、全家餐飲、築間、路易莎、橘焱胡同）。查閱日2027-01-02。<br>
+未取得查證值：興櫃3家2026年第三季財報（僅半年報，淨值為第二季底；橘焱胡同2026年秋現金增資後股本與淨值未反映）、各家租賃負債逐項餘額（以使用權資產與租賃本金償還推估）、全家餐飲12/31實際成交價（成交極小，89.4元為參考價）。以上均以推估標明或明說未查得，財報季大更新時補齊。<br>
+EPS因基本／稀釋、股票股利還原與股本變動，各來源有差異：揚秦前三季EPS新聞彙整4.33元、逐季加總4.65元（股票股利稀釋前後口徑），本頁採4.33元；築間前三季EPS新聞彙整−4.87元、逐季加總−4.94元，採−4.87元；八方雲集前三季EPS官方彙整10.00元、逐季加總10.33元，採10.00元。
+</div>
+</details>
+
+<div class="sub" style="margin-top:18px">免責聲明：本報告為估值比較參考，區間與評分是依上述假設的推估，不是目標價或買賣建議。連鎖餐飲受景氣、食材與人力成本、租金、匯率及食安事件影響大，常態EPS假設可能與實際差異甚大；乾杯、路易莎、橘焱胡同為興櫃股票，流動性與資訊揭露與上市櫃不同，小型股成交量低、價格波動大。投資前請以公開資訊觀測站原始財報複核。</div>
+</div>
+<script>
+var DATA=[
+{code:"2727",name:"王品",group:"大型連鎖",price:230,bvps:54.45,pb:4.22,eps26:14.32,epsHist:[17.68,15.66,16.01],div:16.12,normEps:16.0,payout:0.90,peMed:14.6,pbrMed:4.60,adjBv:62,debt:73.5,deduct:4,quality:88,yAdj:-0.8,ocf:"FCF約+11.9億（前三季，扣租賃本金10.87億後）",op:"15.10億",nonOp:"−0.20億",split:"營收195.25億年增12.7%、台灣同店成長5.3%、大陸營收年增22.1%但部門利益率下滑；營業利益率7.7%，第三季降至7.1%，業外占比極小、獲利全是本業",levReason:"負債比73.5%主因租賃（使用權資產50.17億）與預收餐券禮券33.71億浮存金，借款僅公司債6.79億、現金25.0億，FCF為正，扣4分",note:"餐飲龍頭、品質前段：前三季EPS 14.32元、連四年賺逾一股本、配息16.12元，台灣371家加大陸107家店。股價230元僅折價5%、常態殖利率6.3%，市場已給品質定價；營業利益率逐季下滑與大陸客單價走弱是折扣來源。好公司、合理價，等回檔或同店成長再加速。"},
+{code:"2729",name:"瓦城",group:"大型連鎖",price:121.5,bvps:52.17,pb:2.33,eps26:4.00,epsHist:[13.54,12.13,7.16],div:6.93,normEps:7.0,payout:0.85,peMed:23.2,pbrMed:3.05,adjBv:55,debt:65.4,deduct:10,quality:58,yAdj:0.3,ocf:"FCF約+0.3億（前三季，扣租賃本金2.79億後）",op:"2.74億",nonOp:"−0.35億",split:"營收49.05億年增6.2%，但原料、租金、人力三大成本增速全超過營收，毛利率跌破五成至49.7%、營業利益率由7.6%降至5.6%，赴美展店初期虧損近1億，第三季EPS僅0.53元",levReason:"短期借款15.49億、現金僅2.71億，全球研發中心與美國布局資本支出使FCF近乎歸零，扣10分",note:"獲利腰斬再腰斬：EPS從13.54元降到前三季4.00元，股價121.5元仍溢價18%、本益比29倍，11月起五大品牌調漲3.6%止血。常態EPS 7.0元已假設獲利回升，仍量出偏貴；先等毛利率與美國店損益止跌，再談便宜。庫藏股買回2%是支撐，不是反轉證據。"},
+{code:"2723",name:"美食-KY",group:"大型連鎖",price:60.8,bvps:60.84,pb:1.00,eps26:4.30,epsHist:[4.20,3.28,-2.47],div:0,normEps:4.5,payout:0.65,peMed:23.8,pbrMed:1.49,adjBv:68,debt:38.6,deduct:8,quality:62,yAdj:0.3,ocf:"FCF約−4.2億（前三季，扣租賃本金7.04億後）",op:"10.24億",nonOp:"+0.82億",split:"85度C營收124.81億、前11月累計年減8.1%（中國關店拖累），毛利率61.1%、營業利益10.24億；2025年第三季中國關店減損逾10億後，美國逾100家店成最大市場、中國由441家砍至約260家",levReason:"負債比38.6%、現金24.68億不差，但美國展店資本支出13.71億使FCF為負、2026年未配息，扣8分",note:"重整中的折價股：P/B 1.00、股價60.8元折價11%，前三季EPS 4.30元顯示本業已止血，美國與台灣合計營收占比升至約四分之三。關鍵在中國止虧與美國單店獲利能否把常態EPS推回5元以上、以及何時恢復配息；在此之前股利錨僅50元，便宜但要驗證。"},
+{code:"2752",name:"豆府",group:"大型連鎖",price:171,bvps:50.50,pb:3.39,eps26:12.21,epsHist:[14.78,15.66,15.04],div:13.5,normEps:15.0,payout:0.88,peMed:17.2,pbrMed:5.04,adjBv:58,debt:42.5,deduct:2,quality:86,yAdj:-0.8,ocf:"FCF約+3.5億（前三季，扣租賃本金1.58億後）",op:"3.99億",nonOp:"+0.13億",split:"營收32.99億年增9.8%、毛利率52.1%，前三季EPS 12.21元創同期新高、提前達成連五年賺逾一股本；第三季營收創新高但淨利年減5.4%，展店成本開始墊高",levReason:"負債比42.5%、借款僅1.66億、FCF為正，資產輕、租賃規模小（使用權資產3.93億），扣2分",note:"全組評分最高：股價171元折價33%、本益比10.7倍、常態殖利率7.7%，獲利穩定度是餐飲組最佳，市場卻給了上櫃與流動性折價（12/31成交9張）。缺點是成交量極小、第三季獲利增速轉負。便宜且可控，部位大小受流動性限制。"},
+{code:"2753",name:"八方雲集",group:"大型連鎖",price:170.5,bvps:52.32,pb:3.26,eps26:10.00,epsHist:[8.35,9.05,12.85],div:12.45,normEps:12.5,payout:0.90,peMed:18.1,pbrMed:3.43,adjBv:65,debt:50.4,deduct:4,quality:84,yAdj:-0.6,ocf:"FCF約+6.0億（前三季，扣租賃本金3.95億後）",op:"8.37億",nonOp:"−0.10億",split:"營收70.04億年增8.0%、營業利益率11.9%，台灣雙品牌1,321家加美國17家、香港71家；非控制權益虧損0.50億，海外子公司仍在投入期",levReason:"負債比50.4%含租賃與公司債9.57億，現金13.06億、FCF為正，扣4分",note:"平價餐飲的規模經濟範本：前三季EPS 10元、營收獲利同創同期新高，半年度配息合計12.45元，股價170.5元折價16%、常態殖利率6.6%。美國展店與德州中央工廠是成長選擇權，香港與原物料成本是拖累。便宜程度中等、品質紮實。"},
+{code:"1268",name:"漢來美食",group:"大型連鎖",price:174,bvps:59.64,pb:2.92,eps26:11.20,epsHist:[7.62,10.05,10.12],div:8.0,normEps:12.5,payout:0.75,peMed:16.6,pbrMed:2.99,adjBv:66,debt:67.4,deduct:5,quality:86,yAdj:-0.5,ocf:"FCF約+0.1億（前三季，扣租賃本金1.90億後）",op:"5.53億",nonOp:"+0.25億",split:"營收54.65億年增18.4%、營業利益率10.1%，島語展店拉高客單價，前三季EPS 11.20元已超越去年全年；業外0.25億含金融資產評價，占比小，獲利以本業為主",levReason:"負債比67.4%含租賃（使用權資產20.86億）與預收餐券合約負債9.39億浮存金，現金8.55億；展店資本支出6.24億使FCF近乎歸零，扣5分",note:"拚客單價的成長股：島語第5店進駐大巨蛋，前三季營收獲利雙創高，股價174元折價7%、常態殖利率5.4%。配發率刻意降至約八成留盈餘展店，股利錨因此保守；折價買的是高端自助餐的定價權，風險在百貨商場租金與人力成本。12/31成交僅6張，流動性偏低。"},
+{code:"2754",name:"亞洲藏壽司",group:"中小型連鎖",price:51.9,bvps:39.97,pb:1.30,eps26:3.61,epsHist:[4.54,2.32,2.36],div:1.0,normEps:4.0,payout:0.45,peMed:28.7,pbrMed:2.70,adjBv:42,debt:63.2,deduct:6,quality:68,yAdj:0.3,ocf:"FCF約+2.2億（前三季，扣租賃本金2.37億後）",op:"2.61億",nonOp:"−0.52億",split:"營收45.73億年增5.7%創同期新高、營業利益率5.7%，全台65家店、2027年泰國首店開幕；業外−0.52億以利息與上海子公司虧損為主，第三季EPS年減逾兩成",levReason:"負債比63.2%主因租賃（使用權資產21.59億，百貨與街邊店長租），借款僅短期1.0億、現金6.93億、FCF為正，扣6分",note:"獲利回升但配息保守：前三季EPS 3.61元年增九成，股價51.9元本益比約13倍不貴，但配息僅1.0元、常態殖利率3.5%，股利錨只有31元，整體溢價24%。市場買的是展店與泰國新市場，價值判讀上要等配發率或EPS再上一階。12/31成交8張。"},
+{code:"2755",name:"揚秦",group:"中小型連鎖",price:82.4,bvps:25.72,pb:3.20,eps26:4.33,epsHist:[4.76,5.84,7.02],div:3.45,normEps:6.0,payout:0.65,peMed:19.9,pbrMed:3.95,adjBv:30,debt:51.7,deduct:3,quality:82,yAdj:-0.3,ocf:"FCF約+1.8億（前三季，扣租賃本金0.58億後）",op:"2.50億",nonOp:"+0.02億",split:"營收26.32億年增18.7%、營業利益率9.5%，麥味登1,059家占營收84%、涮金鍋年增57%，加盟模式使業外占比近乎零，獲利全是本業與加盟金",levReason:"負債比51.7%、現金7.06億、借款極低，加盟輕資產使租賃規模小（使用權資產5.63億），FCF為正，扣3分",note:"加盟模式的優等生：前三季EPS 4.33元（股票股利稀釋後）創高、營收獲利雙位數成長，2026年配現金3.45元加股票2.46元。股價82.4元溢價10%、P/B 3.20倍，品質好但市場已定價成長；等回檔或店數成長兌現再加碼。12/31成交18張。"},
+{code:"7708",name:"全家餐飲",group:"中小型連鎖",price:89.4,bvps:41.58,pb:2.15,eps26:6.35,epsHist:[4.31,5.38,6.46],div:5.5,normEps:7.5,payout:0.80,peMed:15.9,pbrMed:2.49,adjBv:46,debt:45.0,deduct:3,quality:84,yAdj:-0.3,ocf:"FCF約+1.5億（前三季，扣租賃本金1.17億後）",op:"2.05億",nonOp:"−0.03億",split:"營收22.49億年增11.6%、營業利益率9.1%創同期高，大戶屋55家占營收77.6%、IKIGAI燒肉升至13%，12月推出第四品牌豊島拉麵；業外占比近乎零",levReason:"負債比45.0%為中小型組最低，現金5.78億、幾乎無借款，租賃規模小（使用權資產3.84億），FCF為正，扣3分",note:"新進名單評分最高：股價89.4元折價20%、常態殖利率6.7%、前三季EPS 6.35元逼近去年全年，全家便利商店母集團背書、百貨商場展店管線清楚。最大缺點是流動性——12/31成交極小、89.4元為參考價，進出都要有耐心。"},
+{code:"7723",name:"築間",group:"中小型連鎖",price:18.45,bvps:11.32,pb:1.63,eps26:-4.87,epsHist:[8.61,4.06,-6.69],div:0,normEps:0.0,payout:0.0,peMed:18.3,pbrMed:1.56,adjBv:9,debt:82.6,deduct:16,quality:30,yAdj:0.7,ocf:"FCF約−2.9億（前三季，扣租賃本金2.44億後）",op:"−1.83億",nonOp:"−1.20億",split:"營收30.48億年減18.8%、營業虧損1.83億，業外−1.20億含關店與海外子公司清算損失；連六季虧損，香港、日本市場相繼退出，酸菜魚等副牌大縮編",levReason:"負債比82.6%、現金僅0.80億，租賃本金前三季2.44億加借款償還，FCF為負且兩度庫藏股耗用現金，扣16分",note:"全組墊底：2025年4月以45元上櫃後股價腰斬再腰斬，12/31收18.45元單日漲9.8%、成交975張屬跌深反彈。常態EPS以損益兩平計、股利錨為零，溢價逾一倍。先看單季虧損收斂與現金止血，再談便宜；在此之前是轉機投機、不是價值投資。"},
+{code:"1269",name:"乾杯",group:"興櫃",price:55.2,bvps:44.50,pb:1.24,eps26:0.42,epsHist:[3.61,0.84,4.20],div:4.0,normEps:2.5,payout:0.80,peMed:18.0,pbrMed:1.90,adjBv:48,debt:62.2,deduct:10,quality:45,yAdj:0.7,ocf:"FCF約+1.2億（上半年，扣租賃本金1.23億後）",op:"0.91億（上半年）",nonOp:"−0.61億（上半年）",split:"興櫃僅半年報：上半年營收23.70億、營業利益0.91億、業外−0.61億，EPS 0.42元；前11月營收43.56億年增4.0%，但10–11月連續年減，燒肉業態受牛肉成本與消費降級夾擊",levReason:"興櫃流動性差（12/31成交6張）、資訊揭露僅半年報，負債比62.2%、現金5.98億，扣10分",note:"興櫃股判讀先天打折：2025年EPS 4.20元、配息4.0元看似殖利率7.2%，但2026上半年EPS僅0.42元，股價55.2元溢價15%。常態EPS 2.5元已是中段假設。等半年報確認獲利回升、或轉上櫃改善流動性之前，屬觀察名單。"},
+{code:"2758",name:"路易莎",group:"興櫃",price:47.0,bvps:27.24,pb:1.73,eps26:0.33,epsHist:[4.74,4.64,2.29],div:2.0,normEps:3.0,payout:0.80,peMed:18.0,pbrMed:2.20,adjBv:28,debt:85.7,deduct:14,quality:48,yAdj:0.7,ocf:"FCF約−2.4億（上半年，扣租賃本金1.58億後）",op:"0.34億（上半年）",nonOp:"−0.25億（上半年）",split:"興櫃僅半年報：上半年營收15.71億年增15.1%、毛利率44.3%守住，但多品牌展店費用與利息吃掉獲利，營業利益率僅2.2%、EPS 0.33元；前11月營收28.81億，成長減速",levReason:"負債比85.7%全組最高，借款14.27億（長借10.93億加短借2.01億）、使用權資產12.60億，FCF為負、興櫃流動性差（12/31成交0.2張），扣14分",note:"店數約560家、自有烘豆與食品工廠是真資產，但2024年撤回上櫃申請後靠借款多品牌擴張，EPS從4.64元降到上半年0.33元，股價47元溢價21%。常態EPS 3.0元已假設獲利回升。等上櫃進度與費用率止升，再重新判讀。"},
+{code:"2761",name:"橘焱胡同",group:"興櫃",price:9.09,bvps:21.57,pb:0.42,eps26:-2.05,epsHist:[1.20,0.66,-1.41],div:0,normEps:0.0,payout:0.0,peMed:18.0,pbrMed:0.80,adjBv:10,debt:64.8,deduct:16,quality:32,yAdj:0.7,ocf:"FCF約−0.5億（上半年，扣租賃本金0.48億後）",op:"−0.38億（上半年）",nonOp:"−0.04億（上半年）",split:"興櫃僅半年報：上半年營收7.41億年增約一成創同期高，但營業虧損0.38億、EPS −2.05元，連鎖品牌事業群占比破五成仍未止虧；2026年秋辦理現金增資400萬股、每股12元",levReason:"負債比64.8%、借款3.16億、現金2.12億，FCF為負、2026年未配息，興櫃流動性差（12/31成交3張），扣16分",note:"資產折價是真的、虧損也是真的：P/B 0.42、股價9.09元跌破面額，淨值21.57元（上半年底，現金增資後股本擴大）。常態EPS以損益兩平計、股利錨為零，評分31分全靠資產折價。買的是胡同燒肉品牌與轉機，部位要能承受繼續虧損與增資稀釋。"}
+];
+var COLORS={"大型連鎖":"#0a7d4f","中小型連鎖":"#1d5fd1","興櫃":"#7c3aed"};
+function anchors(d,yieldPct,mult){
+  var y=(yieldPct+d.yAdj)/100;
+  var hist=(d.normEps*Math.min(d.peMed,20)+d.bvps*d.pbrMed)/2, div=d.normEps*d.payout/y, full=d.adjBv*mult;
+  var sorted=[hist,div,full].slice().sort(function(a,b){return a-b});
+  return {hist:hist,div:div,full:full,mid:sorted[1],lo:sorted[0],hi:sorted[2]};
+}
+function score(d,a){var prem=(d.price/a.mid-1)*100;return Math.max(5,Math.min(92,Math.round(52-prem*0.9-d.deduct)));}
+function fmt(n){return n>=100?n.toFixed(0):n.toFixed(1)}
+function render(){
+  var y=parseFloat(document.getElementById("yieldSlider").value);
+  var m=parseFloat(document.getElementById("multSlider").value);
+  document.getElementById("yieldVal").textContent=y.toFixed(1)+"%";
+  document.getElementById("multVal").textContent=m.toFixed(2)+"倍";
+  var rows=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,a:a,s:score(d,a)}}).sort(function(x,z){return z.s-x.s});
+  document.getElementById("rows").innerHTML=rows.map(function(r){
+    var d=r.d,a=r.a;
+    var lo=Math.min(a.lo,d.price)*0.92, hi=Math.max(a.hi,d.price)*1.08;
+    function pos(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%"}
+    var disc=(1-d.price/a.mid)*100;
+    var tag=disc>=10?'<span class="tag g">折價'+disc.toFixed(0)+'%</span>':disc<=-10?'<span class="tag b">溢價'+Math.abs(disc).toFixed(0)+'%</span>':'<span class="tag w">'+(disc>=0?"折價":"溢價")+Math.abs(disc).toFixed(0)+'%</span>';
+    return '<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'・'+d.group+'<br>評分 <b style="font-size:17px">'+r.s+'</b>（扣'+d.deduct+'）</div></div>'
+    +'<div><div class="rhead"><span class="rprice">'+fmt(d.price)+'元</span>'+tag+'<span class="tag">P/B '+d.pb.toFixed(2)+'</span><span class="tag">淨值 '+fmt(d.bvps)+'</span><span class="tag">常態EPS '+d.normEps.toFixed(2)+'</span><span class="tag">常態殖利率 '+(d.normEps*d.payout/d.price*100).toFixed(1)+'%</span></div>'
+    +'<div class="track"><div class="band" style="left:'+pos(a.lo)+';width:calc('+pos(a.hi)+' - '+pos(a.lo)+')"></div>'
+    +'<div class="anchor" style="left:'+pos(a.hist)+';background:#1d5fd1"><span style="color:#1d5fd1">歷'+fmt(a.hist)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.div)+';background:#0a7d4f"><span style="color:#0a7d4f">股'+fmt(a.div)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.full)+';background:#7c3aed"><span style="color:#7c3aed">全'+fmt(a.full)+'</span></div>'
+    +'<div class="cur" style="left:'+pos(d.price)+'"></div></div>'
+    +'<div class="sbar"><div class="sfill" style="width:'+r.s+'%"></div><div class="smid"></div></div>'
+    +'</div></div>';
+  }).join("");
+  renderChart(y,m);
+}
+function renderChart(y,m){
+  var W=720,H=400,padL=44,padR=16,padT=18,padB=40;
+  var pts=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,disc:(1-d.price/a.mid)*100}});
+  var xMin=-35,xMax=45,yMin=25,yMax=95;
+  function X(v){return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR)}
+  function Y(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="位置圖">';
+  s+='<rect x="'+X(10)+'" y="'+padT+'" width="'+(X(xMax)-X(10))+'" height="'+(Y(60)-padT)+'" fill="var(--good)" opacity="0.55"/>';
+  [-20,0,20,40].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+padT+'" x2="'+X(v)+'" y2="'+(H-padB)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-padB+18)+'" font-size="12" fill="var(--mut)" text-anchor="middle">'+(v>0?"折價"+v+"%":v<0?"溢價"+(-v)+"%":"中點")+'</text>'});
+  [40,60,80].forEach(function(v){s+='<line x1="'+padL+'" y1="'+Y(v)+'" x2="'+(W-padR)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">'+v+'</text>'});
+  s+='<text x="'+(W-padR)+'" y="'+(padT+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">品質分</text>';
+  var offsets={"王品":[-8,-8],"瓦城":[8,4],"美食-KY":[8,-6],"豆府":[8,-8],"乾杯":[8,4],"八方雲集":[8,-8],"漢來美食":[8,-8],"亞洲藏壽司":[8,12],"揚秦":[-8,4],"全家餐飲":[8,-8],"築間":[8,4],"路易莎":[8,4],"橘焱胡同":[8,-6]};
+  pts.forEach(function(p){
+    var cx=X(Math.max(xMin,Math.min(xMax,p.disc))), cy=Y(p.d.quality);
+    var o=offsets[p.d.name]||[8,4];
+    s+='<a href="#card-'+p.d.code+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+COLORS[p.d.group]+'" stroke="var(--card)" stroke-width="2"><title>'+p.d.name+'</title></circle>'
+      +'<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="'+(o[0]<0?"end":"start")+'">'+p.d.name+'</text></a>';
+  });
+  s+='</svg>';
+  document.getElementById("chart").innerHTML=s;
+}
+function renderStatic(){
+  var groups=["大型連鎖","中小型連鎖","興櫃"];
+  var gtitle={"大型連鎖":"大型連鎖（成本三座山下，龍頭與腰斬者並存）","中小型連鎖":"中小型連鎖（加盟與日常食模式 vs 展店失速）","興櫃":"興櫃（僅半年報，流動性與揭露打折）"};
+  document.getElementById("cards").innerHTML=groups.map(function(g){
+    var items=DATA.filter(function(d){return d.group===g});
+    return '<h3>'+gtitle[g]+'</h3><div class="grid">'
+    +items.map(function(d){
+      return '<div class="card stock" id="card-'+d.code+'"><h3>'+d.name+' <span class="sub">'+d.code+'</span></h3>'
+      +'<div class="nums"><div><b>'+fmt(d.price)+'元</b><span>12/31收盤</span></div><div><b>'+fmt(d.bvps)+'</b><span>每股淨值（'+(["1269","2758","2761"].indexOf(d.code)>=0?"Q2":"Q3")+'）</span></div><div><b>'+d.pb.toFixed(2)+'倍</b><span>P/B</span></div>'
+      +'<div><b>'+d.eps26.toFixed(2)+'</b><span>'+(["1269","2758","2761"].indexOf(d.code)>=0?"2026上半年EPS":"2026前三季EPS")+'</span></div><div><b>'+d.normEps.toFixed(2)+'</b><span>常態EPS（推估）</span></div><div><b>'+d.debt.toFixed(1)+'%</b><span>負債比</span></div></div>'
+      +'<p>'+d.note+'</p></div>';
+    }).join("")+'</div>';
+  }).join("");
+  document.getElementById("splitBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.op+'</td><td>'+d.nonOp+'</td><td style="text-align:left;white-space:normal">'+d.split+'</td></tr>';
+  }).join("");
+  document.getElementById("epsBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td>'+d.epsHist.map(function(e){return '<td>'+e.toFixed(2)+'</td>'}).join("")
+      +'<td><b>'+d.eps26.toFixed(2)+'</b></td><td class="hideM">'+d.normEps.toFixed(2)+'</td><td>'+d.div.toFixed(2)+'</td></tr>';
+  }).join("");
+  document.getElementById("levBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.debt.toFixed(1)+'%</td><td>−'+d.deduct+'</td><td style="white-space:normal">'+d.ocf+'</td><td style="text-align:left;white-space:normal" class="hideM">'+d.levReason+'</td></tr>';
+  }).join("");
+}
+document.getElementById("yieldSlider").addEventListener("input",render);
+document.getElementById("multSlider").addEventListener("input",render);
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  this.textContent=dark?"淺色":"深色";
+});
+renderStatic();render();
+</script>
+</body></html>

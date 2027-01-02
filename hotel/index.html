@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="飯店旅行社報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>台灣飯店與旅行社業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#43586a;--line:#cfdce6;--navy:#0d3b5c;--blue:#1d5fd1;--chip:#e8eef3;--good:#dff0e5;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e9f0f6;--mut:#a9bccd;--line:#2b3c4c;--navy:#8fc3e5;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 52px}h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.65}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}.sliders label{font-weight:800;font-size:16px;display:block;margin-top:8px}.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}.sliders .val{color:var(--navy);font-weight:800;font-size:17px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:15.5px}.rmeta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip)}.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.track{position:relative;height:54px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.75}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}.anchor span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative;margin-top:8px}.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:#b45309}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums div{background:var(--chip);border-radius:9px;padding:8px}.nums b{display:block;font-size:15.5px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.7;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+.twrap{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}details div{font-size:14px;line-height:1.8;padding-bottom:12px}
+@media(max-width:760px){.verdict,.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}h1{font-size:23px}.hideM{display:none}}
+</style></head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div><div class="wrap">
+<div class="top"><div>
+<h1>台灣飯店與旅行社業比較報告</h1>
+<div class="sub">飯店住宿7家（晶華、寒舍、雲品、六福、國賓、老爺知本、亞都）＋旅行社6家（雄獅、鳳凰、山富、五福、易飛網、燦星旅），共13家。基準：2026年前三季財報、2026-12-31收盤價。代號已核對：晶華2707、寒舍2739、雲品2748、六福2705、國賓2704、老爺知本5704（上櫃）、亞都5703（上櫃）、雄獅2731、鳳凰5706（上櫃）、山富2743、五福2745、易飛網2734、燦星旅2719；東南旅行社未上市櫃，未能列入，13家以亞都遞補。2026年主軸：出境旅遊續熱但毛利率被成本與競爭侵蝕（雄獅營收新高、獲利年減22%），國旅飯店受出國分流、住房率與房價承壓，個股分化靠資產負債表——預收團費與餐券是無息浮存金、承租物業租賃負債是真槓桿，兩者不可混為一談。</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<h2>結論先行</h2>
+<div class="verdict">
+<div class="vbox g"><b>相對便宜、槓桿可控</b><p><b>五福</b>75分（折價32%、常態殖利率9.0%）、<b>山富</b>69分（折價27%、現金近市值半）、<b>晶華</b>64分（折價17%、飯店品質天花板）、<b>雄獅</b>60分（折價12%、現金66.66億）、<b>鳳凰</b>60分（折價18%、配息4.54元）。</p></div>
+<div class="vbox w"><b>合理價或便宜但風險高</b><p><b>雲品</b>54分（資產乾淨、EPS下滑中）、<b>寒舍</b>51分（折價15%但負債比85%、租賃龐大）、<b>國賓</b>39分（資產控股、本業虧損）、<b>易飛網</b>34分（EPS近乎零）。</p></div>
+<div class="vbox b"><b>溢價或虧損墊底</b><p><b>六福</b>20分（資產折價、本業不賺錢）、<b>亞都</b>20分（小型單店、流動性極低）、<b>老爺知本</b>19分（改裝停業、溢價24%）、<b>燦星旅</b>12分墊底（溢價35%）。</p></div>
+</div>
+
+<h2>位置圖（越右上越好）</h2>
+<div class="card">
+<div class="legend">
+<span><span class="dot" style="background:#0a7d4f"></span>飯店住宿</span>
+<span><span class="dot" style="background:#1d5fd1"></span>旅行社</span>
+<span>橫軸：現價對三錨中點的折價／溢價；縱軸：獲利品質分。點圖上的點跳到該公司卡片。</span>
+</div>
+<div id="chart"></div>
+</div>
+
+<div class="sliders">
+<label for="yieldSlider">要求殖利率 <span class="val" id="yieldVal">5.5%</span></label>
+<input type="range" id="yieldSlider" min="4.0" max="7.5" step="0.1" value="5.5" aria-label="要求殖利率">
+<div class="sub">股利錨＝常態EPS×常態配發率÷要求殖利率。觀光景氣敏感，基準5.5%；個股依品質微調：晶華 −0.8個百分點，雄獅 −0.5，五福 −0.3，寒舍、國賓、山富 ＋0.3，六福、老爺知本、亞都、易飛網、燦星旅 ＋0.7。六福、亞都、易飛網、燦星旅近年未配息，配發率為恢復配息假設（0.4–0.5），股利錨屬推估。</div>
+<label for="multSlider">全貌淨值倍數 <span class="val" id="multVal">1.00倍</span></label>
+<input type="range" id="multSlider" min="0.7" max="1.5" step="0.05" value="1" aria-label="全貌淨值倍數">
+<div class="sub">全貌錨＝調整淨值×倍數。調整淨值以帳面淨值加品牌、自有物業與金融資產價值、承租模式與虧損資產折價推估（國賓95元、晶華60元、雄獅58元、五福36元、雲品34元、六福30元、山富30元、鳳凰26元、寒舍22元、老爺知本17元、燦星旅14元、易飛網12元、亞都10.5元），明細見下方展開區，屬推估值。</div>
+</div>
+
+<h2>三錨區間與評分（依評分排序）</h2>
+<div class="card">
+<div class="legend"><span><span class="dot" style="background:#1d5fd1"></span>歷＝歷史錨（常態EPS×五年本益比中位與淨值×五年P/B中位取平均，本益比上限20倍）</span><span><span class="dot" style="background:#0a7d4f"></span>股＝股利錨</span><span><span class="dot" style="background:#7c3aed"></span>全＝全貌錨</span><span>◆＝現價；框＝三錨區間，中點取三錨中位數。評分＝52−溢價%×0.9−槓桿扣分。</span></div>
+<div id="rows"></div>
+</div>
+
+<h2>逐家卡片</h2>
+<div id="cards"></div>
+
+<details><summary>本業／業外拆解（2026年前三季，逐家對稱口徑）</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>營業利益</th><th>業外淨額</th><th style="text-align:left">拆解重點</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+<div>本業純度最高的是五福、雲品、山富、燦星旅（業外近乎零）；業外主導獲利的是國賓（業外8.70億、本業虧損）與鳳凰（業外大於本業）；晶華業外含一次性處分利益2.62億，扣除後本業仍成長16%。旅行社組共同課題是毛利率：雄獅15.0%（去年16.8%）、山富與鳳凰同受票價房價成本與同業競爭夾擊，營收成長不等於獲利成長。</div>
+</details>
+
+<details><summary>EPS 與股利歷史</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>2023</th><th>2024</th><th>2025</th><th>2026前三季</th><th class="hideM">常態EPS*</th><th>2026發放股利</th></tr></thead><tbody id="epsBody"></tbody></table></div>
+<div>*常態EPS為跨景氣推估（疫後出境高點不全額資本化）：雄獅不用2025年17.49元高點、山富不用2023年9.66元；晶華扣除一次性處分利益；國賓常態EPS以金融資產收益中樞計、本業虧損另行扣分；老爺知本以改裝後住房率與房價目標推估並計入現增稀釋；六福、易飛網常態EPS僅0.3元。股利為2026年發放之現金股利；六福、老爺知本、亞都、易飛網、燦星旅2026年未配息。EPS為逐季加總，與公司公告累計數可能有尾差（老爺知本公告前三季EPS −1.01元，逐季加總−0.95元，本頁採公告數）。</div>
+</details>
+
+<details><summary>槓桿風險與淨現金流扣分（含租賃負債與預收合約負債判讀）</summary>
+<div class="twrap"><table><thead><tr><th>公司</th><th>負債比</th><th>扣分</th><th>現金流線索</th><th class="hideM" style="text-align:left">扣分理由</th></tr></thead><tbody id="levBody"></tbody></table></div>
+<div>判讀原則：預收合約負債（雄獅40.41億團費、國賓30.18億、山富8.96億、五福7.73億、鳳凰6.34億、晶華5.91億）是客人先付的無息浮存金，履約成本低於面額，不算槓桿、反而是現金流優勢；使用權資產背後的租賃負債（寒舍71.69億、晶華29.74億、六福28.17億、國賓25.98億）是每月真金白銀的租金，承租經營的飯店槓桿要看這一項，不能只看負債比。扣分依借款與租賃水準、現金覆蓋、營業現金流與流動性綜合判斷（2026年前三季）。</div>
+</details>
+
+<details><summary>方法、來源與資料缺口</summary>
+<div>
+三把尺互相獨立、取中位數而非相加：歷史錨＝（常態EPS×五年本益比中位數［上限20倍］＋每股淨值×五年P/B中位數）÷2，倍數中位數以2022–2026年逐日本益比／股價淨值比計算（本益比僅取0–60倍區間，虧損期排除）；股利錨＝常態EPS×常態配發率÷要求殖利率，並以現金流方向交叉驗證；全貌錨＝調整淨值×倍數，調整含品牌、自有物業、金融資產與承租折價推估（國賓95元、晶華60元、雄獅58元、五福36元、雲品34元、六福30元、山富30元、鳳凰26元、寒舍22元、老爺知本17元、燦星旅14元、易飛網12元、亞都10.5元，皆為推估）。<br>
+主要來源：FinMind歷年EPS／股利／逐日倍數／財務報表彙整（2026-12-31收盤價、2026年第三季資產負債表）、各公司財報與法說新聞彙整（晶華、雄獅、國賓、老爺知本）。查閱日2027-01-02。<br>
+未取得查證值：各家租賃負債逐項餘額（以使用權資產規模推估）、亞都12/31實際成交價（成交僅100股，13.1元為參考價）、雲品存貨11.63億明細、國賓預收合約負債30.18億明細。以上均以推估標明或明說未查得，財報季大更新時補齊。
+</div>
+</details>
+
+<div class="sub" style="margin-top:18px">免責聲明：本報告為估值比較參考，區間與評分是依上述假設的推估，不是目標價或買賣建議。飯店與旅行社受景氣、油價、匯率、兩岸與國際觀光政策、天災與疫情影響大，常態EPS假設可能與實際差異甚大；小型股成交量低、價格波動大。投資前請以公開資訊觀測站原始財報複核。</div>
+</div>
+<script>
+var DATA=[{"code": "2707", "name": "晶華", "group": "飯店住宿", "price": 164.5, "bvps": 33.08, "pb": 4.97, "eps26": 11.1, "epsHist": [11.12, 10.57, 11.42], "div": 10.75, "normEps": 11.0, "payout": 0.85, "peMed": 18.2, "pbrMed": 6.48, "adjBv": 60, "debt": 55.1, "deduct": 4, "quality": 90, "yAdj": -0.8, "ocf": "營業現金流+18.44億（前三季）", "op": "13.82億", "nonOp": "+4.11億", "split": "營收53.02億年增5.94%、營業利益13.82億年增13.77%雙創同期新高；業外含出售麗晶國際13%股權予IHG一次性利益2.62億，扣除後稅後淨利11.73億仍年增16.4%，本業與業外同強", "levReason": "負債比55.1%，使用權資產29.74億（承租物業租賃負債）是真槓桿，但借款僅0.87億、營業現金流18.44億覆蓋租賃與資本支出有餘，預收合約負債5.91億為浮存金，扣4分", "note": "飯店組品質天花板：前三季EPS 11.10元（含一次性2.06元）、本業營業利益率26%，連四年賺逾一股本，配息10.75元。股價164.5元折價17%、常態殖利率5.7%，是全組少數「好公司又不貴」；全貌錨僅60元反映淨值被承租模式壓低，判讀應以股利與歷史錨為主。舊金山Mark Hopkins收購案（上限10億）是下一個資本配置考題。"}, {"code": "2739", "name": "寒舍", "group": "飯店住宿", "price": 30.55, "bvps": 17.82, "pb": 1.71, "eps26": 2.58, "epsHist": [4.53, 5.4, 2.36], "div": 2.58, "normEps": 2.6, "payout": 0.8, "peMed": 12.4, "pbrMed": 3.09, "adjBv": 22, "debt": 85.1, "deduct": 14, "quality": 58, "yAdj": 0.3, "ocf": "營業現金流+11.93億（前三季，含折舊9.24億）", "op": "3.41億", "nonOp": "−0.57億", "split": "營收38.34億、營業利益3.41億，第三季單季營業利益約0、EPS −0.15元轉虧；業外−0.57億主為租賃利息，獲利全靠本業但波動大，2024年EPS 5.40元含第二季一次性跳升", "levReason": "負債比85.1%全組最高，使用權資產71.69億——台北艾麗希爾頓、寒居等承租物業租賃負債龐大，淨值僅16.31億，槓桿是本業也是風險，扣14分", "note": "便宜但槓桿高：股價30.55元折價15%、常態殖利率6.8%、本益比7.8倍，帳面很便宜；但85%負債比與71.69億使用權資產意味著租金是每月真金白銀，第三季已單季虧損。艾美、艾麗品牌組合不差，判讀關鍵是租賃到期條件與住房率能否撐住租金，屬「便宜但風險高」。"}, {"code": "2748", "name": "雲品", "group": "飯店住宿", "price": 30.95, "bvps": 27.98, "pb": 1.11, "eps26": 1.23, "epsHist": [2.77, 3.13, 2.17], "div": 1.75, "normEps": 2.2, "payout": 0.8, "peMed": 20.5, "pbrMed": 2.25, "adjBv": 34, "debt": 36.9, "deduct": 6, "quality": 62, "yAdj": 0, "ocf": "營業現金流+0.80億（前三季，存貨與預付占用）", "op": "1.63億", "nonOp": "約0億", "split": "營收18.45億、營業利益1.63億、業外近乎零，獲利純本業；但前三季EPS 1.23元逐季下滑（0.94→0.20→0.09），日月潭雲品溫泉酒店與君品、頤品宴會業務同受國旅分流壓力", "levReason": "負債比36.9%、現金10.19億、長借5.0億，資產負債表乾淨；但營業現金流僅0.80億、存貨11.63億（預售與開發相關）占用資金，扣6分", "note": "資產乾淨、獲利下滑中：P/B 1.11、股價30.95元折價9%、常態殖利率5.7%，現金10.19億是底氣。問題在EPS從3.13元降到前三季1.23元，國旅客單與宴會需求走弱；常態EPS 2.2元已假設部分回升。等單季EPS止跌，這檔是飯店組裡槓桿最輕的便宜選項。"}, {"code": "2705", "name": "六福", "group": "飯店住宿", "price": 14.1, "bvps": 25.78, "pb": 0.55, "eps26": -0.5, "epsHist": [-0.51, 0.46, 0.87], "div": 0, "normEps": 0.3, "payout": 0.4, "peMed": 20.2, "pbrMed": 0.68, "adjBv": 30, "debt": 69.3, "deduct": 14, "quality": 38, "yAdj": 0.7, "ocf": "營業現金流+3.06億（前三季）", "op": "0.30億", "nonOp": "−1.26億", "split": "營收16.59億、營業利益僅0.30億，業外−1.26億（利息與轉投資）把本業微利吃光，前三季EPS −0.50元；2025年EPS 0.87元靠第四季業外+1.40億，本業長期在損益邊緣", "levReason": "負債比69.3%、長借16.74億、使用權資產28.17億（六福萬怡等承租），現金5.34億，近年未配息，扣14分", "note": "資產折價、本業不賺錢：P/B 0.55、淨值25.78元，關西六福莊與主題樂園土地是帳面價值來源；但本業營業利益率不到2%、業外年年拖累、未配息，股價14.1元對三錨中點仍溢價20%。買的是資產與轉機，不是現金流，判讀價值低。"}, {"code": "2704", "name": "國賓", "group": "飯店住宿", "price": 40.0, "bvps": 79.3, "pb": 0.5, "eps26": 1.95, "epsHist": [1.34, 2.77, 0.57], "div": 0.5, "normEps": 1.2, "payout": 0.4, "peMed": 16.4, "pbrMed": 0.71, "adjBv": 95, "debt": 21.9, "deduct": 8, "quality": 45, "yAdj": 0.3, "ocf": "營業現金流+1.53億（前三季）", "op": "−0.14億", "nonOp": "+8.70億", "split": "營收10.76億中餐飲占79%、客房僅17%（台北本館危老改建中）；營業利益−0.14億本業虧損，EPS 1.95元全靠業外8.70億，含金融資產評價利益3.26億與士林電機持股相關收益，獲利品質與飯店本業無關", "levReason": "負債比21.9%、現金44.44億、淨值290.96億，槓桿極低；但預收合約負債30.18億含改建相關預收、存貨20.52億為開發中資產，資金長期卡在改建與金融資產，扣8分", "note": "披著飯店外衣的資產控股：淨值79.30元、P/B 0.50，士林電機持股市值逾百億、台北國賓皇宮改建與高雄合建是資產故事；但本業虧損、配息僅0.5元、常態殖利率1.2%，股價40元對中點溢價5%。價值在資產釋放時點，不在經營，時間成本是最大折扣。"}, {"code": "5704", "name": "老爺知本", "group": "飯店住宿", "price": 21.0, "bvps": 15.9, "pb": 1.32, "eps26": -1.01, "epsHist": [2.97, 0.41, 0.39], "div": 0, "normEps": 1.2, "payout": 0.6, "peMed": 20.6, "pbrMed": 2.49, "adjBv": 17, "debt": 41.3, "deduct": 12, "quality": 42, "yAdj": 0.7, "ocf": "營業現金流−0.68億（前三季，停業改裝）", "op": "−0.56億", "nonOp": "−0.02億", "split": "2026年3至8月停業進行8.5億「三二計畫」改裝，9月1日復業；前三季營收僅1.31億年減38.5%、EPS −1.01元。改裝前2025年住房率54.4%、平均房價5,095元，2027年目標房價6,000元、損平住房率56–60%", "levReason": "現金增資4.4億加融資3.0億支應改裝，長借3.0億、負債比41.3%；改裝後每年新增折舊約5,500萬壓毛利率5–8個百分點，2024、2025年未配息，扣12分", "note": "改裝賭注進行式：股價21元對三錨中點溢價24%，市場已先付改裝成功價。知本溫泉獨占性與老爺品牌是真資產，但台東國旅受出國分流與陸客未開放雙壓，損平要住房率56–60%加房價6,000元同時達成。先看2027年住房率與房價數據，再談便宜。"}, {"code": "5703", "name": "亞都", "group": "飯店住宿", "price": 13.1, "bvps": 7.81, "pb": 1.67, "eps26": 0.37, "epsHist": [0.55, 0.19, 0.53], "div": 0, "normEps": 0.45, "payout": 0.5, "peMed": 37.0, "pbrMed": 2.76, "adjBv": 10.5, "debt": 42.4, "deduct": 10, "quality": 40, "yAdj": 0.7, "ocf": "營業現金流+0.43億（前三季）", "op": "0.30億", "nonOp": "+0.03億", "split": "營收3.54億、營業利益0.30億、業外近乎零，亞都麗緻單一飯店本業純粹但規模小，EPS在0.19–0.55元間波動，第三季單季虧損", "levReason": "負債比42.4%、短借1.0億、現金1.51億，槓桿不高；但12/31成交僅100股、流動性極低，近年未配息，扣10分", "note": "小型單店股：股價13.1元對三錨中點溢價25%、P/B 1.67，EPS不到0.5元又不配息，估值靠麗緻品牌與中山北路資產想像。成交量極小、進出成本高，判讀價值全組最低，列入僅為湊齊飯店組對照。"}, {"code": "2731", "name": "雄獅", "group": "旅行社", "price": 132.0, "bvps": 50.79, "pb": 2.6, "eps26": 10.34, "epsHist": [15.09, 9.8, 17.49], "div": 12.8, "normEps": 13.0, "payout": 0.75, "peMed": 9.3, "pbrMed": 3.56, "adjBv": 58, "debt": 61.5, "deduct": 3, "quality": 86, "yAdj": -0.5, "ocf": "營業現金流+14.40億（前三季）", "op": "10.30億", "nonOp": "+2.04億", "split": "營收246.6億年增10.1%創同期新高，但毛利率由16.8%降至15.0%、營業利益10.30億年減25.6%，業外+2.04億主為匯兌與利息；EPS 10.34元年減22%，營收新高、獲利次高，成本與競爭侵蝕利潤率", "levReason": "負債比61.5%主因預收合約負債40.41億（團費預收浮存金）與應付票款，現金66.66億占總資產51%、借款僅0.56億，槓桿判讀全組最健康，扣3分", "note": "旅行社龍頭、現金堡壘：股價132元折價12%、本益比9.1倍、常態殖利率7.4%，配息12.8元。2025年EPS 17.49元是疫後出境高點不全額資本化，常態EPS 13.0元仍量出便宜；風險在毛利率連降與油價匯率，不在資產負債表。"}, {"code": "5706", "name": "鳳凰", "group": "旅行社", "price": 40.65, "bvps": 21.71, "pb": 1.87, "eps26": 2.99, "epsHist": [2.45, 3.84, 3.41], "div": 4.54, "normEps": 3.2, "payout": 0.85, "peMed": 16.7, "pbrMed": 3.04, "adjBv": 26, "debt": 48.6, "deduct": 8, "quality": 64, "yAdj": 0, "ocf": "營業現金流+2.52億（前三季）", "op": "1.31億", "nonOp": "+1.73億", "split": "營收23.48億、營業利益1.31億，但業外+1.73億（金融資產與匯兌）大於本業，EPS 2.99元中逾半靠業外；本業毛利率約13%且逐季波動，獲利品質要打折看", "levReason": "負債比48.6%、短借6.58億對現金2.45億，預收合約負債6.34億為浮存金；固定資產12.55億含自有物業是底氣，扣8分", "note": "配息大方、業外占比高：股價40.65元折價18%、常態殖利率6.7%、配息4.54元殖利率逾11%。便宜是真的，但EPS品質不如雄獅、五福——業外貢獻逾半，市場給折價有理由。適合領息、部位不宜重。"}, {"code": "2743", "name": "山富", "group": "旅行社", "price": 39.9, "bvps": 25.43, "pb": 1.57, "eps26": 3.51, "epsHist": [9.66, 7.24, 4.72], "div": 3.2, "normEps": 4.5, "payout": 0.7, "peMed": 16.2, "pbrMed": 3.79, "adjBv": 30, "debt": 63.1, "deduct": 7, "quality": 60, "yAdj": 0.3, "ocf": "營業現金流+4.32億（前三季）", "op": "2.02億", "nonOp": "+0.05億", "split": "營收50.11億、營業利益2.02億、業外近乎零，本業純度高；但EPS由2023年9.66元連降至2025年4.72元，2025年第二季曾因業外−1.10億單季虧損，獲利趨勢向下", "levReason": "負債比63.1%主因預收合約負債8.96億浮存金，現金12.94億、幾乎無借款，營業現金流4.32億健康，扣7分主要因獲利下滑與流動性", "note": "便宜但趨勢向下：股價39.9元折價27%、常態殖利率7.9%、現金12.94億接近市值一半。問題是EPS連三年下滑、毛利率承壓，便宜有一部分是市場對獲利繼續下修的定價。常態EPS 4.5元若守不住，折價會被吃掉；先驗證毛利率止跌。"}, {"code": "2745", "name": "五福", "group": "旅行社", "price": 79.6, "bvps": 29.79, "pb": 2.67, "eps26": 7.75, "epsHist": [7.85, 9.07, 10.01], "div": 7.5, "normEps": 9.0, "payout": 0.8, "peMed": 11.7, "pbrMed": 4.27, "adjBv": 36, "debt": 63.6, "deduct": 5, "quality": 80, "yAdj": -0.3, "ocf": "營業現金流+1.49億（前三季）", "op": "3.40億", "nonOp": "−0.10億", "split": "營收76.14億、營業利益3.40億、業外−0.10億，獲利全是本業；EPS連三年7.85→9.07→10.01元穩定成長，前三季7.75元，旅行社組獲利穩定度僅次雄獅", "levReason": "負債比63.6%主因預收合約負債7.73億浮存金與可轉債2.87億，現金13.53億，營業現金流1.49億偏弱是唯一扣分點，扣5分", "note": "全組評分最高：股價79.6元折價32%、本益比8.4倍、常態殖利率9.0%、配息7.5元。獲利連年成長又全是本業，市場卻給旅行社組最低倍數之一，折價與品質不相稱；流動性偏低（12/31成交15張）是部位限制，不是估值理由。"}, {"code": "2734", "name": "易飛網", "group": "旅行社", "price": 13.1, "bvps": 11.78, "pb": 1.11, "eps26": 0.01, "epsHist": [0.57, 1.0, -1.41], "div": 0, "normEps": 0.3, "payout": 0.4, "peMed": 18.1, "pbrMed": 3.96, "adjBv": 12, "debt": 40.9, "deduct": 10, "quality": 36, "yAdj": 0.7, "ocf": "營業現金流+1.08億（前三季）", "op": "0.27億", "nonOp": "−0.26億", "split": "營收16.66億、營業利益0.27億，業外−0.26億幾乎吃光本業，前三季EPS 0.01元；2025年EPS −1.41元虧損，線上機票平台模式毛利率薄、業外年年拖累", "levReason": "負債比40.9%、現金3.68億、預收2.96億浮存金，槓桿不高；但連年不配息、獲利近乎零，扣10分", "note": "轉機未到：P/B 1.11看似貼近淨值，但EPS近乎零、不配息，股價13.1元對三錨中點溢價9%。營收成長（前三季16.66億）尚未轉成獲利，業外拖累是老問題；沒有獲利的便宜不是便宜。"}, {"code": "2719", "name": "燦星旅", "group": "旅行社", "price": 18.9, "bvps": 10.9, "pb": 1.72, "eps26": 0.74, "epsHist": [1.54, 1.27, -0.15], "div": 0, "normEps": 0.7, "payout": 0.5, "peMed": 29.4, "pbrMed": 4.6, "adjBv": 14, "debt": 29.2, "deduct": 9, "quality": 44, "yAdj": 0.7, "ocf": "營業現金流+0.95億（前三季）", "op": "0.51億", "nonOp": "+0.03億", "split": "營收11.78億、營業利益0.51億、業外近乎零，2026年前三季EPS 0.74元自2025年虧損回正；但單季波動大（0.75→−0.20→0.19），規模在旅行社組墊底", "levReason": "負債比29.2%全組最低、現金1.88億、預收1.58億浮存金，資產負債表乾淨；不配息與流動性低扣9分", "note": "資產乾淨、股價先跑：P/B 1.72、股價18.9元對三錨中點溢價35%，獲利剛回正就被定價成復甦完成式。不配息、規模小、單季波動大，便宜不在這裡；等EPS站穩1元以上再重估。"}];
+
+var COLORS={"飯店住宿":"#0a7d4f","旅行社":"#1d5fd1"};
+function anchors(d,yieldPct,mult){
+  var y=(yieldPct+d.yAdj)/100;
+  var hist=(d.normEps*Math.min(d.peMed,20)+d.bvps*d.pbrMed)/2, div=d.normEps*d.payout/y, full=d.adjBv*mult;
+  var sorted=[hist,div,full].slice().sort(function(a,b){return a-b});
+  return {hist:hist,div:div,full:full,mid:sorted[1],lo:sorted[0],hi:sorted[2]};
+}
+function score(d,a){var prem=(d.price/a.mid-1)*100;return Math.max(5,Math.min(92,Math.round(52-prem*0.9-d.deduct)));}
+function fmt(n){return n>=100?n.toFixed(0):n.toFixed(1)}
+function render(){
+  var y=parseFloat(document.getElementById("yieldSlider").value);
+  var m=parseFloat(document.getElementById("multSlider").value);
+  document.getElementById("yieldVal").textContent=y.toFixed(1)+"%";
+  document.getElementById("multVal").textContent=m.toFixed(2)+"倍";
+  var rows=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,a:a,s:score(d,a)}}).sort(function(x,z){return z.s-x.s});
+  document.getElementById("rows").innerHTML=rows.map(function(r){
+    var d=r.d,a=r.a;
+    var lo=Math.min(a.lo,d.price)*0.92, hi=Math.max(a.hi,d.price)*1.08;
+    function pos(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%"}
+    var disc=(1-d.price/a.mid)*100;
+    var tag=disc>=10?'<span class="tag g">折價'+disc.toFixed(0)+'%</span>':disc<=-10?'<span class="tag b">溢價'+Math.abs(disc).toFixed(0)+'%</span>':'<span class="tag w">'+(disc>=0?"折價":"溢價")+Math.abs(disc).toFixed(0)+'%</span>';
+    return '<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'・'+d.group+'<br>評分 <b style="font-size:17px">'+r.s+'</b>（扣'+d.deduct+'）</div></div>'
+    +'<div><div class="rhead"><span class="rprice">'+fmt(d.price)+'元</span>'+tag+'<span class="tag">P/B '+d.pb.toFixed(2)+'</span><span class="tag">淨值 '+fmt(d.bvps)+'</span><span class="tag">常態EPS '+d.normEps.toFixed(2)+'</span><span class="tag">常態殖利率 '+(d.normEps*d.payout/d.price*100).toFixed(1)+'%</span></div>'
+    +'<div class="track"><div class="band" style="left:'+pos(a.lo)+';width:calc('+pos(a.hi)+' - '+pos(a.lo)+')"></div>'
+    +'<div class="anchor" style="left:'+pos(a.hist)+';background:#1d5fd1"><span style="color:#1d5fd1">歷'+fmt(a.hist)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.div)+';background:#0a7d4f"><span style="color:#0a7d4f">股'+fmt(a.div)+'</span></div>'
+    +'<div class="anchor" style="left:'+pos(a.full)+';background:#7c3aed"><span style="color:#7c3aed">全'+fmt(a.full)+'</span></div>'
+    +'<div class="cur" style="left:'+pos(d.price)+'"></div></div>'
+    +'<div class="sbar"><div class="sfill" style="width:'+r.s+'%"></div><div class="smid"></div></div>'
+    +'</div></div>';
+  }).join("");
+  renderChart(y,m);
+}
+function renderChart(y,m){
+  var W=720,H=400,padL=44,padR=16,padT=18,padB=40;
+  var pts=DATA.map(function(d){var a=anchors(d,y,m);return{d:d,disc:(1-d.price/a.mid)*100}});
+  var xMin=-35,xMax=45,yMin=25,yMax=95;
+  function X(v){return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR)}
+  function Y(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="位置圖">';
+  s+='<rect x="'+X(10)+'" y="'+padT+'" width="'+(X(xMax)-X(10))+'" height="'+(Y(60)-padT)+'" fill="var(--good)" opacity="0.55"/>';
+  [-20,0,20,40].forEach(function(v){s+='<line x1="'+X(v)+'" y1="'+padT+'" x2="'+X(v)+'" y2="'+(H-padB)+'" stroke="var(--line)"/><text x="'+X(v)+'" y="'+(H-padB+18)+'" font-size="12" fill="var(--mut)" text-anchor="middle">'+(v>0?"折價"+v+"%":v<0?"溢價"+(-v)+"%":"中點")+'</text>'});
+  [40,60,80].forEach(function(v){s+='<line x1="'+padL+'" y1="'+Y(v)+'" x2="'+(W-padR)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">'+v+'</text>'});
+  s+='<text x="'+(W-padR)+'" y="'+(padT+4)+'" font-size="12" fill="var(--mut)" text-anchor="end">品質分</text>';
+  var offsets={"晶華":[8,-8],"寒舍":[8,4],"雲品":[-8,-8],"六福":[8,4],"國賓":[-8,4],"老爺知本":[8,4],"亞都":[8,12],"雄獅":[8,-8],"鳳凰":[-8,-8],"山富":[8,-8],"五福":[8,-8],"易飛網":[-8,4],"燦星旅":[8,4]};
+  pts.forEach(function(p){
+    var cx=X(Math.max(xMin,Math.min(xMax,p.disc))), cy=Y(p.d.quality);
+    var o=offsets[p.d.name]||[8,4];
+    s+='<a href="#card-'+p.d.code+'"><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="'+COLORS[p.d.group]+'" stroke="var(--card)" stroke-width="2"><title>'+p.d.name+'</title></circle>'
+      +'<text x="'+(cx+o[0])+'" y="'+(cy+o[1])+'" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="'+(o[0]<0?"end":"start")+'">'+p.d.name+'</text></a>';
+  });
+  s+='</svg>';
+  document.getElementById("chart").innerHTML=s;
+}
+function renderStatic(){
+  var groups=["飯店住宿","旅行社"];
+  var gtitle={"飯店住宿":"飯店住宿（資產與租賃兩極：自有物業 vs 承租經營）","旅行社":"旅行社（預收浮存金是本業，毛利率是戰場）"};
+  document.getElementById("cards").innerHTML=groups.map(function(g){
+    var items=DATA.filter(function(d){return d.group===g});
+    return '<h3>'+gtitle[g]+'</h3><div class="grid">'
+    +items.map(function(d){
+      return '<div class="card stock" id="card-'+d.code+'"><h3>'+d.name+' <span class="sub">'+d.code+'</span></h3>'
+      +'<div class="nums"><div><b>'+fmt(d.price)+'元</b><span>12/31收盤</span></div><div><b>'+fmt(d.bvps)+'</b><span>每股淨值（'+"Q3"+'）</span></div><div><b>'+d.pb.toFixed(2)+'倍</b><span>P/B</span></div>'
+      +'<div><b>'+d.eps26.toFixed(2)+'</b><span>'+"2026前三季EPS"+'</span></div><div><b>'+d.normEps.toFixed(2)+'</b><span>常態EPS（推估）</span></div><div><b>'+d.debt.toFixed(1)+'%</b><span>負債比</span></div></div>'
+      +'<p>'+d.note+'</p></div>';
+    }).join("")+'</div>';
+  }).join("");
+  document.getElementById("splitBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.op+'</td><td>'+d.nonOp+'</td><td style="text-align:left;white-space:normal">'+d.split+'</td></tr>';
+  }).join("");
+  document.getElementById("epsBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td>'+d.epsHist.map(function(e){return '<td>'+e.toFixed(2)+'</td>'}).join("")
+      +'<td><b>'+d.eps26.toFixed(2)+'</b></td><td class="hideM">'+d.normEps.toFixed(2)+'</td><td>'+d.div.toFixed(2)+'</td></tr>';
+  }).join("");
+  document.getElementById("levBody").innerHTML=DATA.map(function(d){
+    return '<tr><td><b>'+d.name+'</b></td><td>'+d.debt.toFixed(1)+'%</td><td>−'+d.deduct+'</td><td style="white-space:normal">'+d.ocf+'</td><td style="text-align:left;white-space:normal" class="hideM">'+d.levReason+'</td></tr>';
+  }).join("");
+}
+document.getElementById("yieldSlider").addEventListener("input",render);
+document.getElementById("multSlider").addEventListener("input",render);
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var dark=document.body.classList.toggle("dark");
+  this.textContent=dark?"淺色":"深色";
+});
+renderStatic();render();
+</script>
+</body></html>
