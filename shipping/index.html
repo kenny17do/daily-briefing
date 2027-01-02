@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>台灣航運業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#5b6b7a;--line:#d8e0e7;--navy:#0d3b5c;--blue:#2563eb;--green:#0a7d4f;--purple:#7c3aed;--amber:#b45309;--red:#c2410c;--chip:#e8eef3;--good:#e3f2e9;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e8eff5;--mut:#9db0c0;--line:#2b3c4c;--navy:#7db8dd;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 48px}
+h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:22px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+body.dark .tabs button.on{color:#0d141b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.65}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .n{font-size:22px;font-weight:800}.kpi .l{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.sw{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:5px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:16px;white-space:nowrap}
+.rmeta{color:var(--mut);font-size:12.5px;margin-top:2px}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.rnote{color:var(--mut);font-size:13px;line-height:1.55;margin-top:3px}
+.track{position:relative;height:40px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.85}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}
+.anchor span{position:absolute;top:21px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.score{display:grid;grid-template-columns:118px 44px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.score:last-child{border-bottom:0}
+.snum{font-size:20px;font-weight:800;text-align:right}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative}
+.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}
+.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--amber)}
+.snote{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.55;margin-top:-4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.nums div{background:var(--chip);border-radius:9px;padding:8px}
+.nums b{display:block;font-size:16px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.65;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+details div{font-size:14px;line-height:1.75;padding-bottom:12px}
+a{color:var(--blue)}
+.orow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.orow:last-child{border-bottom:0}
+.obar{position:relative;height:18px;background:var(--chip);border-radius:6px;margin:8px 0 4px}
+.obar .zero{position:absolute;left:44.4%;top:-3px;width:2px;height:24px;background:var(--mut)}
+.obar .fill{position:absolute;top:3px;height:12px;border-radius:4px}
+.olegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}
+.sliders label{font-weight:800;font-size:16px;display:block;margin-top:6px}
+.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}
+.sliders .val{color:var(--navy);font-weight:800;font-size:17px;margin:2px 0 10px}
+.foot{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:26px}
+.panel{display:none}.panel.on{display:block}
+svg{width:100%;height:auto;display:block}
+@media(max-width:700px){table{font-size:11.5px;table-layout:fixed;width:100%}th,td{padding:7px 3px;white-space:normal}.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}.twrap{overflow-x:auto}}
+</style>
+<link rel="icon" href="data:,">
+<link rel="icon" href="data:,">
+<link rel="icon" href="data:,">
+<link rel="icon" href="data:,">
+<link rel="icon" href="data:,">
+<link rel="icon" href="data:,">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="金融股報告">
+<meta name="theme-color" content="#0b3a6e">
+</head>
+<body><a href="../" style="font-size:14px;font-weight:700;text-decoration:none">← 回主頁</a>
+<div class="wrap">
+<div class="top"><div>
+<h1>台灣航運業比較報告</h1>
+<div class="sub">貨櫃三雄為核心，散裝與航運相關股分類比較 · 財報基準 2026 Q3 · 股價 2026-12-31 收盤 · 運價指數標日期 · 推估標明方法</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<div class="tabs" id="tabs">
+<button data-p="home" class="on" type="button">位置圖與結論</button>
+<button data-p="cards" type="button">逐家卡片</button>
+<button data-p="container" type="button">貨櫃專區</button>
+<button data-p="bulk" type="button">散裝專區</button>
+<button data-p="opnon" type="button">本業／業外</button>
+<button data-p="detail" type="button">明細展開</button>
+</div>
+
+<section class="panel on" id="p-home">
+<h2>結論先行：便宜要分三種</h2>
+<div class="verdict">
+<div class="vbox g"><b>資產真便宜</b><p><b>台航、陽明、台驊、正德</b>（評分 70–81）：股價只有淨值 0.61–0.88 倍，三錨中點高於現價。便宜來自市場不給景氣循環股淨值倍數，不是帳面灌水；但股利錨普遍偏低，代表「便宜」要靠資產與景氣兌現，不是靠配息。</p></div>
+<div class="vbox w"><b>合理、景氣定價</b><p><b>長榮、中櫃、中航、榮運、慧洋、裕民</b>（評分 49–66）：現價落在三錨區間中段或上緣。長榮配息率約五成、殖利率最高，但股價已接近淨值且在 52 週高檔，賺的是景氣延續，不是折價。</p></div>
+<div class="vbox b"><b>假便宜／景氣財</b><p><b>萬海、新興</b>本益比只有 5–6 倍，看似最便宜，但那是景氣高點 EPS 墊出來的：萬海 P/B 已近 1 倍、配發率僅約 27%，股利錨遠低於現價。<b>益航</b> P/B 0.45 倍但近四季虧損，是價值陷阱型便宜——不過前三季本業其實賺 2.4 億元，虧損來自轉投資（權益法 −2.67 億元）。</p></div>
+</div>
+
+<h2>景氣位置：運價在高檔，供給在路上</h2>
+<div class="kpis">
+<div class="kpi"><div class="n">3,881</div><div class="l">SCFI 上海出口集裝箱運價指數（2026-12-25），較年初約 +134%，連四週上漲後續漲</div></div>
+<div class="kpi"><div class="n">3,248</div><div class="l">BDI 波羅的海乾散貨指數（2026-12-24），年增約七成，高檔震盪</div></div>
+<div class="kpi"><div class="n">+8.8%</div><div class="l">Drewry 估 2027 全球貨櫃運能增幅，需求僅 +6.2%（陽明法說引用）</div></div>
+<div class="kpi"><div class="n">46%</div><div class="l">全球貨櫃船訂單占現有船隊（BIMCO），2027–28 交付創紀錄，紅海復航再釋放運力</div></div>
+</div>
+<p class="sub" style="margin-top:8px">判讀：2026 Q3 三雄營益率全數超過三成（萬海 44.2%、長榮 35.3%、陽明 32.9%），這是景氣高點的損益表，不能直接資本化。2027 年的關鍵不是需求崩，而是新船交付＋蘇伊士復航的供給雙擊；Xeneta 估 2027 現貨運價平均跌約三成。估價因此全面常態化：股利錨用跨景氣 EPS、不用高點 EPS。</p>
+
+<h2>本業／業外：誰的 EPS 是乾淨的</h2>
+<div class="card">
+<p style="margin:0;font-size:14px;line-height:1.75">2026 前三季逐家拆（合併財報）：<b>本業最乾淨</b>是台航（業外 −5%）、長榮（+6%）、中航（−8%），EPS 幾乎全是本業賺的。<b>業外主導</b>的是新興（業外占稅前 47%，賣船利益 13.5 億元）、台驊（39%，股利＋利息＋金融評價）、榮運（39%，處分 7.2 億＋股利 3.8 億）——這三家的帳面 EPS 不能直接資本化，常態 EPS 已下修校正。<b>萬海</b>業外占 20%，金融資產評價利益 61.3 億元是全體最大單一業外項目；但長榮、陽明也不是零業外，利息收入各 55 億、60 億元，只是被利息費用與規模稀釋。逐家明細在「本業／業外」分頁。</p>
+</div>
+
+<h2>位置圖：P/B × 近四季 ROE</h2>
+<div class="card"><div id="scatter"></div>
+<div class="legend"><span>● 貨櫃</span><span>■ 散裝</span><span>▲ 其他航運相關</span><span>右下＝貴又賺得少；左上＝便宜又賺得多（但高 ROE 可能正是景氣高點）</span></div></div>
+
+<h2>股價區間推估（三把尺）</h2>
+<div class="sliders">
+<label for="yieldRange">要求殖利率</label>
+<input type="range" id="yieldRange" min="4" max="7" step="0.1" value="5.5" aria-label="要求殖利率">
+<div class="val" id="yieldVal">5.5%（帶 5.0–6.0%，物流承攬低 0.5%）</div>
+<label for="fullRange">全貌淨值倍數</label>
+<input type="range" id="fullRange" min="0.8" max="1.2" step="0.01" value="1" aria-label="全貌淨值倍數">
+<div class="val" id="fullVal">1.00 倍（帶 0.90–1.10 倍；1.00＝報告原假設，逐家船隊調整再乘此倍數）</div>
+<div class="sub">拉動即時重算股利錨、全貌錨、綜合區間、距中點、綜合評分與排序；歷史 P/B 錨不變。</div>
+</div>
+<div class="legend">
+<span><i class="sw" style="border-top:3px solid var(--blue)"></i>藍實線＝歷史 P/B 尺（歷）</span>
+<span><i class="sw" style="border-top:3px dashed var(--green)"></i>綠虛線＝常態股利尺（股）</span>
+<span><i class="sw" style="border-top:5px solid var(--purple)"></i>紫粗線＝全貌淨值尺（全）</span>
+<span>◆ 菱形＝2026-12-31 現價；框＝三錨中點 ±10%</span>
+</div>
+<div class="card" id="ranges"></div>
+
+<h2>綜合評分排序（50 分 ≈ 合理）</h2>
+<div class="card" id="scores"></div>
+<p class="sub">公式：三錨位置 25＋P/B 位階 20＋常態殖利率 20＋獲利品質 15＋財務風險 20。分項與算法收在「明細展開」。</p>
+</section>
+
+<section class="panel" id="p-cards"><h2>逐家卡片</h2><div id="cardGrid"></div></section>
+
+<section class="panel" id="p-container">
+<h2>貨櫃專區：同一市場，三種體質</h2>
+<div class="card"><div class="twrap"><table>
+<tr><th>2026 前三季</th><th>長榮 2603</th><th>陽明 2609</th><th>萬海 2615</th></tr>
+<tr><td>營收（億元）</td><td>3,384.5</td><td>1,487.3</td><td>1,361.6</td></tr>
+<tr><td>歸母淨利（億元）</td><td>709.5</td><td>257.4</td><td>410.0</td></tr>
+<tr><td>累計 EPS（元）</td><td>32.77</td><td>7.37</td><td>14.61</td></tr>
+<tr><td>Q3 營益率</td><td>35.3%</td><td>32.9%</td><td>44.2%</td></tr>
+<tr><td>營業現金流（億元）</td><td>1,053.0</td><td>495.5</td><td>528.0</td></tr>
+<tr><td>扣設備＋預付船款＋租賃本金後</td><td>72.4</td><td>314.5</td><td>237.3</td></tr>
+<tr><td>2025 EPS／現金股利／配發率</td><td>31.68／16／50.5%</td><td>4.90／2／40.8%</td><td>11.21／3／26.8%</td></tr>
+<tr><td>P/B（12/31）</td><td>0.96</td><td>0.63</td><td>0.97</td></tr>
+</table></div></div>
+<details open><summary>三雄判讀</summary><div>
+<p><b>長榮</b>規模與配息兼具：前三季營收比陽明＋萬海還多，配發率約五成是三雄最高，殖利率 5.9% 不是假象；但它同時最積極換船——未交船合約總價 104.8 億美元、未付 71.9 億美元，前三季預付設備款等流出 561 億元，扣完船款與租賃後現金只剩 72 億元（三雄最少）。股價 271 元貼近淨值 281 元、52 週區間 96% 位階，便宜空間已被景氣定價吃掉大半。</p>
+<p><b>陽明</b>是資產折價最深的一家：P/B 0.63 倍、負債比率僅 27%、流動比率 472%，財務最保守；代價是獲利彈性與配息都弱，2023 年 EPS 只剩 1.37 元卻配 2 元（配發率 146%），股利錨因此最低。買陽明買的是淨值折價與官股穩定性，不是殖利率。</p>
+<p><b>萬海</b>獲利率三雄最強（Q3 毛利率 47.6%），亞洲近洋線布局受惠供應鏈移轉；但前三季稅前獲利含 61.3 億元金融資產評價利益，配發率僅約 27%，股東拿到的現金遠少於帳面 EPS。P/B 近 1 倍、本益比 5.8 倍的組合，正是景氣高點股的典型長相。</p>
+<p>共同風險：2026 年三雄合計 18 艘新船、23.8 萬 TEU 投入；全球 2027 年運能 +8.8% 對需求 +6.2%，加上紅海復航釋放繞航運力，運價回落時營益率會從三成以上快速正常化——2023 年三雄 EPS 分別只剩 16.70／1.37／−2.07 元，就是上一輪正常化的樣子。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-bulk">
+<h2>散裝專區：期租鎖價 vs 現貨彈性</h2>
+<div class="card"><div class="twrap"><table>
+<tr><th>散裝股</th><th>收盤</th><th>P/B</th><th>近四季 EPS</th><th>2025 EPS／股利</th><th>定位</th></tr>
+<tr><td>裕民 2606</td><td>71.4</td><td>1.41</td><td>7.35</td><td>4.31／2.8</td><td>大型散裝＋水泥船，長約比重高</td></tr>
+<tr><td>慧洋-KY 2637</td><td>92.6</td><td>1.32</td><td>11.61</td><td>5.27／3.5</td><td>中小型散裝，期租占九成八</td></tr>
+<tr><td>新興 2605</td><td>32.45</td><td>0.96</td><td>5.78</td><td>—／1.0</td><td>海岬型＋VLCC，現貨彈性最大</td></tr>
+<tr><td>中航 2612</td><td>55.1</td><td>0.76</td><td>6.16</td><td>—／2.2</td><td>海岬型為主，小股本高彈性</td></tr>
+<tr><td>台航 2617</td><td>29.15</td><td>0.66</td><td>3.54</td><td>3.17／1.5</td><td>散裝＋油輪，獲利最平穩</td></tr>
+<tr><td>正德 2641</td><td>15.8</td><td>0.61</td><td>2.14</td><td>—／0.5</td><td>中小型散裝，淨值折價最深</td></tr>
+</table></div></div>
+<details open><summary>散裝判讀</summary><div>
+<p>BDI 2026-12-24 收 3,248 點、年增約七成，散裝同樣站在景氣高檔，但供給面比貨櫃健康：新船造價高、訂單克制，西芒杜鐵礦長程運輸拉長噸海里，法人普遍估 2027 年散裝獲利回落幅度小於貨櫃。</p>
+<p><b>慧洋</b>配息紀律最好（近五年配發率 46–66%、連續配息），期租鎖住租金，2025 年處分 10 艘舊船、負債比降至 40.7%，處分利益也證明船隊市值高於帳面——全貌淨值因此給溢價。但 P/B 1.32 倍已反映這份品質，Q3 EPS 4.68 元含處分與匯兌利益，本業 EPS 3.55 元，兩邊要分開看。</p>
+<p><b>裕民</b>P/B 1.41 倍是全體最高，市場給的是遠東集團＋長約能見度的溢價；Q1–Q3 EPS 5.80 元已超過 2025 全年 4.31 元。貴不貴取決於你信不信長約能穿越 BDI 回落。</p>
+<p><b>新興</b>本益比 5.65 倍看似最便宜，但法人估 2026 EPS 年增 357%，分母正是景氣財；VLCC 租金與海岬型現貨一旦反轉，EPS 彈性向下同樣大。<b>中航、台航、正德</b>則是淨值折價組：獲利平穩、配息穩定，市場用 0.6–0.8 倍淨值定價，折價收斂需要催化劑，但下檔有資產墊底。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-opnon">
+<h2>本業／業外拆解（2026 前三季，合併財報）</h2>
+<p class="sub">營業利益＝本業；業外淨額＝稅前淨利−營業利益。長條＝業外占稅前淨利比重（益航稅前為負，不適用）。處分利益的列報位置各家不同：長榮 3.94 億、萬海 2.95 億列在營業利益內（均不到營業利益 1%）；新興、慧洋、榮運、正德列在業外——比較時要記得這個口徑差。</p>
+<div class="olegend"><span><i class="sw" style="border-top:8px solid var(--green)"></i>業外加分（占比愈高、EPS 愈不乾淨）</span><span><i class="sw" style="border-top:8px solid var(--red)"></i>業外拖累</span><span>中線＝0%</span></div>
+<div class="card" id="opnonRows"></div>
+<details open><summary>怎麼讀這張表</summary><div>
+<p><b>利息收入不是「不乾淨」，但要看淨額。</b>長榮利息收入 55.5 億、利息費用 48.6 億，淨額小，業外占比僅 6%——這是造船承諾與現金部位同時很大的結果。陽明利息收入 59.6 億、財務成本 25.6 億，業外 14% 主要來自現金部位的利息，性質偏穩定，但不是航運本業。</p>
+<p><b>一次性項目要剔除再資本化。</b>新興賣船 13.5 億、慧洋處分舊船 10.6 億、榮運處分 7.2 億、正德處分約 1.9 億，都是賣資產的錢：進淨值、但不該乘配發率再除以殖利率。常態 EPS 已據此下修（新興 3.5→3.0、榮運 4.5→3.8、台驊 8→7.5 元），獲利品質分同步調整，評分與區間已重算。</p>
+<p><b>金融評價是雙向的。</b>萬海金融資產評價利益 61.3 億占稅前 11%，景氣或市場反轉時同樣會回吐；台驊評價利益 2.0 億、匯兌損失 1.1 億，兩邊都要算，不能只挑一邊。</p>
+<p><b>業外拖累型。</b>益航本業賺 2.40 億，被轉投資虧損 −2.67 億與利息吞沒，稅前轉虧；中櫃財務成本 0.92 億吃掉約三成營業利益，場站本業穩定但槓桿成本不輕。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-detail">
+<h2>明細展開：方法、口徑與分項</h2>
+<details><summary>三把尺怎麼算（可稽核）</summary><div>
+<p><b>歷史 P/B 尺（歷）</b>＝2026 Q3 每股淨值 × 近五年 P/B 中位倍數。長榮 0.86 倍、陽明 0.79 倍、裕民 1.30 倍為公開資料的五年平均／中位；其餘為推估倍數（依景氣位置與同業位階），逐家卡片標明。</p>
+<p><b>常態股利尺（股）</b>＝常態 EPS × 常態配發率 ÷ 要求殖利率（船公司 5.5%、物流承攬 5.0%）。常態 EPS 取跨景氣平均並剔除極端高點（例如長榮 2022 年 87.07 元、2024 年 64.87 元不直接資本化；陽明 2023 年配發率 146% 不視為常態）。景氣財與一次性處分利益只進淨值、不除以殖利率重複計算。</p>
+<p><b>全貌淨值尺（全）</b>＝每股淨值經船隊市值 vs 帳面、租賃負債、金融評價部位調整後的推估值。慧洋連年處分舊船獲利、給溢價；陽明租入船運力占 47%、租賃負債重，給折價；萬海含金融資產評價利益 61.3 億元，不再加碼。船隊逐艘市值未公開揭露，此尺為區間推估、非查證值，調整幅度 ±10% 內。</p>
+<p>區間框＝三錨中點 ±10%。首頁兩支滑桿可自主調整：要求殖利率預設船公司 5.5%（物流承攬低 0.5%）、全貌淨值倍數預設 1.00 倍（逐家船隊調整係數再乘此倍數），拉動即時重算三錨、區間、距中點、評分與排序。三錨分歧大（最高／最低 &gt;1.6 倍）代表估值對假設敏感，卡片會標示。</p>
+</div></details>
+<details><summary>評分公式與分項</summary><div id="scoreDetail"></div></details>
+<details><summary>全體總表（2026-12-31）</summary><div class="twrap"><table id="allTable"></table></div></details>
+<details><summary>資料來源與口徑</summary><div>
+<p>股價、P/B、殖利率：2026-12-31 收盤，證交所公布口徑彙整（愛玩股、FinLab、ToAlpha 轉載）。財報：2026 Q3 合併財報（公開資訊觀測站），貨櫃三雄現金流拆解引自股市基友依財報原值計算。本業／業外拆解：2026 前三季合併綜合損益表（公開資訊觀測站 MOPS 財報全文，陽明、正德、中櫃為 MoneyDJ／券商轉載之損益表彙總，子項查不到處已標明）。運價：SCFI 上海航運交易所 2026-12-25、BDI 2026-12-24。展望：BIMCO、Xeneta、Drewry（陽明法說引用）。每股淨值部分由收盤價÷P/B 反推，四捨五入至小數一位；查不到的歷年數字標「—」，不以舊值冒充。</p>
+<p>主要來源：<a href="https://stockbuddyletter.com/container-shipping-evergreen-yangming-wanhai-industry-analysis/">貨櫃三雄現金流比較</a>、<a href="https://www.stockfeel.com.tw/%e9%99%bd%e6%98%8e-2609-2026q4-%e6%b3%95%e8%aa%aa%e6%9c%83/">陽明法說整理</a>、<a href="https://www.istock.tw/stock/2637/competitor">航運族群估值表</a>、<a href="https://finlab.finance/stocks/2603">長榮基本面</a>、<a href="https://www.shippingtribune.com/news/shipping/BIMCO+warns+of+significant+container+shipping+oversupply+in+2027+and+2028">BIMCO 2027–28 展望</a>。</p>
+</div></details>
+</section>
+
+<p class="foot">本報告為公開資料整理與估值推估，不是投資建議。航運為景氣循環產業，運價、油價、匯率與地緣政治（紅海、荷莫茲）變化會使 EPS 與股利大幅波動；推估區間不保證未來股價。資料基準：財報 2026 Q3、股價 2026-12-31。</p>
+</div>
+
+<script>
+var D=[
+{n:"長榮",c:"2603",g:"貨櫃",p:271,bv:281.2,pb:.96,eps:36.72,div:16,hist:.86,normEps:28,payout:.50,full:1.02,q:14,r:15,note:"規模與配息三雄最佳，但股價貼近淨值、52週高檔；未付造船款71.9億美元，景氣定價已滿。"},
+{n:"陽明",c:"2609",g:"貨櫃",p:62.7,bv:99.1,pb:.63,eps:8.03,div:2,hist:.79,normEps:5.5,payout:.41,full:.95,q:10,r:18,note:"P/B 0.63倍、負債比27%最保守，資產折價最深；股利錨低，買的是淨值不是殖利率。"},
+{n:"萬海",c:"2615",g:"貨櫃",p:107.5,bv:110.3,pb:.97,eps:18.18,div:3,hist:.85,normEps:11,payout:.25,full:1.00,q:10,r:14,note:"獲利率三雄最強，但配發率僅約27%，前三季業外占稅前20%、含金融評價利益61.3億；低本益比是景氣高點分母。"},
+{n:"裕民",c:"2606",g:"散裝",p:71.4,bv:50.6,pb:1.41,eps:7.35,div:2.8,hist:1.30,normEps:5.5,payout:.60,full:1.05,q:12,r:16,note:"P/B 1.41倍全體最高，長約與集團溢價；貴不貴看長約能否穿越BDI回落。"},
+{n:"慧洋-KY",c:"2637",g:"散裝",p:92.6,bv:70.2,pb:1.32,eps:11.61,div:3.5,hist:1.15,normEps:7,payout:.57,full:1.08,q:11,r:16,note:"期租占九成八、配息紀律最佳，處分舊船證明船隊市值高於帳面；品質已被P/B反映。"},
+{n:"新興",c:"2605",g:"散裝",p:32.45,bv:33.8,pb:.96,eps:5.78,div:1,hist:.85,normEps:3.0,payout:.50,full:1.05,q:6,r:12,note:"本益比5.65倍看似最便宜，但前三季業外占稅前47%（賣船13.5億），EPS含一次性利益；VLCC與海岬現貨彈性雙向。"},
+{n:"中航",c:"2612",g:"散裝",p:55.1,bv:72.5,pb:.76,eps:6.16,div:2.2,hist:.75,normEps:5,payout:.45,full:.98,q:12,r:14,note:"海岬型為主、小股本高彈性，淨值折價組；長約高價延遲效應支撐獲利。"},
+{n:"台航",c:"2617",g:"散裝",p:29.15,bv:44.2,pb:.66,eps:3.54,div:1.5,hist:.75,normEps:3.4,payout:.49,full:1.02,q:12,r:16,note:"獲利與配息最平穩的散裝股，P/B 0.66倍、殖利率5.15%，折價有資產墊底。"},
+{n:"正德",c:"2641",g:"散裝",p:15.8,bv:25.9,pb:.61,eps:2.14,div:.5,hist:.70,normEps:1.8,payout:.35,full:1.00,q:8,r:13,note:"淨值折價最深（0.61倍），但配發率低、股利錨弱，折價收斂缺催化劑。"},
+{n:"榮運",c:"2607",g:"其他",p:57.2,bv:60.9,pb:.94,eps:5.19,div:2.7,hist:.95,normEps:3.8,payout:.55,full:.95,q:8,r:15,note:"倉儲物流非船公司，但前三季業外占稅前39%（處分7.2億＋股利3.8億），帳面EPS含一次性利益；P/B近1倍。"},
+{n:"台驊控股",c:"2636",g:"其他",p:69.7,bv:79.2,pb:.88,eps:9.5,div:5,hist:.95,normEps:7.5,payout:.55,full:.90,q:10,r:14,note:"承攬業輕資產、殖利率7.17%最高；但前三季業外占稅前39%（股利＋利息＋金融評價），本業EPS占比約六成。"},
+{n:"中櫃",c:"2613",g:"其他",p:20.35,bv:24.5,pb:.83,eps:1.44,div:1,hist:.85,normEps:1.3,payout:.70,full:.95,q:8,r:15,note:"貨櫃場站穩定收租型，配發率高但成長低，合理偏保守。"},
+{n:"益航",c:"2601",g:"其他",p:4.73,bv:10.5,pb:.45,eps:-2.21,div:0,hist:.50,normEps:0,payout:0,full:.70,q:3,r:6,note:"P/B 0.45倍、近四季EPS −2.21元；前三季本業賺2.4億，虧損來自轉投資−2.67億，價值陷阱型便宜，無股利錨。"}
+];
+var YIELD=5.5,FULLM=1;
+function anchors(d){var y=((d.g==="其他")?YIELD-0.5:YIELD)/100;return{hist:d.bv*d.hist,div:d.normEps>0?d.normEps*d.payout/y:null,full:d.bv*d.full*FULLM};}
+function median(a){a=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});return a[Math.floor(a.length/2)];}
+var sorted=[];
+function compute(){D.forEach(function(d){var a=anchors(d);d.a=a;d.mid=median([a.hist,a.div,a.full]);d.roe=d.eps/d.bv*100;
+ var pos=Math.max(0,Math.min(25,12.5+(d.mid/d.p-1)*45));
+ var pbs=Math.max(0,Math.min(20,(1.5-d.pb)/1.1*20));
+ var ny=d.normEps>0?d.normEps*d.payout/d.p*100:0;d.ny=ny;
+ var ys=Math.max(0,Math.min(20,ny/6*20));
+ d.parts=[pos,pbs,ys,d.q,d.r];d.score=Math.round(pos+pbs+ys+d.q+d.r);
+ d.tag=d.score>=70?["相對便宜","g"]:d.score>=45?["合理","w"]:["偏貴","b"];
+ if(d.c==="2615"||d.c==="2605")d.tag=["假便宜／景氣財","b"];
+ if(d.c==="2601")d.tag=["價值陷阱","b"];});sorted=D.slice().sort(function(a,b){return b.score-a.score});}
+compute();
+function fmt(x){return x==null?"—":x.toFixed(x<20?1:0);}
+/* scatter */
+(function(){var W=760,H=380,L=56,R=16,T=18,B=44,x0=.3,x1=1.6,y0=-25,y1=20;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return T+(y1-v)/(y1-y0)*(H-T-B)}
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="P/B 與 ROE 位置圖">';
+[-20,-10,0,5,10,15].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="var(--mut)">'+v+'%</text>';});
+[.5,.75,1,1.25,1.5].forEach(function(v){s+='<text x="'+X(v)+'" y="'+(H-22)+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+v.toFixed(2)+'</text>';});
+s+='<line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--amber)" stroke-dasharray="4 4"/>';
+s+='<text x="'+(W-R)+'" y="'+(H-4)+'" text-anchor="end" font-size="12" fill="var(--mut)">股價淨值比 P/B（倍）→</text>';
+s+='<text x="6" y="'+T+'" font-size="12" fill="var(--mut)">近四季 ROE</text>';
+D.forEach(function(d){var x=X(d.pb),y=Y(Math.max(y0,Math.min(y1,d.roe))),col=d.g==="貨櫃"?"var(--blue)":d.g==="散裝"?"var(--green)":"var(--purple)";
+ if(d.g==="貨櫃")s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+col+'" opacity=".85"/>';
+ else if(d.g==="散裝")s+='<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="'+col+'" opacity=".85"/>';
+ else s+='<path d="M'+x+' '+(y-8)+' L'+(x+7)+' '+(y+6)+' L'+(x-7)+' '+(y+6)+' Z" fill="'+col+'" opacity=".85"/>';
+ var off={"正德":[-34,-10],"陽明":[10,14],"台驊控股":[-52,-10],"長榮":[10,4],"萬海":[10,-8],"新興":[-40,14],"裕民":[10,4],"慧洋-KY":[10,4],"中航":[10,4],"台航":[10,4],"榮運":[-40,-10],"中櫃":[10,14],"益航":[10,4]}[d.n]||[10,4];
+ s+='<text x="'+(x+off[0])+'" y="'+(y+off[1])+'" font-size="13" font-weight="700" fill="var(--ink)">'+d.n+'</text>';});
+document.getElementById("scatter").innerHTML=s+"</svg>";})();
+/* ranges */
+function renderRanges(){document.getElementById("ranges").innerHTML=sorted.map(function(d){
+ var vals=[d.a.hist,d.a.div,d.a.full,d.p].filter(function(x){return x!=null});
+ var lo=Math.min.apply(null,vals)*.88,hi=Math.max.apply(null,vals)*1.1;
+ function pc(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+"%";}
+ function anch(v,col,label,style,dy){return v==null?"":'<div class="anchor" style="left:'+pc(v)+';background:'+col+';'+style+'"><span style="color:'+col+';top:'+(21+(dy||0))+'px">'+label+'</span></div>';}
+ var spread=d.a.div?Math.max(d.a.hist,d.a.div,d.a.full)/Math.min(d.a.hist,d.a.div,d.a.full):0;
+ return '<div class="rrow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · 現價 '+d.p+'</div></div><div>'+
+ '<div class="rhead"><span class="rprice">'+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元</span><span class="tag '+d.tag[1]+'">'+d.tag[0]+'</span>'+
+ (spread>1.6?'<span class="tag w">三錨分歧大 '+spread.toFixed(1)+' 倍</span>':"")+'</div>'+
+ '<div class="rnote">距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'% · '+d.note+'</div>'+
+ '<div class="track"><div class="band" style="left:'+pc(d.mid*.9)+';width:calc('+pc(d.mid*1.1)+' - '+pc(d.mid*.9)+')"></div>'+
+ anch(d.a.hist,"var(--blue)","歷","",0)+
+ anch(d.a.div,"var(--green)","股","background:repeating-linear-gradient(var(--green) 0 4px,transparent 4px 7px)",Math.abs(pc(d.a.div).slice(0,-1)-pc(d.a.hist).slice(0,-1))<7?-34:0)+
+ anch(d.a.full,"var(--purple)","全","width:5px")+
+ '<div class="cur" style="left:'+pc(d.p)+'"></div></div></div></div>';}).join("");}
+/* scores */
+function renderScores(){document.getElementById("scores").innerHTML=sorted.map(function(d){
+ return '<div class="score"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+d.g+'</div></div>'+
+ '<div class="snum">'+d.score+'</div><div class="sbar"><div class="sfill" style="width:'+d.score+'%"></div><div class="smid"></div></div>'+
+ '<div class="snote">'+d.note+'</div></div>';}).join("");
+document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨位置/25</th><th>P/B位階/20</th><th>常態殖利率/20</th><th>獲利品質/15</th><th>財務風險/20</th><th>總分</th></tr>'+
+sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
+"<p>三錨位置依現價距三錨中點距離計分；P/B 位階以 0.4 倍滿分、1.5 倍零分線性換算；常態殖利率以常態股利÷現價、6% 滿分；獲利品質看營益率、業外占比與獲利平穩度；財務風險看負債比、租賃與造船承諾。50 分≈合理。</p>";}
+/* cards */
+var groups=["貨櫃","散裝","其他"];
+function renderCards(){document.getElementById("cardGrid").innerHTML=groups.map(function(g){
+ return "<h2>"+(g==="其他"?"其他航運相關":g)+"</h2><div class='grid'>"+D.filter(function(d){return d.g===g}).map(function(d){
+ return '<div class="card stock"><h3>'+d.n+' <span class="rmeta">'+d.c+'</span> <span class="tag '+d.tag[1]+'">'+d.score+' 分 · '+d.tag[0]+'</span></h3>'+
+ '<div class="nums"><div><b>'+d.p+'</b><span>收盤 12/31</span></div><div><b>'+d.pb.toFixed(2)+'</b><span>P/B（淨值 '+d.bv.toFixed(0)+'）</span></div><div><b>'+d.eps.toFixed(2)+'</b><span>近四季 EPS</span></div>'+
+ '<div><b>'+d.div+'</b><span>2025 現金股利</span></div><div><b>'+(d.div/d.p*100).toFixed(2)+'%</b><span>殖利率</span></div><div><b>'+d.ny.toFixed(1)+'%</b><span>常態殖利率（推估）</span></div></div>'+
+ '<p>三錨：歷 '+fmt(d.a.hist)+' · 股 '+(d.a.div?fmt(d.a.div):"缺席")+' · 全 '+fmt(d.a.full)+' 元；區間 '+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元。</p><p>本業／業外（2026前三季）：營業利益 '+O[d.c].op.toFixed(1)+' 億、業外 '+(O[d.c].non>=0?"+":"")+O[d.c].non.toFixed(1)+' 億（'+O[d.c].v+'）。</p><p>'+d.note+'</p></div>';}).join("")+"</div>";}).join("");}
+document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>每股淨值</th><th>P/B</th><th>近四季EPS</th><th>2025股利</th><th>殖利率</th><th>評分</th></tr>"+
+D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+d.g+"</td><td>"+d.p+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.eps.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+d.score+"</td></tr>"}).join("");
+/* 本業/業外 2026前三季（億元，MOPS合併財報） */
+var O={
+"2603":{op:801.9,non:50.5,pre:852.4,items:"利息收入+55.5、權益法轉投資+32.1、利息費用−48.6、匯兌+5.2；處分利益3.9列營業利益內",v:"本業乾淨"},
+"2609":{op:275.4,non:45.7,pre:321.0,items:"利息收入+59.6、其他利益+7.6、財務成本−25.6、權益法+2.7（匯兌/評價子項未取得明細）",v:"利息為主"},
+"2615":{op:432.9,non:108.0,pre:540.9,items:"金融資產評價+61.3、利息收入+38.5、匯兌+9.1、股利+4.4、利息費用−12.3；處分利益3.0列營業利益內",v:"評價利益大"},
+"2606":{op:42.8,non:7.0,pre:49.8,items:"利息收入+6.6、權益法+5.7、金融評價+2.8、股利+1.3、利息費用−9.5",v:"業外加分"},
+"2637":{op:58.8,non:6.8,pre:65.6,items:"處分舊船+10.6、匯兌+2.3、利息收入+1.6、利息費用−7.8",v:"含賣船利益"},
+"2605":{op:17.1,non:15.5,pre:32.6,items:"處分設備（賣船）+13.5、利息收入+2.8、利息費用−0.8",v:"業外主導"},
+"2612":{op:11.1,non:-0.8,pre:10.3,items:"權益法+1.4、利息收入+0.7、利息費用−3.2",v:"本業乾淨"},
+"2617":{op:15.1,non:-0.8,pre:14.3,items:"其他收入+1.0（股利0.8）、利息費用−2.0",v:"本業最乾淨"},
+"2641":{op:6.0,non:0.5,pre:6.5,items:"處分約+1.9、利息收入+0.3、財務成本−1.9（子項為季表約數）",v:"賣船抵利息"},
+"2607":{op:18.5,non:11.6,pre:30.1,items:"處分+7.2、股利+3.8、權益法+1.3、利息費用−1.2",v:"業外主導"},
+"2636":{op:7.8,non:5.0,pre:12.8,items:"利息收入+3.0、股利+2.5、金融評價+2.0、匯兌−1.1、利息費用−1.4",v:"業外主導"},
+"2613":{op:2.8,non:-0.8,pre:2.0,items:"財務成本−0.9、利息收入+0.03（子項未取得明細）",v:"財務成本拖累"},
+"2601":{op:2.4,non:-3.9,pre:-1.5,items:"權益法轉投資−2.7、利息費用−1.3、利息收入+0.3",v:"轉投資拖累"}};
+D.forEach(function(d){d.o=O[d.c];d.o.share=d.o.pre>0?d.o.non/d.o.pre*100:null;});
+document.getElementById("opnonRows").innerHTML=D.slice().sort(function(a,b){
+ var x=a.o.share==null?-999:a.o.share,y=b.o.share==null?-999:b.o.share;return y-x;}).map(function(d){
+ var sh=d.o.share,bar="";
+ if(sh!=null){var w=Math.min(Math.abs(sh),55)/90*100;
+  bar='<div class="obar"><div class="zero"></div><div class="fill" style="background:'+(sh>=0?"var(--green)":"var(--red)")+';'+(sh>=0?"left:44.4%":"right:55.6%")+';width:'+w+'%"></div></div>';}
+ return '<div class="orow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+d.g+'</div></div><div>'+
+ '<div class="rhead"><span class="rprice">本業 '+d.o.op.toFixed(1)+' 億 · 業外 '+(d.o.non>=0?"+":"")+d.o.non.toFixed(1)+' 億</span>'+
+ '<span class="tag '+(sh==null||sh>=30?"b":sh>=12?"w":"g")+'">'+(sh==null?"稅前為負":"業外占稅前 "+sh.toFixed(0)+"%")+' · '+d.o.v+'</span></div>'+bar+
+ '<div class="rnote">稅前淨利 '+d.o.pre.toFixed(1)+' 億。主要業外：'+d.o.items+'。</div></div></div>';}).join("");
+function renderAll(){compute();renderRanges();renderScores();renderCards();
+ document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>每股淨值</th><th>P/B</th><th>近四季EPS</th><th>2025股利</th><th>殖利率</th><th>評分</th></tr>"+
+ D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+d.g+"</td><td>"+d.p+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.eps.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+d.score+"</td></tr>"}).join("");}
+renderAll();
+document.getElementById("yieldRange").addEventListener("input",function(){YIELD=parseFloat(this.value);
+ document.getElementById("yieldVal").textContent=YIELD.toFixed(1)+"%（帶 "+(YIELD-0.5).toFixed(1)+"–"+(YIELD+0.5).toFixed(1)+"%，物流承攬低 0.5%）";renderAll();});
+document.getElementById("fullRange").addEventListener("input",function(){FULLM=parseFloat(this.value);
+ document.getElementById("fullVal").textContent=FULLM.toFixed(2)+" 倍（帶 "+(FULLM-0.1).toFixed(2)+"–"+(FULLM+0.1).toFixed(2)+" 倍；1.00＝報告原假設，逐家船隊調整再乘此倍數）";renderAll();});
+/* tabs + theme */
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+ document.querySelectorAll(".panel").forEach(function(x){x.classList.toggle("on",x.id==="p-"+b.dataset.p)});});
+document.getElementById("themeBtn").addEventListener("click",function(){var d=document.body.classList.toggle("dark");this.textContent=d?"淺色":"深色";});
+</script>
+</body>
+</html>
