@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="產業每日版">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAASy0lEQVR4nO2deXgUVbbAz629OwshgU5QArJvGjaRxUF2RaKogDiCvqfOExwV1Oc2Ot/HvNnejCNuyPfckKfvExwEWVREURaJgoQdFMIiSIKQBJJAlu5a731/tGayUEklXVCp5vy+/CHdN2Wl+tf3nrrn3FskYdhsQJDzwXl9AkjLBeVAbEE5EFtQDsQWlAOxBeVAbEE5EFtQDsQWlAOxBeVAbEE5EFuE2A/BGGPsX/8kBAghsR/We1jjTXyJ4w/HBTkkURAFvvqfumGZlhX7YT2GAPDxaAcDoE7tiFWOsGo8dc+oWXeMrH7lT2+tXrDim4AsxnhkL7EI6ahxV6hgxUUXWA0B0Ii1OwFM4qT/iFUOxlhKUuDyUEr1K0lBpdYw41MEBgqNQzmaEmW6MKxQWksF3fT/mAIA7JefOKMpf1HMdyuMWZTWfKFbhxCj8XdRL0VikoMxFlCkkQO713zx37OHDB/QNaIZsZ0Y4j0xyRFWjdl3jhrev2vNF5MTlecfm9y2dZJlUbtfRHxB8+XQDHNAr8zf3Tu+/luDr+z03w9PNEyUw980Uw7GmCKJL/7nlJSkwHkb3DNx2MSRWTi4+JpmyhHRjFtGZo2oHW3UOi4hLzw2OT0tGQcX/9IcOUyLdshIfW72pIabdbq8zV8fmhgnd7aXJE2WgwEQgFeenFpz4suOeycOu3P81SoOLv6k6ZNgjAUD0qI1uf/8fDsDpunm9AmDp4zpX/3+/360+eOv9kqSAAAcIT8VnxVF3v5wSNNgACYj1WM1z4FA2AWax22yHIQQVTOXr98VnSKnEb1/j0yoIcfOvIIVn2/nFOnn/wHP1UzLIc2GMlApkTnWK1HvlGBG+/AfKsVDVYJOicIxzm1HmjN9Tggo0s95tSrKhNqfvSjwRBb9nXhreWiUpIh0RmZFdnr4mhQtUaJROSp0bmuZ8klhYPGJxAqTkzg356ZdyK0gFxqVku4JxvyskhHpEaAAjFRnBJMENjYUHptRlZ0eeWRf2tGwILvnB1aCtXRUSkalRTYOPzWibQRMApTUSp5F6zNMblx6eMOvTg1L1VT3MskoR4vGYtBGsl6+qjRNshop0qEkPWC+dGVJikgtl/oOlKOFQ17PKunZSndUvmWRvq21+Vkl1KXbF5Sj5WJQ0jtJn5AebkLNESUTM8LdEw3TDT9QjpaLweDGUIQXmjJIMJBFOq5txHAjaYFytFAYgMKzCenhJlejMbg5IyxyLpRqohwtFw4gsVkV8Im8O0EHytGiad63362JDpSj5cIANMdrTGqiUuKKHyhHC4UARCyypjjgfIFa9W+uLgoY1IVVhyhHy0UksKYoQJs040lAN7nPiwOiGx8sytFyETi2r0LacDrQhIWZHFtbHDhYKQluDCwoR8uFAFiMzNiTdqxCBCfpNJ7llUsP7k1jLoWkKIf3MACVEpUSgxKDEo0S1fr5iy8QVhARnvg+tdLkGvGDY+d07onvUgtVXnAp9YYpe48xKOEJuyEUuTkj3CtJB4CCsLCyMPhFcTBiEYljAZ59Uhgc903Gq1mlV6dFgJK6eRaOAce2nA7M3pe2t1wKuLc5AMrhJRGL9EkyXs4qGZGmAvfLaNAG7sys3HlWfuq71K9KlCDPFJ7tPCdPzg3df0XF+FC4b7Iu/jKnrpvc7lL506LAguNJp3VewWKf+ECnpHeSseyaoi7JBpikTnZtQGttyaDiO7aFckoVhWMKx0p07o95KXOPtOqbrHdNNKKVYAcrxH3lUtgiMsfcNQNQDq+wGGkjWcsGFXVJMsA8X4xgkTTZWjKoePQ37Q5XiSJhPIEgzyiD3DJ5S6kcbcUTEDkWvDD7zGBA6g06hfs6VHRNNhpKx1OSpliPdC6vWbxDAKKBSPRH4i5U6TmgHJ7AAJIEevtlDjKuFG5KD1+mWG4VdzUJlMMDTEq6Jpi9kxzUdzESCpj9WmnGBewgbEE5vIE0YVM/zz4klMMbLAYORwoGYHq0URLK4QEixw5XiXvLpcYnxQk7FRZ3nJUld5LwTQPl8IawRRadSGx8aOHZspPBYp13famjE1AOb5B5eO9E4s5SuaGMK8eOV4jzjyWLHm14iXJ4AweswiK3bwvtKpPhvPXlPMsPi5Nz0/Mjgiv592aAcniGSOAnVZi6LbSsIEFnADyr/mEAawuDk3NDeyskF9e+NhWcPvcSmWMnVeGuHaEBKdqE9Eh1VvbjwuDWMpkyEvDODEA5PEcgTCCw66y8vUyufpEjIHGM92g0qQblaBG4u6+GW2DMgdiCciC2oByILRhzuAxjzKTUpBYAcISIvMD59qFmKIdrMADV0BVBzGrXoUubdAAoDVduKzharoZlQfSjIiiHO1DGLEpvvXLQ7OE3DmzfOSBKAMAA8op/Wrh1w7vbv6rSVYHz2ZabKIcLMMZ005hz/ZTfj6215TcB6BW6/Pmb7xrT7cq7F88P65rA+8kPDEhdwKBWfTNqMr5nv/emPZwgK9RXT79DOWJFt8xrMrs8PfrWhpvd0LPfbwaPVk0/bQOPcsSKRenMoeMErvErOWPImNaBBB91HihHTFiMXpacOqprHyeNM1PaDOnYzbDMC31WboFyxARjLFFWUoOJThoLHBdKbIU9xyUEAXD0eOdoY19NdqAcMcER7kxV+fGzZ5w01kzzyOlCnvjmmvvmRFsmHCFnwhWf5e1y0vhA0YldJ38U/TPVgXLEisQJb2z5slyNNNrylZw1YV0j/hlaUI5YEXj+yJnCh5YvUI2G5jDm5axZumeLIkoX7cRiB6fPG4exn28wCDl/7CkL4vu7NgOQ+ZPua6UE6//6Kzlrnvl0scDxvuk0AADlaBiLUs00gpIs8wIAqKYRMXVFELh6QWWCJC/ds2XPyeMPDBs7rntWx9ZtAeBspCrnaN5b367LOXpA4HjfJWZRDls000hPaD2179Cb+wzMTEkDgKMlRR9/v2Ppnm9LwhWyUPchdrIgHjlT+OjKd9smJLdNTAaAKl3LP3uGAJEFX15nX570RSCsa5P7DHoh+9+iWkTplBoa0+2qWcNvnL1i4dqDe4OSXOe3RJ4Xeb5ci5RFqgCAI0Sp55CPwID0PKiGManfoHfueLCmGdV0SUtfNH32uB5Zmk0WjSMkagnvIOHSkvH32V8IdMPs17P9u4//R1Co2zFUkxJIWDR9dpc2GaYVzw9jRznqQhk8Nn1MMNDIPWfrQMJDw66P1orGKyhHLUxKM9NTxg3t5aRxdu8BbRKSKXPjiVktEgxIa2GatHendqHWSU4ad2zdtksofduJI5Jf5i8INGGPfZSjPk1KqLMCmR4JUB/dqVoEqNMssn/+qosCIRDRdNOiAt/4gKsbVuQYgaMK85EcBBw9gAEAUI46iAK/K+/EDwXFPa7IaLTxnkMFB46fEiQevF4Of4HAgLQWHCEVYfWdj7Y4afz2ys2qbvptTrwJoBx1kUX+7VWbt353rOFm63Lz/vn5dlmK564X5agLx3HnKiOTn3ijAT/Wbc2743cLVN3wXS6tSaAc50EU+OLSiilPvvk/H3xVVh6u+daZs5UvvvfltN8vrKhSnQStviaee8VYkEThTFnlrH8seXnx+nFDenVslwoAR/KL1+Ue/PHkGUkSRME31X7NBuWwhee5AM/lF5a+vmwTpQwAOI6IAh9Q/FTNFQsoRyMIPBf3w4cdl+ifjTgB5UBsQTkQW/wdc1gWjS495TmO8+TBAnGNX+XQDJMx1iEjNTEgA0BxaUVxWYUo8JfCHeZFw39yUMYsi44c2H3m5OHXDeiWkhQEgB9PlXyxZf9ryzYd/LEovqe0LyY+u46UMtOynntk0qPTRtdcV9i9Q6h7h9Bd2YMf/Nv7i9fkJgRsyz8R5/hJDsaAMfaPRyc9Om3MeRu0Sgy8PeduAPhg7Q7sP2LHT3crqqZPvX6gnRlRFFl87dlpXTuEDDOeS38vDr6RgzEWDMiPTm/IjCjJCcpvp1yHcsSOb+QwTKt/z8zends5aXzjtX3apCT6aIOllolv5LAs2i0zJIuOIomO7dLapCRGs2VIs/GNHADAHFeGM8BOwwV8IwfHkeLSCtNytIKo9FxVZVj10R46LRPfyCGKwpa9R/MLS500Xr/t4Mnic/Wf1MsY6IYVVvWqiF4V0VXNsJzZdmnim8kAjpCy8vCby3P+Puu2hluaFn1t6Sa+3io03bA4jvTv0X7C8KvSWiUAwPb9xzduP5RfWKrIvnzkxYXGN3IAgCKJby3/euTA7uOHNbRj8N8Wfpb73Y9S7dA1ohn9e2bOuT/7xmv71My/FJaUv7k8Z+7/fWEYFn+pFvXY4afLwXGkKqxNe3bhms3f27X5y4JP//jGJ6JQ6+9SNWNQ746rXvztxBFZdTJzGWnJc+7Pfu2ZaRzH4d1NHfzUcwCAIPDhiHbXswvvvWXob279Va9OP69Li2j6jv35Ly9e//GmvZIk1AxFDcPq3bndh3NnXh5KsTvs9AnXmBad+ddFhGEU+y98JgcACAIf0YyX3lu3cOXmq/tckdoqCAA/FJzef/SUqpuKLNb5cCmjv7t3fANmRLk7e/Diz3LX5x7EpEw1vrwQHEcCiqQa5oZtB6PToNEy4IBcdwMu06Kd27edODLLyTHvmzjsy615F+SM/Ykv5YjCEdLot9wwzVGDeiQ6y+Bfd3W3jNTk0ooqv+/l5RZxfhUYg4DsdJmJIomX7CqE84LXArElzuUQBH7rvqMO0/e78wqKyyo4HFN+wfsLwRhohhnRjIiqR1Q9ohm64dqDrkSe33v4p+3fH3fSeMna7Zph4p1sNR4HpIZpcYRc27fLLSOyMjNSAeDAscLVX+/bcSCf51xYh0gIRDTjuXfXfjh3RsNh5u6DJz74Yqci+XjDYdfxUo6IZvTt3v7vs24dO6RXzdTG0/fcsGrj7qfnrSgoKnNYwNEAAVn8JGfvY3OXvvTE1PqpuCgHjhXe+cyCyogm4cqGGngmh6abfbu3X/niAx0yUuu8JYn87eMGds0M3fbE66dOn4t9KYosifOXbLQonXN/dnpacp13v9nzw/1/eu9wQTF2G3XwRg7TpB3bpa544TxmVNO/Z+aHz8+84aF54YgWY5BIAIKK9MaynM827586bsDN12W1Tk4AgF15+Ss37vn06+8M00Iz6uONHIZlzfr1qOiOKA0wsFeHu7MHz3t/Q0B2IXBWZPFk8dnn3lk77/2N0YS+qhmUMvnS2ImlGXhwt0IpC6UmTRk7wEnjuycMCdabFG82PM8FFQmAWRa1LCqJgiKLmGqzwwM5dMO8uleHy9q2ctI4q9vl3Tumu7vOgPyCi8eMS7yZ5xAE3uFnw/Okfk0XcnHwRg7nZTUMC8m9wwM5RIHfdbCgqLTcSeP9R08dzi8W/POg3njCAzl4njtZfO6TTfucNF6ydntFWMPwwBO8GVZ4nry8aF3J2cqGmx0uOP32qm9w1tIrvJFDFPgDx4puf+qtknNVdm1+OHF60uOvnymrxKJwr/DsuiuysHHHoSlPvrnzQH79dzduPzTp8Tf2Hz0lxZxbQZqNl5c+qEhf7z4yasZL1w/tfduovtVZ2Y827lm/7aBFaf2aUORi4vH3UhYF07JWrN+1csPu6HaAFqUAIIsiTml7jvedNiFEqdFDiIBOtBQw1kNsQTkQW1AOxBaUA7EF5UBsQTkQW1AOxBaUI66wKHWxag7liB8M0xrcp9Pw/l3Dqh6daI4RlCN+MC2amdF69byH/zAjW5FEVY91VSnKEVcYliVLwh9m3rT61YeHZnWKsQtBOeKTYVmd17w6a86MbEUWVd1o3kHcT7zphskierjxhojLMNXQagwliUH5v2beNG5wr2deXZGz8wjhCAAQQpwXQrgvx+hBPQiAiEU6F53ogyXqvHhtvy6r5z38zsffHiko5nmuKqwtWbvDMC0nZbkufIR1VqBMGt1/0uj+sR8WcYukBGXWr0dG/7u0PLxiw27dMJ2sG4p5AwwATTcqqtTKiIYLTFo+EVV33jhWOQKK+PrSTVdN/fPYB16pUrUYj4a0KGIdVggh5WH1zLmqJkU6iFcEFad7K4IrMQdHiCTyEU3/81ufYrG4h5im1btLuylj6m5fkLPzyMYdh6IrPCqqVMO0HC5UJgnDZrtyZoyxiGZg2OElmn7r+EErXnig+oWCwrKn561YtXF3OKIDid7KNqHzcO2LTghpUpeFuE6Eq7Wl8+I1uc/OX1VQVKZIQkKwOU9hxlEgroiOFz8Vn33qleUffLGD52IKBFGO+IEQsEy6YsPux+YuzS8sDShSjOvPXYs5EM9hDBRZCEd0BuDKJu7Yc8QPhICqGZzdZqtNB+WIK9zd6AxT9ogtKAdiC8qB2IJyILagHIgtKAdiC8qB2IJyILagHIgtKAdiC8qB2IJyILagHIgtKAdiC8qB2PL/7hHTW5suK6kAAAAASUVORK5CYII=">
+<link rel="icon" href="data:,">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>產業報告每日版</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#f4f6f8; --surface:#ffffff; --text:#12202e; --dim:#54687a; --border:#d8e0e7;
+    --accent:#0d3b5c; --on-accent:#ffffff; --chip:#e8eef3;
+    --good:#e0f0e6; --good-text:#14663d; --warn:#fdf0dc; --warn-text:#8a5a00;
+    --bad:#fde8e0; --bad-text:#9a3412; --up:#c0392b; --down:#1e8449;
+    --hist:#2563eb; --div:#0a7d4f; --full:#7c3aed; --now:#b45309; --track:#e8eef3;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#0d141b; --surface:#16212c; --text:#e8eff5; --dim:#9db0c0; --border:#2b3c4c;
+    --accent:#7db8dd; --on-accent:#0d141b; --chip:#223444;
+    --good:#17382a; --good-text:#7fd6a8; --warn:#3d2f14; --warn-text:#f2c66d;
+    --bad:#3d2115; --bad-text:#f0a37e; --up:#f08a7a; --down:#6fd598;
+    --hist:#6ea8fe; --div:#3ecf8e; --full:#b794f6; --now:#f2b04d; --track:#223444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    font-variant-numeric: tabular-nums; font-size:16px; line-height:1.5;
+  }
+  main { max-width:1024px; margin:0 auto; padding:12px 14px 40px; }
+  button, summary, input[type="range"] { min-height:36px; }
+  button { font:inherit; cursor:pointer; }
+  a { color:var(--accent); }
+  .topbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .home-link { display:inline-flex; align-items:center; min-height:36px; padding:0 4px; font-weight:700; text-decoration:none; }
+  .home-link:hover { text-decoration:underline; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+  .tab-btn { border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:999px; padding:8px 16px; font-weight:700; }
+  .tab-btn[aria-selected="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  .theme-btn { margin-left:auto; border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:999px; padding:8px 12px; font-size:14px; }
+  h1 { font-size:22px; margin:14px 0 2px; }
+  .subtitle { color:var(--dim); font-size:14px; margin:0; }
+  .price-bar { margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
+  .update-btn { border:0; border-radius:999px; padding:10px 20px; font-weight:800;
+    background:var(--accent); color:var(--on-accent); }
+  .update-btn:disabled { opacity:.6; cursor:default; }
+  .price-status { min-width:0; font-size:14px; }
+  .price-status .main-line { font-weight:700; }
+  .price-status .sub-line { color:var(--dim); font-size:13px; }
+  .price-status .err-line { color:var(--warn-text); font-weight:700; font-size:13px; }
+  .tab-body { margin-top:16px; display:flex; flex-direction:column; gap:16px; }
+  h2 { font-size:18px; margin:0; }
+  .concl-note { color:var(--dim); font-size:13px; margin:2px 0 0; }
+  .detail-link { display:inline-block; padding:6px 0; font-weight:700; }
+  .concl-grid { margin-top:8px; display:grid; gap:8px; }
+  @media (min-width:640px) { .concl-grid { grid-template-columns:repeat(3,1fr); } }
+  .concl-box { border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .concl-box.good { background:var(--good); } .concl-box.warn { background:var(--warn); } .concl-box.bad { background:var(--bad); }
+  .concl-box .t { font-weight:800; } .concl-box .n { margin-top:4px; font-weight:700; }
+  .concl-box p { margin:4px 0 0; font-size:13.5px; line-height:1.6; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; }
+  .card p.desc { color:var(--dim); font-size:14px; line-height:1.65; margin:4px 0 0; }
+  .scatter-note { color:var(--dim); font-size:13px; margin:4px 0 0; }
+  svg.scatter { width:100%; height:auto; display:block; }
+  .sliders { margin-top:12px; display:flex; flex-direction:column; gap:8px; background:var(--chip); border-radius:12px; padding:12px; }
+  .slider-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
+  .slider-row label { min-width:112px; font-weight:700; }
+  .slider-row input[type="range"] { flex:1; min-width:144px; accent-color:var(--now); }
+  .slider-row .val { font-weight:700; color:var(--accent); }
+  .reset-btn { align-self:flex-start; border:0; background:none; padding:4px 0; font-size:14px;
+    font-weight:700; color:var(--accent); text-decoration:underline; }
+  .legend { margin-top:12px; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13px; color:var(--dim); }
+  .legend .sw { display:inline-block; vertical-align:middle; margin-right:4px; }
+  .row { border-bottom:1px solid var(--border); padding:12px 0; }
+  .row:last-child { border-bottom:0; }
+  .row-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }
+  .row-head .name { font-size:16px; font-weight:800; }
+  .row-head .meta { font-size:13px; color:var(--dim); }
+  .row-head .meta b { color:var(--text); }
+  .row-head .right { margin-left:auto; display:flex; align-items:center; gap:8px; }
+  .row-sub { font-size:13px; color:var(--dim); }
+  .row-note { font-size:13px; color:var(--dim); line-height:1.6; margin:2px 0 0; }
+  .pill { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:700; white-space:nowrap; }
+  .pill.good { background:var(--good); color:var(--good-text); }
+  .pill.warn { background:var(--warn); color:var(--warn-text); }
+  .pill.bad { background:var(--bad); color:var(--bad-text); }
+  .chg-up { color:var(--up); font-weight:700; } .chg-down { color:var(--down); font-weight:700; } .chg-flat { color:var(--dim); }
+  .pr-wrap { margin-top:6px; }
+  .pr-track { position:relative; height:34px; background:var(--track); border-radius:8px; }
+  .pr-band { position:absolute; top:8px; height:18px; border:2px solid var(--accent); border-radius:6px;
+    background:color-mix(in srgb, var(--accent) 10%, transparent); }
+  .pr-band.hatch { border-style:dashed; border-color:var(--warn-text);
+    background:repeating-linear-gradient(45deg, color-mix(in srgb, var(--warn-text) 22%, transparent) 0 6px, transparent 6px 12px); }
+  .pr-tick { position:absolute; top:3px; height:28px; margin-left:-1.5px; }
+  .pr-tick.tk-hist { width:3px; background:var(--hist); }
+  .pr-tick.tk-div { width:3px; background:repeating-linear-gradient(var(--div) 0 4px, transparent 4px 7px); }
+  .pr-tick.tk-full { width:5px; margin-left:-2.5px; background:var(--full); border-radius:2px; }
+  .pr-now { position:absolute; top:9px; width:15px; height:15px; margin-left:-8px; background:var(--now);
+    border:2px solid var(--surface); transform:rotate(45deg); border-radius:3px; z-index:2; }
+  .pr-labs { position:relative; height:18px; }
+  .pr-lab { position:absolute; transform:translateX(-50%); font-size:12px; font-weight:700; line-height:18px; white-space:nowrap; }
+  .pr-lab.tk-hist { color:var(--hist); } .pr-lab.tk-div { color:var(--div); } .pr-lab.tk-full { color:var(--full); }
+  .foot-note { color:var(--dim); font-size:13px; margin-top:8px; }
+  .score-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; border-bottom:1px solid var(--border); padding:10px 0; }
+  .score-row:last-child { border-bottom:0; }
+  .score-row .name { min-width:96px; font-weight:800; }
+  .score-row .name .code { font-size:12px; font-weight:400; color:var(--dim); }
+  .score-row .score { font-size:20px; font-weight:800; color:var(--accent); }
+  .score-bar { height:8px; min-width:64px; flex:1; overflow:hidden; border-radius:999px; background:var(--chip); }
+  .score-bar > span { display:block; height:100%; border-radius:999px; }
+  .score-row .meta { font-size:13px; color:var(--dim); }
+  .score-row .verdict { width:100%; font-size:13px; color:var(--dim); }
+  details.card summary { cursor:pointer; font-weight:800; display:flex; align-items:center; }
+  .detail-list { margin-top:12px; display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.65; }
+  .detail-item { border-bottom:1px solid var(--border); padding-bottom:12px; }
+  .detail-item:last-child { border-bottom:0; }
+  .detail-item .lines { margin-top:4px; display:grid; gap:2px; font-size:13.5px; }
+  .detail-item .dim, .detail-list .dim { color:var(--dim); }
+  .page-foot { margin-top:24px; color:var(--dim); font-size:13px; line-height:1.65; }
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="home-link" href="../">← 回主頁</a>
+    <div class="tabs" role="tablist" aria-label="產業分頁">
+      <button type="button" class="tab-btn" id="tab-fin" role="tab" aria-selected="true">金融股（13 家金控）</button>
+      <button type="button" class="tab-btn" id="tab-ship" role="tab" aria-selected="false">航運業（13 家）</button>
+    </div>
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="切換深色模式">深色</button>
+  </div>
+
+  <h1>產業報告每日版</h1>
+  <p class="subtitle">金融 13 家金控＋航運 13 家：按「更新股價」抓最近收盤價，位置圖、三錨區間與評分即時重算。細節點各分頁的詳細報告。</p>
+
+  <div class="price-bar">
+    <button type="button" class="update-btn" id="update-btn">更新股價</button>
+    <div class="price-status" aria-live="polite">
+      <div class="main-line" id="price-main">讀取股價中…</div>
+      <div class="sub-line" id="price-sub">財報假設基準 2026 前三季（金融含自結前 11 月），股價更新不改變假設</div>
+      <div class="err-line" id="price-err" role="status" hidden></div>
+    </div>
+  </div>
+
+  <div class="tab-body" id="tab-body"></div>
+
+  <p class="page-foot">
+    本頁為既有兩份產業報告的每日版：假設與結論口徑不變，股價連動重算位置、區間與評分。
+    區間與評分是相對位置推估，不是目標價或買賣建議；詳細報告每月更新位階、每季更新季報。
+  </p>
+</main>
+
+<script>
+"use strict";
+/* 假設沿用兩份報告（2026 前三季），與 Muse 每日版同一份資料與公式；只有股價即時抓。 */
+var FIN = [{"name": "凱基金", "code": "2883", "price": 27.85, "bvps": 27.11, "pbLo": 0.85, "pbHi": 1.54, "fullBvps": 27.7, "fullPb": "1.01", "eps": 2.31, "disp": 3.66, "recPay": 57, "totalDiv": 1.79, "divT": "常態 EPS 2.31×去年配發率57%＋一次性增額（30%情境總股利1.79−常態）只加一次；常態含證券景氣財、偏上限", "warn": "相對便宜，非嚴重低估", "fullBvpsEff": 27.7, "baseScore": 69, "fixedScore": 10.9, "verdict": "現價在區間下緣、全貌 P/B 1.01，相對便宜"}, {"name": "玉山金", "code": "2884", "price": 36.9, "bvps": 19.69, "pbLo": 1.62, "pbHi": 2.82, "fullBvps": null, "fullPb": "2.90", "eps": 2.22, "disp": 0, "payLo": 65, "payHi": 70, "divT": "常態 EPS 2.22 × 指引 65–70%", "warn": "商譽墊高區間，勿照單全收", "hatch": 1, "gw": "商譽全扣全貌 BVPS 12.71 元（全貌 P/B 2.90 倍），此錨不進中位數", "fullBvpsEff": 12.71, "baseScore": 24, "fixedScore": 6, "verdict": "商譽占淨值 44.6%、全貌 P/B 2.90"}, {"name": "國票金", "code": "2889", "price": 13.5, "bvps": 12.66, "pbLo": 0.98, "pbHi": 1.38, "fullBvps": 12.56, "fullPb": "1.07", "eps": 1.03, "disp": 0, "payLo": 72.5, "payHi": 72.5, "divT": "常態 EPS 1.03 × 五年平均現金配發率 72.5%", "warn": "去年九成配發難維持", "fullBvpsEff": 12.56, "baseScore": 66, "fixedScore": 8.5, "verdict": "全貌 P/B 1.07、幾乎無隱藏損失；配發難維持"}, {"name": "華南金", "code": "2880", "price": 35.45, "bvps": 17.93, "pbLo": 1.45, "pbHi": 2.9, "fullBvps": 15.9, "fullPb": "2.23", "eps": 2.14, "disp": 0, "payLo": 70, "payHi": 70, "divT": "常態 EPS 2.14 × 約70%", "warn": "全貌錨遠低於現價", "fullBvpsEff": 15.9, "baseScore": 33, "fixedScore": 7.9, "verdict": "全貌 P/B 2.23，全貌錨遠低於現價"}, {"name": "中信金", "code": "2891", "price": 57.9, "bvps": 35.55, "pbLo": 1.1, "pbHi": 2.54, "fullBvps": 32.35, "fullPb": "1.79", "eps": 3.73, "disp": 3.73, "payLo": 60, "payHi": 65, "divLo": 2.5, "divHi": 4.85, "divT": "常態 EPS 3.73×62.5%＋一次性增額只加一次；總股利三情境：公司下限 2.50／法人中間 2.85／還原上限 4.85", "warn": "一次性增額落點看壽險上繳審核、全貌錨低於現價", "fullBvpsEff": 32.35, "baseScore": 43, "fixedScore": 9.6, "verdict": "殖利率金控最高，但全貌 P/B 1.79 偏貴"}, {"name": "永豐金", "code": "2890", "price": 32.6, "bvps": 18.95, "pbLo": 1.16, "pbHi": 2.54, "fullBvps": 17.71, "fullPb": "1.84", "eps": 2.63, "disp": 0, "payLo": 65, "payHi": 70, "divT": "常態 EPS 2.63 × 指引 65–70%", "warn": "股利錨與其他兩錨分歧", "fullBvpsEff": 17.71, "baseScore": 43, "fixedScore": 8.5, "verdict": "全貌 P/B 1.84、三錨分歧大"}, {"name": "兆豐金", "code": "2886", "price": 43.15, "bvps": 27.53, "pbLo": 1.37, "pbHi": 2.02, "fullBvps": 26.95, "fullPb": "1.60", "eps": 2.4, "disp": 0, "payLo": 70, "payHi": 70, "divT": "常態 EPS 2.40 × 約70%", "warn": "", "fullBvpsEff": 26.95, "baseScore": 46, "fixedScore": 11.4, "verdict": "配息紀律最強、殖利率 4.06%"}, {"name": "國泰金", "code": "2882", "price": 94.4, "bvps": 71.4, "pbLo": 0.89, "pbHi": 2.17, "fullBvps": 64.42, "fullPb": "1.47", "eps": 7.83, "disp": 9.53, "payLo": 35, "payHi": 53, "divT": "常態 EPS 7.83×44%（歷史35–53%中值）＋處分約9.53×44%只加一次", "warn": "一次性增額只加一次，不再資本化", "fullBvpsEff": 64.42, "baseScore": 48, "fixedScore": 11.9, "verdict": "區間中段、全貌 P/B 1.47，合理"}, {"name": "第一金", "code": "2892", "price": 32.4, "bvps": 21.5, "pbLo": 1.33, "pbHi": 2.13, "fullBvps": 19.83, "fullPb": "1.63", "eps": 2.04, "disp": 0, "payLo": 60, "payHi": 65, "divT": "常態 EPS 2.04 × 60–65%（指引 60% 以上）", "warn": "", "fullBvpsEff": 19.83, "baseScore": 42, "fixedScore": 7.6, "verdict": "區間中點、全貌 P/B 1.63"}, {"name": "台新新光金", "code": "2887", "price": 30.65, "bvps": 26.17, "pbLo": 0.87, "pbHi": 1.58, "fullBvps": null, "fullPb": "4.66", "eps": 2.77, "disp": 0, "payLo": 52.4, "payHi": 52.4, "divT": "常態 EPS 2.77 × 去年現金配發率 52.4%（壽險處分依公司說法不計入）", "warn": "商譽墊高區間，勿照單全收", "hatch": 1, "gw": "商譽情境全貌 BVPS：全扣 6.58／認一半約 19.2／全算約 33.40 元；現價等於已認列相當部分商譽，此錨不進中位數", "fullBvpsEff": 6.58, "baseScore": 23, "fixedScore": 5, "verdict": "商譽占淨值 91.4%、全貌 P/B 4.66，假便宜"}, {"name": "合庫金", "code": "5880", "price": 24.15, "bvps": 18.27, "pbLo": null, "pbHi": null, "fullBvps": 16.57, "fullPb": "1.46‡", "eps": 1.4, "disp": 0, "payLo": 58.8, "payHi": 58.8, "divT": "常態 EPS 1.40 × 去年現金配發率 58.8%", "warn": "歷史錨缺、全貌未加 CSM，兩錨偏保守", "fullBvpsEff": 16.57, "baseScore": 40, "fixedScore": 10.1, "verdict": "常態殖利率與 ROE 偏低"}, {"name": "元大金", "code": "2885", "price": 58.2, "bvps": 29.45, "pbLo": null, "pbHi": null, "fullBvps": 28.49, "fullPb": "2.04", "eps": 4.47, "disp": 0, "payLo": 50, "payHi": 60, "divT": "常態 EPS 4.47 × 指引 50–60%", "warn": "歷史錨缺、全貌錨遠低於現價", "fullBvpsEff": 28.49, "baseScore": 26, "fixedScore": 7.2, "verdict": "現價高於區間中點約兩成、位階高檔"}, {"name": "富邦金", "code": "2881", "price": 127, "bvps": 88.9, "pbLo": 0.87, "pbHi": 1.99, "fullBvps": 67.03, "fullPb": "1.89", "eps": 8.76, "disp": 9.97, "payLo": 40, "payHi": 50, "divT": "常態 EPS 8.76×45%（指引40–50%中值）＋處分約9.97×45%只加一次", "warn": "一次性增額只加一次，不再資本化", "fullBvpsEff": 67.03, "baseScore": 26, "fixedScore": 7.1, "verdict": "品質好，但現價高於區間中點約兩成"}];
+var SHIP = [{"n": "長榮", "c": "2603", "g": "貨櫃", "p": 271, "bv": 281.2, "pb": 0.96, "eps": 36.72, "div": 16, "hist": 0.86, "normEps": 28, "payout": 0.5, "full": 1.02, "q": 14, "r": 15, "note": "規模與配息三雄最佳，但股價貼近淨值、52週高檔；未付造船款71.9億美元，景氣定價已滿。"}, {"n": "陽明", "c": "2609", "g": "貨櫃", "p": 62.7, "bv": 99.1, "pb": 0.63, "eps": 8.03, "div": 2, "hist": 0.79, "normEps": 5.5, "payout": 0.41, "full": 0.95, "q": 10, "r": 18, "note": "P/B 0.63倍、負債比27%最保守，資產折價最深；股利錨低，買的是淨值不是殖利率。"}, {"n": "萬海", "c": "2615", "g": "貨櫃", "p": 107.5, "bv": 110.3, "pb": 0.97, "eps": 18.18, "div": 3, "hist": 0.85, "normEps": 11, "payout": 0.25, "full": 1, "q": 10, "r": 14, "note": "獲利率三雄最強，但配發率僅約27%，前三季業外占稅前20%、含金融評價利益61.3億；低本益比是景氣高點分母。"}, {"n": "裕民", "c": "2606", "g": "散裝", "p": 71.4, "bv": 50.6, "pb": 1.41, "eps": 7.35, "div": 2.8, "hist": 1.3, "normEps": 5.5, "payout": 0.6, "full": 1.05, "q": 12, "r": 16, "note": "P/B 1.41倍全體最高，長約與集團溢價；貴不貴看長約能否穿越BDI回落。"}, {"n": "慧洋-KY", "c": "2637", "g": "散裝", "p": 92.6, "bv": 70.2, "pb": 1.32, "eps": 11.61, "div": 3.5, "hist": 1.15, "normEps": 7, "payout": 0.57, "full": 1.08, "q": 11, "r": 16, "note": "期租占九成八、配息紀律最佳，處分舊船證明船隊市值高於帳面；品質已被P/B反映。"}, {"n": "新興", "c": "2605", "g": "散裝", "p": 32.45, "bv": 33.8, "pb": 0.96, "eps": 5.78, "div": 1, "hist": 0.85, "normEps": 3, "payout": 0.5, "full": 1.05, "q": 6, "r": 12, "note": "本益比5.65倍看似最便宜，但前三季業外占稅前47%（賣船13.5億），EPS含一次性利益；VLCC與海岬現貨彈性雙向。"}, {"n": "中航", "c": "2612", "g": "散裝", "p": 55.1, "bv": 72.5, "pb": 0.76, "eps": 6.16, "div": 2.2, "hist": 0.75, "normEps": 5, "payout": 0.45, "full": 0.98, "q": 12, "r": 14, "note": "海岬型為主、小股本高彈性，淨值折價組；長約高價延遲效應支撐獲利。"}, {"n": "台航", "c": "2617", "g": "散裝", "p": 29.15, "bv": 44.2, "pb": 0.66, "eps": 3.54, "div": 1.5, "hist": 0.75, "normEps": 3.4, "payout": 0.49, "full": 1.02, "q": 12, "r": 16, "note": "獲利與配息最平穩的散裝股，P/B 0.66倍、殖利率5.15%，折價有資產墊底。"}, {"n": "正德", "c": "2641", "g": "散裝", "p": 15.8, "bv": 25.9, "pb": 0.61, "eps": 2.14, "div": 0.5, "hist": 0.7, "normEps": 1.8, "payout": 0.35, "full": 1, "q": 8, "r": 13, "note": "淨值折價最深（0.61倍），但配發率低、股利錨弱，折價收斂缺催化劑。"}, {"n": "榮運", "c": "2607", "g": "其他", "p": 57.2, "bv": 60.9, "pb": 0.94, "eps": 5.19, "div": 2.7, "hist": 0.95, "normEps": 3.8, "payout": 0.55, "full": 0.95, "q": 8, "r": 15, "note": "倉儲物流非船公司，但前三季業外占稅前39%（處分7.2億＋股利3.8億），帳面EPS含一次性利益；P/B近1倍。"}, {"n": "台驊控股", "c": "2636", "g": "其他", "p": 69.7, "bv": 79.2, "pb": 0.88, "eps": 9.5, "div": 5, "hist": 0.95, "normEps": 7.5, "payout": 0.55, "full": 0.9, "q": 10, "r": 14, "note": "承攬業輕資產、殖利率7.17%最高；但前三季業外占稅前39%（股利＋利息＋金融評價），本業EPS占比約六成。"}, {"n": "中櫃", "c": "2613", "g": "其他", "p": 20.35, "bv": 24.5, "pb": 0.83, "eps": 1.44, "div": 1, "hist": 0.85, "normEps": 1.3, "payout": 0.7, "full": 0.95, "q": 8, "r": 15, "note": "貨櫃場站穩定收租型，配發率高但成長低，合理偏保守。"}, {"n": "益航", "c": "2601", "g": "其他", "p": 4.73, "bv": 10.5, "pb": 0.45, "eps": -2.21, "div": 0, "hist": 0.5, "normEps": 0, "payout": 0, "full": 0.7, "q": 3, "r": 6, "note": "P/B 0.45倍、近四季EPS −2.21元；前三季本業賺2.4億，虧損來自轉投資−2.67億，價值陷阱型便宜，無股利錨。"}];
+
+var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+var fmt = function (x, d) { return x.toFixed(d === undefined ? 1 : d); };
+var fmtPrice = function (x) { return x >= 100 ? x.toFixed(1) : x.toFixed(2); };
+var median = function (a) {
+  var s = a.slice().sort(function (x, y) { return x - y; });
+  var m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+var shipMedian = function (a) {
+  var s = a.slice().sort(function (x, y) { return x - y; });
+  return s[Math.floor(s.length / 2)];
+};
+
+/* ---------- 狀態 ---------- */
+var state = {
+  tab: "fin",
+  prices: {},        // code -> {price, prevClose}
+  priceDate: null,   // 證交所資料日期（西元 YYYY-MM-DD）
+  finR: 4.0, finMult: 1.2,
+  shipYld: 5.5, shipMult: 1.0
+};
+function priceOf(code, base) {
+  var r = state.prices[code];
+  return r ? r.price : base;
+}
+function chgHtml(code) {
+  var r = state.prices[code];
+  if (!r || r.prevClose === null || r.prevClose <= 0) return "";
+  var chg = ((r.price - r.prevClose) / r.prevClose) * 100;
+  if (Math.abs(chg) < 0.005) return ' <span class="chg-flat">持平</span>';
+  var up = chg > 0;
+  return ' <span class="' + (up ? "chg-up" : "chg-down") + '">' + (up ? "▲" : "▼") + fmt(Math.abs(chg), 2) + "%</span>";
+}
+
+/* ---------- 金融股計算（公式比照原報告） ---------- */
+function finCompute(co, price, r, mult) {
+  var anchors = [], aHist = null;
+  if (co.pbLo !== null && co.pbHi !== null) {
+    aHist = [co.bvps * (co.pbLo + 0.25 * (co.pbHi - co.pbLo)), co.bvps * (co.pbLo + 0.6 * (co.pbHi - co.pbLo))];
+    anchors.push(aHist);
+  }
+  var dRec, dOneLo, dOneHi;
+  if (co.recPay !== undefined && co.totalDiv !== undefined) {
+    dRec = (co.eps * co.recPay) / 100;
+    dOneLo = dOneHi = Math.max(co.totalDiv - dRec, 0);
+  } else {
+    var pay = ((co.payLo || 0) + (co.payHi || 0)) / 200;
+    dRec = co.eps * pay;
+    dOneLo = dOneHi = co.disp * pay;
+  }
+  if (co.divLo !== undefined && co.divHi !== undefined) {
+    dOneLo = Math.max(co.divLo - dRec, 0);
+    dOneHi = Math.max(co.divHi - dRec, 0);
+  }
+  var aDiv = [dRec / ((r + 0.5) / 100) + dOneLo, dRec / ((r - 0.5) / 100) + dOneHi];
+  anchors.push(aDiv);
+  var aFull = null;
+  if (co.fullBvps !== null) {
+    aFull = [co.fullBvps * (mult - 0.2), co.fullBvps * (mult + 0.2)];
+    anchors.push(aFull);
+  }
+  var lo = median(anchors.map(function (a) { return a[0]; }));
+  var hi = median(anchors.map(function (a) { return a[1]; }));
+  var mid = (lo + hi) / 2;
+  var dist = (price / mid - 1) * 100;
+  var mids = anchors.map(function (a) { return (a[0] + a[1]) / 2; });
+  var spread = Math.max.apply(null, mids) / Math.min.apply(null, mids);
+  var verdict, cls;
+  if (price < lo) { verdict = "區間下方"; cls = "good"; }
+  else if (price > hi) { verdict = "區間上方"; cls = "bad"; }
+  else {
+    var pos = (price - lo) / (hi - lo);
+    if (pos < 1 / 3) { verdict = "區間下緣"; cls = "good"; }
+    else if (pos > 2 / 3) { verdict = "區間上緣"; cls = "warn"; }
+    else { verdict = "區間中段"; cls = "warn"; }
+  }
+  if (co.hatch) { verdict = "帳面口徑・不可比"; cls = "warn"; }
+  var divDisp = "常態股利 " + fmt(dRec, 2) + " 元" +
+    (dOneHi > 0.005
+      ? "＋一次性增額 " + (Math.abs(dOneHi - dOneLo) > 0.005 ? fmt(dOneLo, 2) + "–" + fmt(dOneHi, 2) : fmt(dOneHi, 2)) + " 元（只加一次）"
+      : "");
+  var fullPb = price / co.fullBvpsEff;
+  var ny = (dRec / price) * 100;
+  var posScore = clamp(12.5 + (mid / price - 1) * 45, 0, 25);
+  var fullScore = clamp(((2.2 - fullPb) / 1.4) * 30, 0, 30);
+  var yldScore = clamp((ny / 6) * 15, 0, 15);
+  if (co.hatch) { posScore = Math.min(posScore, 10); yldScore = Math.min(yldScore, 8); }
+  var score = Math.round(posScore + fullScore + yldScore + co.fixedScore);
+  return {
+    co: co, price: price, aHist: aHist, aDiv: aDiv, aFull: aFull,
+    lo: lo, hi: hi, mid: mid, dist: dist, verdict: verdict, cls: cls, spread: spread,
+    dRec: dRec, divDisp: divDisp, score: score,
+    parts: [posScore, fullScore, yldScore, co.fixedScore],
+    fullPb: fullPb, pb: price / co.bvps, ny: ny
+  };
+}
+
+/* ---------- 航運計算（公式比照原報告） ---------- */
+function shipCompute(co, price, yld, mult) {
+  var y = ((co.g === "其他" ? yld - 0.5 : yld) / 100);
+  var aHist = co.bv * co.hist;
+  var aDiv = co.normEps > 0 ? (co.normEps * co.payout) / y : null;
+  var aFull = co.bv * co.full * mult;
+  var vals = [aHist, aDiv, aFull].filter(function (x) { return x !== null; });
+  var mid = shipMedian(vals);
+  var pb = price / co.bv;
+  var pos = clamp(12.5 + (mid / price - 1) * 45, 0, 25);
+  var pbs = clamp(((1.5 - pb) / 1.1) * 20, 0, 20);
+  var ny = co.normEps > 0 ? ((co.normEps * co.payout) / price) * 100 : 0;
+  var ys = clamp((ny / 6) * 20, 0, 20);
+  var score = Math.round(pos + pbs + ys + co.q + co.r);
+  var tag, cls;
+  if (score >= 70) { tag = "相對便宜"; cls = "good"; }
+  else if (score >= 45) { tag = "合理"; cls = "warn"; }
+  else { tag = "偏貴"; cls = "bad"; }
+  if (co.c === "2615" || co.c === "2605") { tag = "假便宜／景氣財"; cls = "bad"; }
+  if (co.c === "2601") { tag = "價值陷阱"; cls = "bad"; }
+  return {
+    co: co, price: price, aHist: aHist, aDiv: aDiv, aFull: aFull,
+    lo: mid * 0.9, hi: mid * 1.1, mid: mid,
+    dist: (price / mid - 1) * 100,
+    score: score, parts: [pos, pbs, ys, co.q, co.r], tag: tag, cls: cls,
+    pb: pb, ny: ny, roe: (co.eps / co.bv) * 100,
+    spread: Math.max.apply(null, vals) / Math.min.apply(null, vals)
+  };
+}
+
+/* ---------- 共用繪圖 ---------- */
+function rangeChartHtml(lo, hi, price, ticks, hatch, aria) {
+  var all = [lo, hi, price].concat(ticks.map(function (t) { return t.value; }));
+  var mn = Math.min.apply(null, all) * 0.94;
+  var mx = Math.max.apply(null, all) * 1.04;
+  var pc = function (v) { return ((v - mn) / (mx - mn)) * 100; };
+  var placed = ticks.map(function (t) {
+    return { ch: t.ch, cls: t.cls, value: t.value, tp: pc(t.value), lp: clamp(pc(t.value), 7, 93) };
+  }).sort(function (a, b) { return a.tp - b.tp; });
+  var i, prev, cur;
+  for (i = 1; i < placed.length; i++) {
+    prev = placed[i - 1]; cur = placed[i];
+    if (cur.lp < prev.lp + 13) cur.lp = prev.lp + 13;
+  }
+  for (i = placed.length - 1; i >= 0; i--) {
+    cur = placed[i]; prev = placed[i - 1];
+    if (cur.lp > 93) cur.lp = 93;
+    if (prev && prev.lp > cur.lp - 13) prev.lp = cur.lp - 13;
+  }
+  var html = '<div class="pr-wrap"><div class="pr-track" role="img" aria-label="' + aria + '">';
+  html += '<span class="pr-band' + (hatch ? " hatch" : "") + '" style="left:' + pc(lo) + '%;width:' + Math.max(pc(hi) - pc(lo), 1) + '%"></span>';
+  placed.forEach(function (t) {
+    html += '<span class="pr-tick tk-' + t.cls + '" style="left:' + t.tp + '%"></span>';
+  });
+  html += '<span class="pr-now" style="left:' + pc(price) + '%"></span></div>';
+  html += '<div class="pr-labs" aria-hidden="true">';
+  placed.forEach(function (t) {
+    html += '<span class="pr-lab tk-' + t.cls + '" style="left:' + t.lp + '%">' + t.ch +
+      (t.value >= 100 ? fmt(t.value, 0) : fmt(t.value)) + "</span>";
+  });
+  html += "</div></div>";
+  return html;
+}
+
+function legendHtml(bandText) {
+  return '<div class="legend">' +
+    '<span><span class="sw" style="height:14px;width:3px;background:var(--hist)"></span>歷＝歷史 P/B 尺</span>' +
+    '<span><span class="sw" style="height:14px;width:3px;background:repeating-linear-gradient(var(--div) 0 3px, transparent 3px 5px)"></span>股＝股利尺</span>' +
+    '<span><span class="sw" style="height:14px;width:5px;border-radius:2px;background:var(--full)"></span>全＝全貌淨值尺</span>' +
+    '<span><span class="sw" style="height:10px;width:10px;transform:rotate(45deg);background:var(--now)"></span>現價</span>' +
+    "<span>" + bandText + "</span></div>";
+}
+
+function scatterHtml(points, xLabel, yLabel, note) {
+  var W = 360, H = 250, L = 34, R = 16, T = 22, B = 34;
+  var xs = points.map(function (p) { return p.x; });
+  var ys = points.map(function (p) { return p.y; });
+  var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+  var y0 = Math.min.apply(null, ys.concat([0])), y1 = Math.max.apply(null, ys);
+  var xPad = (x1 - x0) * 0.14 || 1, yPad = (y1 - y0) * 0.18 || 1;
+  var X = function (v) { return L + ((v - (x0 - xPad)) / (x1 - x0 + 2 * xPad)) * (W - L - R); };
+  var Y = function (v) { return H - B - ((v - (y0 - yPad)) / (y1 - y0 + 2 * yPad)) * (H - T - B); };
+  var color = function (c) { return c === "good" ? "var(--good-text)" : c === "warn" ? "var(--warn-text)" : "var(--bad-text)"; };
+  var tickVals = function (a, b) { return [0, 1, 2, 3].map(function (i) { return a + ((b - a) * i) / 3; }); };
+  var tickFmt = function (v) { return Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1); };
+  var labels = points.map(function (p) {
+    return { label: p.label, cls: p.cls, px: X(p.x), py: Y(p.y), lx: X(p.x), ly: Y(p.y) - 9 };
+  });
+  for (var iter = 0; iter < 80; iter++) {
+    for (var i = 0; i < labels.length; i++) {
+      for (var j = i + 1; j < labels.length; j++) {
+        var a = labels[i], b = labels[j];
+        var dx = b.lx - a.lx, dy = b.ly - a.ly;
+        if (Math.abs(dx) < 44 && Math.abs(dy) < 13) {
+          var push = (13 - Math.abs(dy)) / 2 + 0.5;
+          var dir = dy >= 0 ? 1 : -1;
+          a.ly -= push * dir; b.ly += push * dir;
+          if (Math.abs(dx) < 30) { a.lx -= 1.2; b.lx += 1.2; }
+        }
+      }
+    }
+    labels.forEach(function (l) {
+      l.lx = clamp(l.lx, L + 16, W - R - 16);
+      l.ly = clamp(l.ly, T - 8, H - B - 4);
+      l.lx += (l.px - l.lx) * 0.04;
+      l.ly += (l.py - 9 - l.ly) * 0.04;
+    });
+  }
+  var s = '<svg class="scatter" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="位置圖：橫軸' + xLabel + "，縱軸" + yLabel + '">';
+  tickVals(y0, y1).forEach(function (v) {
+    s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="var(--border)" stroke-dasharray="2 4" opacity="0.6"/>' +
+      '<text x="' + (L - 4) + '" y="' + (Y(v) + 3.5) + '" text-anchor="end" font-size="10" fill="var(--dim)">' + tickFmt(v) + "</text>";
+  });
+  tickVals(x0, x1).forEach(function (v) {
+    s += '<text x="' + X(v) + '" y="' + (H - B + 14) + '" text-anchor="middle" font-size="10" fill="var(--dim)">' + tickFmt(v) + "</text>";
+  });
+  s += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="var(--border)"/>' +
+    '<line x1="' + L + '" y1="' + (T - 10) + '" x2="' + L + '" y2="' + (H - B) + '" stroke="var(--border)"/>' +
+    '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + xLabel + "</text>" +
+    '<text x="2" y="12" font-size="11" fill="var(--dim)">' + yLabel + "</text>";
+  labels.forEach(function (p) {
+    if (Math.abs(p.ly - (p.py - 9)) > 7) {
+      s += '<line x1="' + p.px + '" y1="' + p.py + '" x2="' + p.lx + '" y2="' + (p.ly + 3) + '" stroke="var(--dim)" stroke-width="0.7" opacity="0.6"/>';
+    }
+    s += '<circle cx="' + p.px + '" cy="' + p.py + '" r="5" fill="' + color(p.cls) + '" opacity="0.85"/>' +
+      '<text x="' + p.lx + '" y="' + p.ly + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text)">' + p.label + "</text>";
+  });
+  s += "</svg><p class=\"scatter-note\">" + note + "</p>";
+  return s;
+}
+
+function conclBoxHtml(title, cls, namesId, text) {
+  return '<div class="concl-box ' + cls + '"><div class="t">' + title + '</div>' +
+    '<div class="n" id="' + namesId + '"></div><p>' + text + "</p></div>";
+}
+function setNames(id, list, nameFn) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = list.length ? list.map(nameFn).join("、") : "（目前無）";
+}
+
+/* ---------- 金融股分頁 ---------- */
+function finSkeleton() {
+  return '' +
+  '<section aria-label="結論">' +
+    '<h2>結論：哪幾家比較 OK（依即時評分）</h2>' +
+    '<p class="concl-note">評分 50 分≈合理、60 分以上相對便宜、35 分以下偏貴或假便宜。相對位置判讀，非買賣建議。本頁為 13 家金控每日版（原報告 31 檔總覽不在此頁）。</p>' +
+    '<a class="detail-link" href="../financial/">看詳細報告（台灣金融股比較報告，每月更新位階、每季更新季報）→</a>' +
+    '<div class="concl-grid">' +
+      conclBoxHtml("真便宜，先看這幾家", "good", "fin-names-good",
+        "三錨同向偏低、全貌 P/B 接近 1 倍。凱基扣 AC 後被 CSM 補回；國票幾乎無隱藏損失，但配發約九成難維持。") +
+      conclBoxHtml("合理至合理偏貴", "warn", "fin-names-warn",
+        "現價多在區間中段。國泰 CSM 雙居冠屬合理不是便宜；中信殖利率最高但全貌 P/B 偏貴，有 CSM 支撐。") +
+      conclBoxHtml("假便宜與偏貴，別被帳面騙", "bad", "fin-names-bad",
+        "台新新光、玉山商譽撐起淨值，帳面便宜是假的；富邦、元大品質好但價格已反映。") +
+    "</div></section>" +
+  '<section aria-label="位置圖" class="card"><h2>位置圖：評分 × 常態殖利率</h2><div id="fin-scatter"></div></section>' +
+  '<section aria-label="股價區間推估" class="card">' +
+    "<h2>股價區間推估：13 家金控，現價落在哪</h2>" +
+    '<p class="desc">三把尺交叉估價——歷史 P/B、股利、全貌淨值（扣 AC、扣商譽、加 CSM）——取中位數帶當綜合區間；股利只算常態部分，一次性 FVOCI 處分增額只加一次。斜紋帶＝商譽墊高、帳面口徑不可比（台新新光、玉山），位置不代表便宜。區間是推估、不是目標價。</p>' +
+    '<div class="sliders">' +
+      '<div class="slider-row"><label for="fin-r">要求殖利率</label>' +
+      '<input id="fin-r" type="range" min="3" max="5" step="0.1" value="' + state.finR + '" aria-label="要求殖利率">' +
+      '<span class="val" id="fin-r-val"></span></div>' +
+      '<div class="slider-row"><label for="fin-mult">全貌淨值倍數</label>' +
+      '<input id="fin-mult" type="range" min="0.8" max="1.6" step="0.1" value="' + state.finMult + '" aria-label="全貌淨值倍數">' +
+      '<span class="val" id="fin-mult-val"></span></div>' +
+      '<button type="button" class="reset-btn" id="fin-reset" hidden>回到報告假設（4.0%／1.2 倍）</button>' +
+    "</div>" +
+    legendHtml("框＝綜合區間（中位數帶）") +
+    '<div id="fin-rows"></div>' +
+    '<p class="foot-note">每條線是該把尺估價的中點，線下同色小字標明是哪把尺與其價位，和現價對照即是價差；某家少一條線＝該尺缺席（合庫、元大無歷史錨；台新新光、玉山全貌錨不進中位數）。</p>' +
+  "</section>" +
+  '<section aria-label="綜合評分排序" class="card"><h2>綜合評分排序（即時重算）</h2>' +
+    '<p class="desc">權重：三錨位置 25、全貌 P/B 30、常態殖利率 15、歷史位階/ROE 15、風險品質 15。前三項隨股價與滑桿重算，後兩項維持報告基準（校準使基準價下總分與原報告一致）。</p>' +
+    '<div id="fin-scores"></div></section>' +
+  '<details class="card"><summary>明細展開：逐家三錨與假設</summary><div class="detail-list" id="fin-detail"></div></details>';
+}
+
+function updateFin() {
+  var calcs = FIN.map(function (co) { return finCompute(co, priceOf(co.code, co.price), state.finR, state.finMult); });
+  var byDist = calcs.slice().sort(function (a, b) { return a.dist - b.dist; });
+  var byScore = calcs.slice().sort(function (a, b) { return b.score - a.score; });
+  var nameFn = function (c) { return c.co.name + " " + c.score; };
+  setNames("fin-names-good", byScore.filter(function (c) { return c.score >= 60; }), nameFn);
+  setNames("fin-names-warn", byScore.filter(function (c) { return c.score >= 35 && c.score < 60; }), nameFn);
+  setNames("fin-names-bad", byScore.filter(function (c) { return c.score < 35; }), nameFn);
+
+  document.getElementById("fin-scatter").innerHTML = scatterHtml(
+    calcs.map(function (c) {
+      return { x: c.score, y: c.ny, label: c.co.name, cls: c.score >= 60 ? "good" : c.score >= 35 ? "warn" : "bad" };
+    }),
+    "綜合評分（越右越便宜）→", "常態殖利率 %",
+    "右上最好。常態殖利率＝常態股利÷現價（一次性處分增額不計入）；評分隨股價與下方滑桿即時重算。"
+  );
+
+  document.getElementById("fin-rows").innerHTML = byDist.map(function (c) {
+    var ticks = [];
+    if (c.aHist) ticks.push({ ch: "歷", cls: "hist", value: (c.aHist[0] + c.aHist[1]) / 2 });
+    ticks.push({ ch: "股", cls: "div", value: (c.aDiv[0] + c.aDiv[1]) / 2 });
+    if (c.aFull) ticks.push({ ch: "全", cls: "full", value: (c.aFull[0] + c.aFull[1]) / 2 });
+    return '<div class="row"><div class="row-head">' +
+      '<span class="name">' + c.co.name + "</span>" +
+      '<span class="meta">' + c.co.code + " · 現價 <b>" + fmtPrice(c.price) + "</b>" + chgHtml(c.co.code) + "</span>" +
+      '<span class="right"><b>' + fmt(c.lo) + "–" + fmt(c.hi) + ' 元</b><span class="pill ' + c.cls + '">' + c.verdict + "</span></span></div>" +
+      '<div class="row-sub">距中點 ' + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "%" +
+      (c.spread >= 1.5 ? " · 三錨分歧大（中點最高/最低 " + fmt(c.spread) + " 倍）" : "") +
+      (c.co.warn ? " · " + c.co.warn : "") + "</div>" +
+      rangeChartHtml(c.lo, c.hi, c.price, ticks, !!c.co.hatch,
+        c.co.name + "綜合區間 " + fmt(c.lo) + " 到 " + fmt(c.hi) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.verdict) +
+      "</div>";
+  }).join("");
+
+  document.getElementById("fin-scores").innerHTML = byScore.map(function (c) {
+    var barColor = c.score >= 60 ? "var(--good-text)" : c.score >= 35 ? "var(--warn-text)" : "var(--bad-text)";
+    return '<div class="score-row"><span class="name">' + c.co.name + ' <span class="code">' + c.co.code + "</span></span>" +
+      '<span class="score">' + c.score + "</span>" +
+      '<span class="score-bar"><span style="width:' + c.score + "%;background:" + barColor + '"></span></span>' +
+      '<span class="meta">現價 ' + fmtPrice(c.price) + " · P/B " + fmt(c.pb, 2) + " · 全貌 P/B " + fmt(c.fullPb, 2) +
+      " · 常態殖利率 " + fmt(c.ny, 2) + "%</span>" +
+      '<span class="verdict">' + c.co.verdict + "</span></div>";
+  }).join("");
+
+  document.getElementById("fin-detail").innerHTML = byScore.map(function (c) {
+    return '<div class="detail-item"><b>' + c.co.name + " " + c.co.code + '</b><div class="lines">' +
+      "<span>歷史 P/B 錨：" + (c.aHist ? fmt(c.aHist[0]) + "–" + fmt(c.aHist[1]) + " 元" : "缺席（五年區間未核實）") + "</span>" +
+      "<span>股利錨：" + fmt(c.aDiv[0]) + "–" + fmt(c.aDiv[1]) + " 元（" + c.co.divT + "；" + c.divDisp + "）</span>" +
+      "<span>全貌淨值錨：" + (c.aFull ? fmt(c.aFull[0]) + "–" + fmt(c.aFull[1]) + " 元" : "不進中位數") +
+      "（全貌 P/B " + c.co.fullPb + (c.co.gw ? "；" + c.co.gw : "") + "）</span>" +
+      '<span class="dim">帳面 BVPS ' + fmt(c.co.bvps, 2) + " · 常態 EPS " + fmt(c.co.eps, 2) +
+      " · 評分分項：位置 " + fmt(c.parts[0]) + "＋全貌 " + fmt(c.parts[1]) + "＋殖利率 " + fmt(c.parts[2]) + "＋固定 " + fmt(c.parts[3]) + "</span>" +
+      "</div></div>";
+  }).join("") +
+  '<p class="dim" style="font-size:13px;margin:0">口徑：歷史 P/B 錨＝帳面 BVPS × 五年 P/B 區間 25%–60% 位置；股利錨＝常態股利÷要求殖利率（±0.5 個百分點）＋一次性增額只加一次；全貌錨＝全貌 BVPS（扣 AC 未認列、扣商譽、加 CSM）× 倍數帶。AC 未認列損失除富邦為財報查證值外，其餘為推估。財報基準 2026 前三季、自結前 11 月，AC/OCI 為 2026Q3；假設待財報季大更新時修訂，股價更新不改變假設。</p>';
+
+  document.getElementById("fin-r-val").textContent = fmt(state.finR) + "%（帶 " + fmt(state.finR - 0.5) + "–" + fmt(state.finR + 0.5) + "%）";
+  document.getElementById("fin-mult-val").textContent = fmt(state.finMult) + " 倍（帶 " + fmt(state.finMult - 0.2) + "–" + fmt(state.finMult + 0.2) + " 倍）";
+  document.getElementById("fin-reset").hidden = (state.finR === 4.0 && state.finMult === 1.2);
+}
+
+/* ---------- 航運分頁 ---------- */
+function shipSkeleton() {
+  return '' +
+  '<section aria-label="結論">' +
+    "<h2>結論先行：便宜要分三種（依即時評分）</h2>" +
+    '<p class="concl-note">貨櫃三雄、散裝六家、其他四家。景氣位置：SCFI 3,881 點（2026-12-25）、BDI 3,248 點（2026-12-24）都在高檔，但 2027 運能增幅 +8.8% 大於需求 +6.2%，估價全面常態化，不用高點 EPS。</p>' +
+    '<a class="detail-link" href="../shipping/">看詳細報告（台灣航運業比較報告，每月更新位階、每季更新季報）→</a>' +
+    '<div class="concl-grid">' +
+      conclBoxHtml("資產真便宜", "good", "ship-names-good",
+        "股價只有淨值 0.61–0.88 倍，三錨中點高於現價。便宜來自市場不給循環股淨值倍數；但股利錨偏低，要靠資產與景氣兌現、不是靠配息。") +
+      conclBoxHtml("合理、景氣定價", "warn", "ship-names-warn",
+        "現價落在三錨區間中段或上緣。長榮配息率約五成、殖利率最高，但股價已近淨值且在 52 週高檔，賺的是景氣延續。") +
+      conclBoxHtml("假便宜／價值陷阱", "bad", "ship-names-bad",
+        "萬海、新興本益比 5–6 倍是景氣高點 EPS 墊出來的；益航 P/B 0.45 倍但持續虧損（本業有賺、虧在轉投資）。") +
+    "</div></section>" +
+  '<section aria-label="位置圖" class="card"><h2>位置圖：P/B × 近四季 ROE</h2><div id="ship-scatter"></div></section>' +
+  '<section aria-label="股價區間推估" class="card">' +
+    "<h2>股價區間推估（三把尺）</h2>" +
+    '<p class="desc">股利錨用跨景氣常態 EPS × 常態配發率÷要求殖利率，不用景氣高點 EPS；景氣財與處分利益只進淨值、不重複資本化。本業/業外已逐家拆解校正常態 EPS（新興業外占稅前 47%、台驊與榮運各 39%、萬海 20%）。</p>' +
+    '<div class="sliders">' +
+      '<div class="slider-row"><label for="ship-yld">要求殖利率</label>' +
+      '<input id="ship-yld" type="range" min="4" max="7" step="0.1" value="' + state.shipYld + '" aria-label="要求殖利率">' +
+      '<span class="val" id="ship-yld-val"></span></div>' +
+      '<div class="slider-row"><label for="ship-mult">全貌淨值倍數</label>' +
+      '<input id="ship-mult" type="range" min="0.8" max="1.2" step="0.01" value="' + state.shipMult + '" aria-label="全貌淨值倍數">' +
+      '<span class="val" id="ship-mult-val"></span></div>' +
+      '<button type="button" class="reset-btn" id="ship-reset" hidden>回到報告假設（5.5%／1.00 倍）</button>' +
+    "</div>" +
+    legendHtml("框＝三錨中點 ±10%") +
+    '<div id="ship-rows"></div>' +
+  "</section>" +
+  '<details class="card"><summary>明細展開：逐家三錨、假設與評分分項</summary><div class="detail-list" id="ship-detail"></div></details>';
+}
+
+function updateShip() {
+  var calcs = SHIP.map(function (co) { return shipCompute(co, priceOf(co.c, co.p), state.shipYld, state.shipMult); });
+  var byScore = calcs.slice().sort(function (a, b) { return b.score - a.score; });
+  var nameFn = function (c) { return c.co.n + " " + c.score; };
+  setNames("ship-names-good", byScore.filter(function (c) { return c.cls === "good"; }), nameFn);
+  setNames("ship-names-warn", byScore.filter(function (c) { return c.cls === "warn"; }), nameFn);
+  setNames("ship-names-bad", byScore.filter(function (c) { return c.cls === "bad"; }), nameFn);
+
+  document.getElementById("ship-scatter").innerHTML = scatterHtml(
+    calcs.map(function (c) { return { x: c.pb, y: c.roe, label: c.co.n, cls: c.cls }; }),
+    "P/B（越左越便宜）→", "ROE %",
+    "左上＝便宜又賺得多（但高 ROE 可能正是景氣高點）；右下＝貴又賺得少。P/B 隨股價移動，ROE 為報告基準。"
+  );
+
+  document.getElementById("ship-rows").innerHTML = byScore.map(function (c) {
+    var ticks = [{ ch: "歷", cls: "hist", value: c.aHist }];
+    if (c.aDiv !== null) ticks.push({ ch: "股", cls: "div", value: c.aDiv });
+    ticks.push({ ch: "全", cls: "full", value: c.aFull });
+    return '<div class="row"><div class="row-head">' +
+      '<span class="name">' + c.co.n + "</span>" +
+      '<span class="meta">' + c.co.c + " · " + c.co.g + " · 現價 <b>" + fmtPrice(c.price) + "</b>" + chgHtml(c.co.c) + "</span>" +
+      '<span class="right"><b>' + fmt(c.lo) + "–" + fmt(c.hi) + ' 元</b><span class="pill ' + c.cls + '">' + c.tag + " " + c.score + "</span></span></div>" +
+      '<div class="row-sub">距中點 ' + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
+      " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
+      (c.spread >= 1.5 ? " · 三錨分歧大（最高/最低 " + fmt(c.spread) + " 倍）" : "") + "</div>" +
+      rangeChartHtml(c.lo, c.hi, c.price, ticks, false,
+        c.co.n + "三錨中點 " + fmt(c.mid) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.tag) +
+      '<p class="row-note">' + c.co.note + "</p></div>";
+  }).join("");
+
+  document.getElementById("ship-detail").innerHTML = byScore.map(function (c) {
+    return '<div class="detail-item"><b>' + c.co.n + " " + c.co.c + '</b> <span class="dim">' + c.co.g + '</span><div class="lines">' +
+      "<span>歷史錨 " + fmt(c.aHist) + " 元 · 股利錨 " + (c.aDiv !== null ? fmt(c.aDiv) + " 元" : "無（常態 EPS 為零）") +
+      " · 全貌錨 " + fmt(c.aFull) + " 元 · 中點 " + fmt(c.mid) + " 元</span>" +
+      '<span class="dim">每股淨值 ' + fmt(c.co.bv) + " · 近四季 EPS " + fmt(c.co.eps, 2) +
+      " · 常態 EPS " + fmt(c.co.normEps) + " × 配發率 " + fmt(c.co.payout * 100, 0) + "%" +
+      " · 去年股利 " + fmt(c.co.div, 2) + " 元（殖利率 " + (c.price > 0 ? fmt((c.co.div / c.price) * 100, 2) : "—") + "%）</span>" +
+      '<span class="dim">評分分項：三錨位置 ' + fmt(c.parts[0]) + "＋P/B 位階 " + fmt(c.parts[1]) +
+      "＋常態殖利率 " + fmt(c.parts[2]) + "＋獲利品質 " + c.parts[3] + "＋財務風險 " + c.parts[4] + "＝" + c.score + "</span>" +
+      "</div></div>";
+  }).join("") +
+  '<p class="dim" style="font-size:13px;margin:0">公式：三錨位置 25＋P/B 位階 20＋常態殖利率 20＋獲利品質 15＋財務風險 20，50 分≈合理。財報基準 2026 前三季；常態 EPS 已依本業/業外拆解校正。假設待財報季大更新時修訂，股價更新不改變假設。</p>';
+
+  document.getElementById("ship-yld-val").textContent =
+    fmt(state.shipYld) + "%（帶 " + fmt(state.shipYld - 0.5) + "–" + fmt(state.shipYld + 0.5) + "%，物流承攬低 0.5%）";
+  document.getElementById("ship-mult-val").textContent =
+    fmt(state.shipMult, 2) + " 倍（帶 " + fmt(state.shipMult - 0.1, 2) + "–" + fmt(state.shipMult + 0.1, 2) + " 倍）";
+  document.getElementById("ship-reset").hidden = (state.shipYld === 5.5 && state.shipMult === 1.0);
+}
+
+/* ---------- 分頁切換 ---------- */
+function renderTab() {
+  var body = document.getElementById("tab-body");
+  document.getElementById("tab-fin").setAttribute("aria-selected", state.tab === "fin" ? "true" : "false");
+  document.getElementById("tab-ship").setAttribute("aria-selected", state.tab === "ship" ? "true" : "false");
+  if (state.tab === "fin") {
+    body.innerHTML = finSkeleton();
+    document.getElementById("fin-r").addEventListener("input", function (e) { state.finR = Number(e.target.value); updateFin(); });
+    document.getElementById("fin-mult").addEventListener("input", function (e) { state.finMult = Number(e.target.value); updateFin(); });
+    document.getElementById("fin-reset").addEventListener("click", function () {
+      state.finR = 4.0; state.finMult = 1.2;
+      document.getElementById("fin-r").value = "4.0";
+      document.getElementById("fin-mult").value = "1.2";
+      updateFin();
+    });
+    updateFin();
+  } else {
+    body.innerHTML = shipSkeleton();
+    document.getElementById("ship-yld").addEventListener("input", function (e) { state.shipYld = Number(e.target.value); updateShip(); });
+    document.getElementById("ship-mult").addEventListener("input", function (e) { state.shipMult = Number(e.target.value); updateShip(); });
+    document.getElementById("ship-reset").addEventListener("click", function () {
+      state.shipYld = 5.5; state.shipMult = 1.0;
+      document.getElementById("ship-yld").value = "5.5";
+      document.getElementById("ship-mult").value = "1.0";
+      updateShip();
+    });
+    updateShip();
+  }
+}
+document.getElementById("tab-fin").addEventListener("click", function () { state.tab = "fin"; renderTab(); });
+document.getElementById("tab-ship").addEventListener("click", function () { state.tab = "ship"; renderTab(); });
+
+/* ---------- 深色模式：跟隨系統，可手動切換（本次開啟有效） ---------- */
+var themeBtn = document.getElementById("theme-btn");
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeBtn.textContent = dark ? "淺色" : "深色";
+}
+applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+themeBtn.addEventListener("click", function () {
+  applyTheme(document.documentElement.dataset.theme !== "dark");
+});
+
+/* ---------- 抓價：證交所 OpenAPI（上市）＋櫃買 OpenAPI（正德上櫃） ----------
+   都是最近收盤價，不是盤中即時價；抓不到就保留上次價格／報告基準價並顯示原因。 */
+var TWSE_URL = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL";
+var TPEX_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes";
+var WANTED = {};
+FIN.forEach(function (co) { WANTED[co.code] = true; });
+SHIP.forEach(function (co) { WANTED[co.c] = true; });
+
+function rocToIso(d) {
+  // 民國日期 1151231 -> 2026-12-31
+  if (!/^\d{7}$/.test(d || "")) return null;
+  return (Number(d.slice(0, 3)) + 1911) + "-" + d.slice(3, 5) + "-" + d.slice(5, 7);
+}
+function parseNum(s) {
+  var n = parseFloat(String(s).replace(/,/g, ""));
+  return isFinite(n) ? n : null;
+}
+function fetchJson(url) {
+  return fetch(url, { cache: "no-store" }).then(function (res) {
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  });
+}
+
+var fetching = false;
+function updatePrices() {
+  if (fetching) return;
+  fetching = true;
+  var btn = document.getElementById("update-btn");
+  var mainEl = document.getElementById("price-main");
+  var subEl = document.getElementById("price-sub");
+  var errEl = document.getElementById("price-err");
+  btn.disabled = true;
+  btn.textContent = "更新中…";
+  errEl.hidden = true;
+
+  var twseOk = false, tpexOk = false, twseErr = null;
+
+  var twseP = fetchJson(TWSE_URL).then(function (rows) {
+    var found = 0, date = null;
+    rows.forEach(function (row) {
+      if (!WANTED[row.Code]) return;
+      var close = parseNum(row.ClosingPrice);
+      if (close === null || close <= 0) return;
+      var change = parseNum(row.Change);
+      state.prices[row.Code] = { price: close, prevClose: change === null ? null : close - change };
+      date = rocToIso(row.Date) || date;
+      found++;
+    });
+    if (!found) throw new Error("證交所回傳資料中找不到這 26 檔");
+    state.priceDate = date;
+    twseOk = true;
+  }).catch(function (e) { twseErr = e; });
+
+  var tpexP = fetchJson(TPEX_URL).then(function (rows) {
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].SecuritiesCompanyCode === "2641") {
+        var close = parseNum(rows[i].Close);
+        if (close !== null && close > 0) {
+          var change = parseNum(rows[i].Change);
+          state.prices["2641"] = { price: close, prevClose: change === null ? null : close - change };
+          tpexOk = true;
+        }
+        break;
+      }
+    }
+  }).catch(function () { /* 櫃買未開放跨站讀取時走這裡，正德保留基準價 */ });
+
+  Promise.all([twseP, tpexP]).then(function () {
+    fetching = false;
+    btn.disabled = false;
+    btn.textContent = "更新股價";
+    var now = new Intl.DateTimeFormat("zh-TW", {
+      timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+    if (twseOk) {
+      mainEl.textContent = "股價：" + (state.priceDate || "最近交易日") + " 最近收盤價（證交所 OpenAPI，非盤中即時）";
+    } else if (state.priceDate) {
+      mainEl.textContent = "股價：" + state.priceDate + " 最近收盤價（證交所 OpenAPI，非盤中即時）";
+    } else {
+      mainEl.textContent = "尚未抓到股價，顯示報告基準價（2026-12-31 封關）";
+    }
+    subEl.textContent = "財報假設基準 2026 前三季（金融含自結前 11 月），股價更新不改變假設 · 抓取於 " + now;
+    var errs = [];
+    if (!twseOk) {
+      errs.push("證交所抓取失敗" + (twseErr && twseErr.message ? "（" + twseErr.message + "）" : "") +
+        "，顯示" + (state.priceDate ? "上次抓到的價格" : "報告基準價") + "，可按「更新股價」重試。");
+    }
+    if (!tpexOk && !state.prices["2641"]) {
+      errs.push("正德（2641 上櫃）櫃買 OpenAPI 未開放跨站讀取，顯示基準價 15.80（2026-12-31）。");
+    }
+    if (errs.length) {
+      errEl.textContent = errs.join(" ");
+      errEl.hidden = false;
+    }
+    renderTab();
+  });
+}
+document.getElementById("update-btn").addEventListener("click", updatePrices);
+
+renderTab();
+updatePrices();
+</script>
+</body>
+</html>
