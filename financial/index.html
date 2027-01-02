@@ -287,7 +287,8 @@ html[data-theme="dark"] .seg-ac{background:#2f6ea3}
 /* 股價區間推估 */
 #prTable{min-width:0}#prTable th,#prTable td{white-space:normal;font-size:13px;padding:7px 6px}
 
-.pr{margin:22px 0 6px}
+.pr{margin:22px 0 6px;--tk-hist:#2f6ea3;--tk-div:#0e7c61;--tk-full:#7a4fa3}
+html[data-theme="dark"] .pr{--tk-hist:#82bce8;--tk-div:#4fd1a5;--tk-full:#c4a3e8}
 .pr h3{margin:0 0 4px;font-size:19px}
 .pr-ctrl{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;background:var(--surface2);
  border-radius:12px;padding:12px 16px;margin:12px 0 6px;font-size:14px}
@@ -298,15 +299,36 @@ html[data-theme="dark"] .pr-ctrl output{color:#8fc7f2}
 .pr-row{display:grid;grid-template-columns:104px 1fr 168px;gap:12px;align-items:center;
  padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .pr-row .pn{font-weight:900}.pr-row .pn small{display:block;color:var(--muted);font-weight:500;font-size:12px}
-.pr-track{position:relative;height:24px;background:var(--surface2);border:1px solid var(--line);border-radius:6px}
+.pr-chart{min-width:0}
+.pr-track{display:block;position:relative;height:24px;background:var(--surface2);border:1px solid var(--line);border-radius:6px}
 .pr-band{position:absolute;top:4px;bottom:4px;border-radius:4px;background:var(--chip);
  border:1.5px solid var(--navy)}
 html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 .pr-band.hatch{background:repeating-linear-gradient(45deg,var(--chip) 0 6px,var(--warn-bg) 6px 12px);
  border-color:var(--warn);border-style:dashed}
-.pr-tick{position:absolute;top:1px;bottom:1px;width:2px;background:var(--muted);
- transform:translateX(-50%);opacity:.85;z-index:1}
-.pr-legend{font-size:12px;color:var(--muted);margin:8px 0 0}
+/* 三把尺各有顏色＋線型，線下同色小字直接標明，不靠圖例記憶：
+   歷＝藍實線、股＝綠虛線、全＝紫粗線 */
+.pr-tick{position:absolute;top:0;bottom:0;width:3px;transform:translateX(-50%);z-index:1}
+.pr-tick.tk-hist{background:var(--tk-hist)}
+.pr-tick.tk-div{background:repeating-linear-gradient(to bottom,var(--tk-div) 0 4px,transparent 4px 7px)}
+.pr-tick.tk-full{background:var(--tk-full);width:4px}
+.pr-labs{display:block;position:relative;height:15px;margin-top:1px}
+.pr-lab{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:900;line-height:15px}
+.pr-lab.tk-hist{color:var(--tk-hist)}
+.pr-lab.tk-div{color:var(--tk-div)}
+.pr-lab.tk-full{color:var(--tk-full)}
+.pr-legend{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;
+ font-size:13px;font-weight:700;margin:10px 0 2px}
+.pr-legend .lg{display:inline-flex;align-items:center;white-space:nowrap}
+.lg-tick{display:inline-block;width:3px;height:15px;margin-right:5px;border-radius:1px}
+.lg-tick.tk-hist{background:var(--tk-hist)}
+.lg-tick.tk-div{background:repeating-linear-gradient(to bottom,var(--tk-div) 0 4px,transparent 4px 7px)}
+.lg-tick.tk-full{background:var(--tk-full);width:4px}
+.lg-band{display:inline-block;width:20px;height:11px;margin-right:5px;border-radius:3px;
+ background:var(--chip);border:1.5px solid var(--navy)}
+html[data-theme="dark"] .lg-band{border-color:#5aa9e6}
+.lg-now{color:var(--accent);margin-right:4px}
+.pr-legend .lg-note{font-weight:500;color:var(--muted);font-size:12px;white-space:normal}
 .pr-now{position:absolute;top:50%;width:13px;height:13px;background:var(--accent);
  border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--ink);
  transform:translate(-50%,-50%) rotate(45deg);z-index:2}
@@ -320,7 +342,7 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
  .pr-row .pn{white-space:nowrap}
  .pr-val{min-width:0}
  .pr-val small{overflow-wrap:anywhere}
- .pr-track{grid-column:1/-1;order:3}
+ .pr-chart{grid-column:1/-1;order:3}
  .pr-ctrl input[type=range]{width:120px}
 }
 /* 綜合評分表：手機改直向卡片，不左右滑 */
@@ -339,6 +361,7 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
  #rescore td:nth-child(3){grid-column:1/-1;text-align:left;min-width:0;color:var(--muted);font-size:13px}
 }
 </style>
+<link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
@@ -426,7 +449,7 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 <label>要求殖利率 <input type="range" id="prYield" min="3" max="5" step="0.1" value="4" aria-label="要求殖利率（百分比）"><output id="prYieldOut"></output></label>
 <label>全貌淨值倍數 <input type="range" id="prMult" min="0.8" max="1.6" step="0.1" value="1.2" aria-label="全貌淨值倍數中心值"><output id="prMultOut"></output></label>
 </div>
-<p class="pr-legend">軌道細線＝三把尺各自的中點，散得越開代表三錨分歧越大，區間越不能照單全收。</p>
+<p class="pr-legend"><span class="lg"><i class="lg-tick tk-hist"></i>歷＝歷史 P/B 尺</span><span class="lg"><i class="lg-tick tk-div"></i>股＝股利尺</span><span class="lg"><i class="lg-tick tk-full"></i>全＝全貌淨值尺</span><span class="lg"><span class="lg-now">◆</span>現價</span><span class="lg"><i class="lg-band"></i>綜合區間</span><span class="lg-note">每條線是該把尺估價的中點，線下同色小字標明是哪把尺；三線散得越開分歧越大，某家少一條線＝該尺缺席（見下方說明）。</span></p>
 <div id="prBox"></div>
 <details class="note-acc"><summary>說明：三把尺怎麼算、逐家錨點</summary>
 <p class="sub" style="margin-top:10px"><strong>歷史 P/B 錨</strong>＝帳面 BVPS × 五年 P/B 區間 25%–60% 位置（合庫、元大區間未核實，此錨缺席，區間只剩兩錨要打折看）。<strong>股利錨</strong>＝常態股利（今年帳面 EPS × 配發率）÷ 要求殖利率（±0.5 個百分點）＋一次性 FVOCI 處分增額只加一次；無指引者配發率用前一年現金配發率（台新新光 52.4%、合庫 58.8%），國票用五年平均約 72.5%。<strong>全貌錨</strong>＝全貌 BVPS × 1.0–1.4 倍；台新新光、玉山商譽全扣後全貌淨值過低，此錨不進中位數，改標帳面口徑不可比。台新新光商譽情境：全扣每股 6.58 元、認一半約 19.2 元、全算約 33.40 元。</p>
@@ -2263,18 +2286,37 @@ function drawPriceRange(){
  computed.forEach(function(x){
   var c=x.c,lo=x.lo,hi=x.hi,dist=x.dist,verdict=x.verdict,cls=x.cls,mn=x.mn,mx=x.mx;
   var bl=(lo-mn)/(mx-mn)*100,bw=(hi-lo)/(mx-mn)*100,nl=(c.price-mn)/(mx-mn)*100;
-  var ticks="";
-  [["歷史錨中點",x.aHist],["股利錨中點",x.aDiv],["全貌錨中點",x.aFull]].forEach(function(t){
-   if(!t[1])return;
-   var tp=((t[1][0]+t[1][1])/2-mn)/(mx-mn)*100;
-   ticks+='<span class="pr-tick" title="'+t[0]+' '+prFmt((t[1][0]+t[1][1])/2)+' 元" style="left:'+tp.toFixed(1)+'%"></span>';
+  /* 三把尺分色分線型，線下同色小字（歷／股／全）直接標明；
+     兩線太近時小字左右錯開至少 6%，靠同色對回自己的線 */
+  var tickDefs=[["歷","歷史 P/B 錨",x.aHist,"hist"],["股","股利錨",x.aDiv,"div"],["全","全貌淨值錨",x.aFull,"full"]];
+  var tickList=[];
+  tickDefs.forEach(function(t){
+   if(!t[2])return;
+   var midV=(t[2][0]+t[2][1])/2;
+   tickList.push({ch:t[0],name:t[1],cls:t[3],mid:midV,tp:(midV-mn)/(mx-mn)*100});
+  });
+  var labPos=tickList.slice().sort(function(a,b){return a.tp-b.tp;});
+  labPos.forEach(function(t,i){
+   t.lp=Math.max(2,Math.min(98,t.tp));
+   if(i>0&&t.lp<labPos[i-1].lp+6)t.lp=labPos[i-1].lp+6;
+  });
+  for(var li=labPos.length-1;li>=0;li--){
+   if(labPos[li].lp>98)labPos[li].lp=98;
+   if(li>0&&labPos[li-1].lp>labPos[li].lp-6)labPos[li-1].lp=labPos[li].lp-6;
+  }
+  var ticks="",labs="",anchorText="";
+  tickList.forEach(function(t){
+   ticks+='<span class="pr-tick tk-'+t.cls+'" title="'+t.name+'中點 '+prFmt(t.mid)+' 元" style="left:'+t.tp.toFixed(1)+'%"></span>';
+   labs+='<span class="pr-lab tk-'+t.cls+'" style="left:'+t.lp.toFixed(1)+'%">'+t.ch+'</span>';
+   anchorText+=(anchorText?"、":"")+t.name+"中點 "+prFmt(t.mid)+" 元";
   });
   var diverge=x.spread>=1.5?"三錨分歧大（中點最高/最低 "+x.spread.toFixed(1)+" 倍）":"";
   rows+='<div class="pr-row"><span class="pn">'+c.name+'<small>'+c.code+' · 現價 '+c.price.toFixed(2)+'</small></span>'
-   +'<span class="pr-track" role="img" aria-label="'+c.name+'綜合區間 '+prFmt(lo)+' 到 '+prFmt(hi)+' 元，現價 '+c.price.toFixed(2)+' 元，'+verdict+(diverge?"，"+diverge:"")+'">'
+   +'<span class="pr-chart"><span class="pr-track" role="img" aria-label="'+c.name+'綜合區間 '+prFmt(lo)+' 到 '+prFmt(hi)+' 元，現價 '+c.price.toFixed(2)+' 元，'+verdict+'；'+anchorText+(diverge?"，"+diverge:"")+'">'
    +'<span class="pr-band'+(c.hatch?' hatch':'')+'" style="left:'+bl.toFixed(1)+'%;width:'+bw.toFixed(1)+'%"></span>'
    +ticks
    +'<span class="pr-now" style="left:'+nl.toFixed(1)+'%"></span></span>'
+   +'<span class="pr-labs" aria-hidden="true">'+labs+'</span></span>'
    +'<span class="pr-val"><b>'+prFmt(lo)+'–'+prFmt(hi)+' 元</b> <span class="pill '+cls+'">'+verdict+'</span>'
    +'<small>距中點 '+(dist>=0?'+':'')+dist.toFixed(0)+'%'+(diverge?' · '+diverge:'')+(c.warn?' · '+c.warn:'')+'</small></span></div>';
   function cell(a){return a?prFmt(a[0])+'–'+prFmt(a[1]):'<span class="na">不進中位數／未核實</span>';}
