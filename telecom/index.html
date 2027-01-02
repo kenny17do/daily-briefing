@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="電信公用報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>台灣電信公用事業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#54687a;--line:#d5dfe8;--navy:#0d3b5c;--blue:#1d5fd1;--green:#0a7d4f;--purple:#7c3aed;--amber:#b45309;--chip:#e8eef3;--good:#e1f1e7;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e9f0f6;--mut:#a3b5c5;--line:#2b3c4c;--navy:#8fc3e5;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 52px}h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:24px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.65}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:42px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tabs button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}body.dark .tabs button.on{color:#0d141b}
+.panel{display:none}.panel.on{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.7}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.kpi .n{font-size:21px;font-weight:800}.kpi .l{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.55}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.rrow{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:15.5px}.rmeta{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip)}.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.rnote{color:var(--mut);font-size:13px;line-height:1.55;margin-top:3px}
+.track{position:relative;height:54px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.8}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}.anchor span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.score{display:grid;grid-template-columns:112px 42px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.score:last-child{border-bottom:0}
+.snum{font-size:20px;font-weight:800;text-align:right}.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative}.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--amber)}
+.snote{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.55;margin-top:-4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.nums div{background:var(--chip);border-radius:9px;padding:8px}.nums b{display:block;font-size:15.5px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.7;margin:6px 0}
+.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:42px}details div{font-size:14px;line-height:1.8;padding-bottom:12px}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}.sliders label{font-weight:800;font-size:16px;display:block;margin-top:8px}.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}.sliders .val{color:var(--navy);font-weight:800;font-size:17px}
+.orow{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.orow:last-child{border-bottom:0}
+.obar{position:relative;height:18px;background:var(--chip);border-radius:6px;margin:8px 0 4px}.obar .zero{position:absolute;left:40%;top:-3px;width:2px;height:24px;background:var(--mut)}.obar .fill{position:absolute;top:3px;height:12px;border-radius:4px}
+a{color:var(--blue)}
+@media(max-width:760px){.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}}
+</style></head><body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div><div class="wrap">
+<div class="top"><div><h1>台灣電信公用事業比較報告</h1>
+<div class="sub">13 家：電信寡占 3 家＋瓦斯定存 5 家＋電力綠能 5 家（含泓德能源）· 財報基準 2026 前三季 · 股價 2026-12-31 收盤 · 推估標明方法 · 綠能組已加槓桿風險重評分（2027-01-02）· 森霸電力 8391 為公開發行未上市櫃、無市場價格，以欣雄 8908 遞補湊 13 家</div></div>
+<button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<div class="tabs" id="tabs">
+<button data-p="home" class="on" type="button">位置圖與結論</button>
+<button data-p="cards" type="button">逐家卡片</button>
+<button data-p="cycle" type="button">capex 與政策</button>
+<button data-p="opnon" type="button">本業／業外</button>
+<button data-p="detail" type="button">明細展開</button>
+</div>
+
+<section class="panel on" id="p-home">
+<h2>結論先行：電信被避風港買貴了，瓦斯才是定存價，綠能便宜要先扣槓桿</h2>
+<div class="verdict">
+<div class="vbox w"><b>電信寡占</b><p>三雄 2026 年同創歷史天價、封關收紅，是資金避風港定價、不是便宜價。<b>中華電</b>174.5 元、本益比 32.0 倍、殖利率僅 3.0%，三錨全在現價下方，品質最好但最貴，買的是 IDC/AI 與防禦性。<b>台灣大</b>129 元相對合理（前三季 EPS 4.26 元居三雄之首、含 momo），<b>遠傳</b>103 元略高於三錨中點；三家股利紀律都好，但要求殖利率 4% 時股利錨都撐不起現價。</p></div>
+<div class="vbox g"><b>瓦斯定存</b><p>五家本益比 12–21 倍、殖利率 3.7–5.1%，是這份報告裡最像「定存」的價格。<b>欣高</b>殖利率 5.13% 最高、<b>大台北</b>P/B 0.90 倍唯一低於淨值，兩家相對便宜，但要留意大台北、欣高獲利業外占比高（投資收益），本業售氣其實平穩微減。<b>欣泰</b>本業最乾淨、配發率約 95%，但 P/B 3.1 倍偏貴；<b>欣雄</b>2026 年 10 月轉上市、工業用戶占比高、負債比 65% 最高，成長性換槓桿。</p></div>
+<div class="vbox b"><b>電力綠能（已扣槓桿風險）</b><p><b>便宜／合理且槓桿風險可控：</b><b>上緯控股</b>78 分不扣分——負債比 11.3%、淨現金約 10 億，P/B 0.32 倍的折價不是槓桿造成的，風險在資產再部署與本業虧損，不在償債。<b>台汽電</b>扣 3 分後 61 分，利息保障 6.4 倍、IPP 售電給台電，是組內唯一公用事業定價，但負債比升至 60.5%、近四季 FCF 為負，不能當無風險。<b>寶晶能源</b>扣 6 分後 47 分，屬專案融資型（CPPA 售電），價格合理、槓桿有現金流對應，折扣在興櫃流動性。<br><b>便宜但槓桿風險高：</b><b>泓德</b>P/B 0.59 倍看似折價深，扣 16 分後只剩 32 分——淨負債／EBITDA 約 13.8 倍、利息保障 0.3 倍、近四季 FCF −23 億，折價是槓桿的補償、不是禮物。<b>雲豹</b>扣 12 分後 5 分觸底，現價還高於三錨合成，既不便宜、槓桿又高。</p></div>
+</div>
+
+<h2>綠能槓桿風險重評分：先分型，再扣分</h2>
+<p class="sub">高負債有兩種。<b>專案融資型</b>：電廠已商轉、躉購／CPPA／PPA 鎖定售電現金流，借款以未來電費償還，看利息保障與淨負債／EBITDA 是否被合約現金流覆蓋。<b>開發商型</b>：還在開發、建置、等案子成交，借款在公司層級、短債與公司債占比高，現金流靠工程認列與再融資，利率與政策一變就卡住。另有<b>資產型</b>（上緯）根本沒有槓桿問題。扣分只加在電力綠能組，電信與瓦斯組評分不變；滑桿重算價格分時，槓桿扣分固定不變。</p>
+<div class="card" id="levChart"></div>
+<p class="sub">口徑：淨負債＝有息負債（短期＋長期借款＋公司債）−現金，不含租賃負債（雲豹租賃負債另約 22 億，計入後倍數更高）；EBITDA＝營業利益＋折舊攤銷，前三季年化（寶晶為上半年年化），屬推估；利息保障＝營業利益÷利息費用／財務成本（同期間）；FCF＝營業現金流−資本支出，近四季（寶晶資本支出未逐項取得，標推估）。雲豹狹義 FCF 近四季約 0，但前三季投資活動淨流出 18.7 億、靠籌資流入 19.3 億支應——開發商的現金消耗不只在資本支出科目，這正是扣分理由。台汽電近四季 FCF −10 億與併入三家 IPP 後的營運資金波動有關，利息保障仍有 6.4 倍，故只扣 3 分；若 FCF 連續兩季未轉正，應再加重扣分。</p>
+<div class="card"><p style="margin:0;font-size:14px;line-height:1.8"><b>台汽電為何風險相對低（但不是零）：</b>台電持股逾 27% 為最大股東；2026 年 1 月起併入森霸、星能、星元三家民營電廠（持股 60–64%），收入主體是 IPP 依 PPA 售電給台電的合約現金流，不是等案子成交的開發收入；前三季營業利益 37.9 億、利息保障 6.4 倍，償債來源看得見。相對低不等於低槓桿：併入 IPP 後負債比由 48.8% 升至 60.5%、淨負債約 208 億、淨負債／EBITDA 年化約 3.4 倍（近四季口徑約 4.8 倍），且轉投資 IPP 的 PPA 將陸續到期、後續條件未定。結論是「合約型槓桿、覆蓋充足」，與泓德、雲豹的「公司層級槓桿、覆蓋不足」分開評。</p></div>
+<h2>產業位置：特許現金流，三種不同的貴法</h2>
+<div class="kpis">
+<div class="kpi"><div class="n">32.0 倍</div><div class="l">中華電 12/31 本益比（台灣大 23.5、遠傳 24.6）；電信三雄 2026 年同創歷史新高，避風港溢價寫在價格裡</div></div>
+<div class="kpi"><div class="n">5.13%</div><div class="l">欣高現金殖利率，13 家中瓦斯組最高；瓦斯組殖利率 3.7–5.1%、本益比 12–21 倍，定存定價未被搶貴</div></div>
+<div class="kpi"><div class="n">−2.31 / −1.86</div><div class="l">雲豹／泓德 2026 前三季 EPS（元）；兩家營業利益皆為正，但利息保障僅 0.8／0.3 倍，槓桿扣分後雲豹 5 分、泓德 32 分</div></div>
+<div class="kpi"><div class="n">0.32 倍</div><div class="l">上緯控股 P/B（淨值約 285 元）；2025 年處分上緯新材 59.21% 股權，帳上是現金資產、不是本業獲利</div></div>
+</div>
+<p class="sub" style="margin-top:8px">判讀：這組的共同點是特許／寡占、現金流穩、配息紀律好，所以尺換成現金流尺——歷史錨用常態 EPS × 歷史本益比區間（電信 23–26 倍、瓦斯 14–19 倍、電力綠能 14–20 倍，推估）、股利錨用常態 EPS × 常態配發率 ÷ 要求殖利率，並以現金殖利率交叉驗證（綠能組另以淨負債／EBITDA、利息保障與 FCF 扣槓桿風險分）、全貌錨用調整淨值（淨值 × 係數，反映轉投資電廠、投資資產與負債比，推估）。三錨加權合成位置（一般公司歷 35%／股 40%／全 25%；綠能虧損與資產型公司全貌權重提高至 50–70%，因 EPS 錨失真）。電信的貴是避風港溢價、瓦斯的便宜是成長低、綠能的便宜多半是業外虧損與槓桿風險的折價，扣完槓桿分才算數——三種貴法不能用同一句話結案。</p>
+
+<h2>三把尺位置圖</h2>
+<div class="legend"><span><span style="color:var(--blue);font-weight:800">┃歷</span> 歷史本益比錨</span><span><span style="color:var(--green);font-weight:800">┃股</span> 股利錨</span><span><span style="color:var(--purple);font-weight:800">┃全</span> 全貌（調整淨值）錨</span><span><span style="color:#d97706;font-weight:800">◆</span> 2026-12-31 收盤</span><span>框＝三錨區間</span></div>
+<div class="sliders">
+<label for="yieldRange">要求殖利率（股利錨）</label><div class="val" id="yieldVal">4.0%</div>
+<input type="range" id="yieldRange" min="3" max="6" step="0.1" value="4" aria-label="要求殖利率">
+<label for="fullRange">全貌錨倍數</label><div class="val" id="fullVal">1.00×</div>
+<input type="range" id="fullRange" min="0.8" max="1.2" step="0.01" value="1" aria-label="全貌錨倍數">
+<div class="sub">拉動滑桿即時重算位置圖與評分。要求殖利率越高，股利錨越低；全貌倍數調整轉投資／資產價值認定。</div>
+</div>
+<div class="card" id="posChart"></div>
+
+<h2>綜合評分（價格位置＋品質＋風險）</h2>
+<div class="card" id="scores"></div>
+<p class="sub">評分方法：以現價相對三錨加權合成位置的差距為主軸（低於合成位置加分、高於扣分），再依股利穩定度、本業純度與政策／流動性風險人工調整；電力綠能組另加槓桿風險扣分（台汽電 −3、寶晶 −6、雲豹 −12、泓德 −16、上緯 0，依淨負債／EBITDA、利息保障、FCF 與借款型態判定，見上方重評分表），其他組別不變。滑桿變動時價格分即時重算、品質調整與槓桿扣分不變。分數是相對排序工具，不是目標價。</p>
+</section>
+
+<section class="panel" id="p-cards"><h2>逐家卡片</h2><div class="grid" id="cards"></div></section>
+
+<section class="panel" id="p-cycle">
+<h2>capex 週期、股利穩定度與政策風險</h2>
+<div class="card"><h3>電信：5G 高峰已過，capex 轉向 IDC／AI</h3>
+<p style="font-size:14px;line-height:1.8;margin:6px 0">三雄前三季營收與獲利同步成長，成長引擎從行動通訊轉到資通訊：中華電 AIDC 專案、海外 ICT 與海纜挹注，前三季營收 1,889.5 億元年增 10.85%、EPS 4.25 元；台灣大企業服務與 AIDC 成長、EPS 4.26 元；遠傳資通訊營收年增、EPS 3.16 元。capex 強度判讀：5G 建設高峰過後，資本支出轉向資料中心與 AI 基礎設施，金額大但有合約收入對應；風險是 IDC 競爭與電價成本。股利穩定度三家皆高（配發率約九成上下），但現價殖利率只剩 3.0–3.7%，安全邊際薄。</p></div>
+<div class="card"><h3>瓦斯：售價管制、用戶緩增，純定存邏輯</h3>
+<p style="font-size:14px;line-height:1.8;margin:6px 0">天然氣售價受管制（價差多年未調整）、氣源單一（中油）、用戶成長隨建案完工放緩，電器取代瓦斯是長期逆風；capex 主要是管線維護與用戶裝置，強度低、現金流可預測。股利穩定度高，但大台北、欣高、欣天然的獲利有相當部分來自投資收益與業外，配息能力要看本業加投資組合一起看。欣雄工業用戶占比高，景氣連動比家庭用戶型瓦斯公司強，負債比 65% 也是組內最高。</p></div>
+<div class="card"><h3>電力綠能：政策是命門，槓桿型態決定生死</h3>
+<p style="font-size:14px;line-height:1.8;margin:6px 0"><b>專案融資型（台汽電、寶晶）：</b>台汽電併入森霸、星能、星元三家 IPP 後，PPA 售電給台電是收入主體，利息保障 6.4 倍；寶晶售電逾 95% 走企業 CPPA、光儲標案商轉，利息保障 3.1 倍（EBITDA 口徑 6.0 倍）。兩家負債比都不低（60.5%／68.8%），但借款有合約電費對應，風險在合約到期續約與躉購／CPPA 價格，不是當期償債。<b>開發商型（雲豹、泓德）：</b>售電占比雖升至五成上下（雲豹發售電 53.6%、泓德售電 41.5%），借款仍在公司層級——雲豹短期借款 32.4 億、泓德短期借款 36.3 億加公司債 26.1 億與特別股負債 11.9 億（6 月底），利息保障 0.8／0.3 倍，工程收入一延遲就要靠再融資。capex 之外，投資活動流出（雲豹前三季 18.7 億）也是現金消耗，FCF 要連投資流出一起看。<b>資產型（上緯）：</b>負債比 11.3%、淨現金，capex 與政策風險都不是重點，重點是 209.7 億上緯新材持股的價值與再部署。政策風險排序：開發商最高、專案融資型次之（合約到期時點）、上緯與台汽電最低。</p></div>
+</section>
+
+<section class="panel" id="p-opnon">
+<h2>本業／業外拆解（2026 前三季，合併財報）</h2>
+<p class="sub">業外占稅前比重＝營業外收入及支出 ÷ 稅前淨利。負值代表業外拖累；虧損公司（雲豹、泓德、上緯）比重失真，改看營業利益本身。寶晶能源為興櫃、僅揭露半年報，本頁不列其前三季拆解。</p>
+<div class="card" id="opnon"></div>
+<div class="card"><p style="margin:0;font-size:14px;line-height:1.8"><b>判讀：</b>電信三雄業外占比接近零，EPS 就是本業賺的（台灣大含 momo 零售、富邦集團綜效在營收結構裡，不在業外）；中華電 9 月獲利含資產活化一次性收益，單月數字要打折看。瓦斯組業外占比 18–69%，大台北（69%）與欣高（55%）的 EPS 主要靠投資收益，售氣本業平穩微減——股利錨因此用常態 EPS 而非前三季年化。台汽電業外 17% 是轉投資電廠收益，性質接近本業。雲豹、泓德營業利益為正、業外大額拖累（金融資產評價、利息、轉投資），虧損不等於本業崩壞，但槓桿成本是真金白銀。上緯控股本業虧損、綜合損益大額為正是處分後資產評價，EPS 與股利都不可外推。</p></div>
+</section>
+
+<section class="panel" id="p-detail">
+<h2>明細展開</h2>
+<div class="card"><div class="tblwrap"><table id="detailTable"></table></div>
+<p class="sub" style="margin-top:8px">股價、本益比、殖利率、P/B：證交所／櫃買中心 2026-12-31（欣泰當日無成交，以 12/30 收盤 52.1 元計；寶晶能源為興櫃報價）。EPS、營收、營業利益、業外、負債與權益：2026 前三季合併財報（公開資訊觀測站彙總表）；寶晶能源僅半年報（EPS 0.69 元）。常態 EPS、配發率、歷史本益比倍數、全貌錨與評分品質調整為推估，方法見下。</p></div>
+<details><summary>三把尺與推估方法（替代估算說明）</summary><div>
+歷史錨＝常態 EPS × 歷史本益比倍數（電信 23–26 倍、瓦斯 14–19 倍、台汽電 14 倍、綠能 18–20 倍；倍數依各組近年估值區間推估，未逐家取得五年 EV/EBITDA 序列，不寫成查證值）。常態 EPS：電信與台汽電、欣泰、欣雄以 2026 前三季 EPS 年化後保守調整；大台北、欣高、欣天然因業外占比高，改以本業加常態投資收益估計，低於年化值；雲豹、泓德、上緯以本業營業利益扣除常態利息後估計（接近零至小額正值），EPS 錨僅供參考、全貌權重提高。股利錨＝常態 EPS × 常態配發率 ÷ 要求殖利率（滑桿預設 4.0%），並以 12/31 現金殖利率交叉驗證；電信與瓦斯組逐家自由現金流（FCF）明細未取得，FCF 殖利率未列為查證值；電力綠能組已於 2027-01-02 補上淨負債／EBITDA、利息保障與 FCF 並據以扣分（口徑見首頁重評分表，寶晶 FCF 與淨負債為推估）。全貌錨＝每股淨值 × 調整係數：電信反映特許與 IDC 資產、瓦斯反映投資資產、台汽電反映轉投資電廠、綠能反映電廠資產與槓桿折價、上緯反映處分後現金資產但扣除再投資不確定性（淨值約 285 元、全貌錨 210 元）。租賃負債未計入淨負債（雲豹另約 22 億），EV/EBITDA 五年位階未宣稱完成查證；電信與瓦斯組仍以負債比與現金殖利率作替代交叉驗證，財報季大更新時補齊。
+</div></details>
+<details><summary>名單與代號核對</summary><div>
+電信：中華電 2412、台灣大 3045、遠傳 4904。瓦斯：大台北 9908、欣天然（欣欣天然氣）9918、欣高 9931、欣泰 8917（上櫃）、欣雄 8908（2026 年 10 月轉上市，補足 13 家）。電力綠能：台汽電 8926、雲豹能源 6869、泓德能源 6873、上緯控股 3708、寶晶能源 6987（興櫃）。森霸電力代號 8391 為公開發行、未上市櫃，無市場價格，故未納入；其獲利已部分反映在台汽電轉投資收益中。
+</div></details>
+<details><summary>風險與免責</summary><div>
+本報告為公開資料整理與估值方法示範，不構成投資建議。常態 EPS、錨價與評分含推估，實際股利、政策（躉購費率、瓦斯售價、電價）與財報結果可能與推估不同。興櫃與低流動性個股（寶晶能源、欣泰、瓦斯組）價格波動與買賣價差較大。投資前請自行查證最新財報與公告，並評估自身風險承受度。
+</div></details>
+</section>
+</div>
+<script>
+var D=[
+{name:"中華電",debt:25,code:"2412",grp:"電信寡占",price:174.5,eps:"4.25",pe:32.0,yld:2.98,pb:3.58,norm:5.1,pay:.95,histPE:26,full:132,w:[.35,.4,.25],q:8,op:2,note:"品質最好、價格最貴：避風港溢價＋IDC/AI 成長，殖利率 3.0% 安全邊際薄",card:"前三季營收 1,889.5 億年增 10.85%、EPS 4.25 元，AIDC、海外 ICT 與海纜是成長引擎；9 月含資產活化一次性收益。負債比約 25% 全體最低。買的是防禦與成長，不是便宜。"},
+{name:"台灣大",debt:59,code:"3045",grp:"電信寡占",price:129,eps:"4.26",pe:23.5,yld:3.67,pb:4.44,norm:5.5,pay:.9,histPE:23,full:105,w:[.35,.4,.25],q:5,op:-3,note:"三雄相對合理：EPS 居首、含 momo 零售與 AIDC，價格貼近三錨合成",card:"前三季營收 1,495.8 億、EPS 4.26 元居三雄之首，企業服務與 AIDC 成長；momo 電商併入營收結構，富邦集團綜效是加分項也是口徑複雜來源。負債比約 59%。"},
+{name:"遠傳",debt:50,code:"4904",grp:"電信寡占",price:103,eps:"3.16",pe:24.6,yld:3.70,pb:4.13,norm:4.15,pay:.9,histPE:24,full:92,w:[.35,.4,.25],q:4,op:-2,note:"略高於三錨：資通訊成長扎實，價格已反映",card:"前三季營收 862.3 億、EPS 3.16 元，資通訊與子公司（遠東電收等）貢獻提升。負債比約 50%。股利紀律好，現價殖利率 3.7%。"},
+{name:"大台北",debt:26,code:"9908",grp:"瓦斯定存",price:28.5,eps:"2.05",pe:12.7,yld:4.21,pb:0.90,norm:1.9,pay:.7,histPE:15,full:34,w:[.35,.4,.25],q:2,op:69,note:"P/B 0.90 唯一低於淨值；但 EPS 六成九來自業外投資收益",card:"前三季 EPS 2.05 元已高於 2025 全年 1.72 元，但營業利益年減、稅後靠投資收益。售氣本業平穩，裝置與租金收入穩定。常態 EPS 因此打折估計。"},
+{name:"欣天然",debt:42,code:"9918",grp:"瓦斯定存",price:40.9,eps:"2.11",pe:16.9,yld:3.67,pb:2.13,norm:2.7,pay:.6,histPE:16,full:24,w:[.35,.4,.25],q:0,op:38,note:"價格貼近三錨；配發率偏低，股利錨支撐有限",card:"欣欣天然氣，前三季營收 15.9 億、EPS 2.11 元，業外占稅前 38%。用戶約 38 萬戶，定存邏輯完整，但配息率約六成低於同業。"},
+{name:"欣高",debt:45,code:"9931",grp:"瓦斯定存",price:35.1,eps:"2.32",pe:12.1,yld:5.13,pb:1.03,norm:2.9,pay:.65,histPE:14,full:38,w:[.35,.4,.25],q:2,op:55,note:"殖利率 5.13% 組內最高、相對便宜；業外占比 55% 要留意",card:"前三季 EPS 2.32 元、業外占稅前 55%，綜合損益含大額評價利益。P/B 1.03 倍接近淨值，定存價明確，風險在投資收益波動。"},
+{name:"欣泰",debt:54,code:"8917",grp:"瓦斯定存",price:52.1,eps:"1.97",pe:20.8,yld:4.03,pb:3.12,norm:2.55,pay:.85,histPE:19,full:22,w:[.35,.4,.25],q:3,op:18,note:"本業最乾淨、配發率約 95%；P/B 3.1 倍偏貴（12/31 無成交）",card:"上櫃，前三季 EPS 1.97 元、業外僅占 18%，是瓦斯組本業純度最高者；股利 2.1 元、配發率約 95%。流動性低，12/31 無成交以 12/30 收盤計。"},
+{name:"欣雄",debt:65,code:"8908",grp:"瓦斯定存",price:38.55,eps:"1.56",pe:17.7,yld:4.67,pb:2.92,norm:2.05,pay:.85,histPE:17,full:17,w:[.35,.4,.25],q:-2,op:1,note:"2026/10 轉上市；工業用戶占比高、負債比 65% 組內最高",card:"前三季營收 82.3 億（工業用戶為主）、EPS 1.56 元，業外占比近零、本業乾淨；景氣連動與槓桿高於家庭用戶型瓦斯公司，成長性換風險。"},
+{name:"台汽電",lev:-3,levType:"專案／IPP 型",levMetrics:"淨負債約 208 億 · 淨負債／EBITDA 約 3.4 倍（年化，近四季口徑約 4.8）· 利息保障 6.4 倍 · FCF 近四季 −10 億",levNote:"PPA 售電合約現金流覆蓋利息充足，只扣 3 分；負債比升至 60.5% 與 FCF 為負是扣分原因，PPA 到期續約是後續觀察點。",debt:61,code:"8926",grp:"電力綠能",price:57.3,eps:"3.66",pe:14.5,yld:3.70,pb:2.35,norm:4.6,pay:.5,histPE:14,full:52,w:[.35,.4,.25],q:5,op:17,note:"合理價＋槓桿可控：IPP 售電台電、利息保障 6.4 倍，槓桿扣 3 分後 61 分",card:"前三季營收 536.1 億、EPS 3.66 元，轉投資電廠（含森霸電力等未上市電廠）收益性質接近本業。負債比約 61%。配發率約五成，股利錨偏保守。"},
+{name:"雲豹能源",lev:-12,levType:"開發商型",levMetrics:"淨負債約 44 億（租賃負債另約 22 億未計）· 淨負債／EBITDA 約 6.8 倍 · 利息保障 0.8 倍 · 狹義 FCF 近四季約 0，但投資流出前三季 18.7 億靠籌資支應",levNote:"營業利益 1.29 億撐不起財務成本 1.62 億；短期借款 32.4 億（6 月底）再融資壓力大，扣 12 分。",debt:69,code:"6869",grp:"電力綠能",price:58.6,eps:"-2.31",pe:null,yld:3.41,pb:1.70,norm:0.4,pay:.5,histPE:20,full:42,w:[.2,.2,.6],q:-8,op:null,note:"既不便宜、槓桿又高：利息保障 0.8 倍，扣 12 分後 5 分觸底",card:"前三季營收 51.9 億、營業利益 1.29 億，但金融資產評價等業外拖累，EPS −2.31 元。股價自高點大幅回落，負債比約 69%。買的是電廠資產與政策轉折，不是當期獲利。"},
+{name:"泓德能源",lev:-16,levType:"開發商型",levMetrics:"淨負債約 115 億 · 淨負債／EBITDA 約 13.8 倍 · 利息保障 0.3 倍 · FCF 近四季 −23 億（約市值 −39%）",levNote:"財務成本前三季約 4.84 億、營業利益僅 1.62 億；短債＋公司債＋特別股負債疊加，P/B 折價是槓桿補償，扣 16 分為全組最重。",debt:67,code:"6873",grp:"電力綠能",price:41.5,eps:"-1.86",pe:null,yld:6.12,pb:0.59,norm:0.9,pay:.6,histPE:20,full:55,w:[.2,.2,.6],q:-7,op:null,note:"便宜但槓桿風險高：P/B 0.59 折價深，扣 16 分後 32 分，殖利率是過去配息",card:"前三季營收 48.9 億、營業利益 1.62 億，業外利息與評價拖累 EPS −1.86 元。淨值約 69 元、股價 41.5 元折價深，負債比約 67%。股利 2.54 元為過去年度配發，不可外推。"},
+{name:"上緯控股",lev:0,levType:"資產型 · 淨現金",levMetrics:"淨現金約 10 億 · 負債比 11.3% · 淨負債／EBITDA 不適用（淨現金）· FCF 近四季 −2 億",levNote:"槓桿不扣分：折價來自資產再部署不確定與本業虧損，不是償債風險；209.7 億上緯新材持股價值波動才是主要風險。",debt:11,code:"3708",grp:"電力綠能",price:95,eps:"-0.91",pe:null,yld:6.84,pb:0.32,norm:0.6,pay:.5,histPE:18,full:210,w:[.1,.1,.8],q:-4,op:null,note:"便宜且槓桿風險可控：淨現金、負債比 11.3%，折價在資產再部署不在償債",card:"2025 年處分上緯新材 59.21% 股權，EPS 35.57 元為一次性；2026 前三季 EPS −0.91 元、綜合損益大額評價利益。股利 6.5 元來自處分利益分配，價值在資產再部署，不在本業。"},
+{name:"寶晶能源",lev:-6,levType:"專案融資型",levMetrics:"淨負債推估約 49 億 · 淨負債／EBITDA 推估約 4.7 倍 · 利息保障 3.1 倍（EBITDA 口徑 6.0）· 上半年營業現金流 2.0 億，FCF 推估約 0 上下",levNote:"CPPA 售電與光儲合約對應長期借款，型態健康；負債比 68.8%、營業現金流上半年驟降與興櫃流動性，扣 6 分。",debt:69,code:"6987",grp:"電力綠能",price:22.9,eps:"0.69*",pe:null,yld:3.91,pb:1.27,norm:1.25,pay:.75,histPE:18,full:20,w:[.35,.4,.25],q:-3,op:null,note:"合理價＋專案融資型：CPPA 售電覆蓋借款，扣 6 分後 47 分，興櫃流動性低（*半年報 EPS）",card:"興櫃太陽能開發／售電，2026 上半年營收 6.84 億、EPS 0.69 元、毛利率 49.9%，股利 0.895 元。本業品質是綠能組相對乾淨者，折扣在興櫃流動性與規模。"}
+];
+function anchors(d,y,f){return{hist:d.norm*d.histPE,div:d.norm*d.pay/(y/100),full:d.full*f}}
+function comp(d,y,f){var a=anchors(d,y,f);return a.hist*d.w[0]+a.div*d.w[1]+a.full*d.w[2]}
+function score(d,y,f){var gap=Math.max(-0.6,Math.min(0.85,d.price/comp(d,y,f)-1));var s=58-gap*55+d.q+(d.lev||0);return Math.max(5,Math.min(92,Math.round(s)))}
+function tag(s){return s>=68?['g','相對便宜']:s>=55?['w','合理']:s>=42?['w','略貴']:['b','偏貴／高風險']}
+function fmt(n){return n>=100?n.toFixed(0):n.toFixed(1)}
+function render(){
+ var y=parseFloat(document.getElementById('yieldRange').value),f=parseFloat(document.getElementById('fullRange').value);
+ document.getElementById('yieldVal').textContent=y.toFixed(1)+'%';
+ document.getElementById('fullVal').textContent=f.toFixed(2)+'×';
+ var html='',lastGrp='';
+ D.forEach(function(d){
+  if(d.grp!==lastGrp){html+='<h3>'+d.grp+'</h3>';lastGrp=d.grp}
+  var a=anchors(d,y,f),c=comp(d,y,f),s=score(d,y,f),t=tag(s);
+  var vals=[a.hist,a.div,a.full,d.price],lo=Math.min.apply(null,vals)*0.88,hi=Math.max.apply(null,vals)*1.1;
+  function X(v){return ((v-lo)/(hi-lo)*100).toFixed(1)+'%'}
+  var bandLo=Math.min(a.hist,a.div,a.full),bandHi=Math.max(a.hist,a.div,a.full);
+  html+='<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'<br>合成 '+fmt(c)+' 元</div></div><div>'
+  +'<div class="rhead"><span class="rprice">'+d.price+' 元</span><span class="tag '+t[0]+'">'+t[1]+' · '+s+' 分</span><span class="tag">距合成 '+((d.price/c-1)*100>=0?'+':'')+((d.price/c-1)*100).toFixed(0)+'%</span></div>'
+  +'<div class="track"><div class="band" style="left:'+X(bandLo)+';width:calc('+X(bandHi)+' - '+X(bandLo)+')"></div>'
+  +'<div class="anchor" style="left:'+X(a.hist)+';background:var(--blue)"><span style="color:var(--blue)">歷 '+fmt(a.hist)+'</span></div>'
+  +'<div class="anchor" style="left:'+X(a.div)+';background:var(--green)"><span style="color:var(--green)">股 '+fmt(a.div)+'</span></div>'
+  +'<div class="anchor" style="left:'+X(a.full)+';background:var(--purple)"><span style="color:var(--purple)">全 '+fmt(a.full)+'</span></div>'
+  +'<div class="cur" style="left:'+X(d.price)+'"></div></div>'
+  +'<div class="rnote">'+d.note+'</div></div></div>';
+ });
+ document.getElementById('posChart').innerHTML=html;
+ var sorted=D.slice().sort(function(a,b){return score(b,y,f)-score(a,y,f)});
+ document.getElementById('scores').innerHTML=sorted.map(function(d){
+  var s=score(d,y,f);
+  return '<div class="score"><div class="rname">'+d.name+'<div class="rmeta">'+d.grp+'</div></div><div class="snum">'+s+'</div><div class="sbar"><div class="sfill" style="width:'+s+'%"></div><div class="smid"></div></div><div class="snote">'+d.note+(d.lev?'（含槓桿扣分 '+d.lev+'）':'')+'</div></div>';
+ }).join('');
+}
+document.getElementById('levChart').innerHTML=D.filter(function(d){return d.levType}).map(function(d){
+ var cls=d.lev===0?'g':d.lev>=-6?'w':'b';
+ return '<div class="rrow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.code+'<br>'+d.levType+'</div></div><div>'
+ +'<div class="rhead"><span class="tag '+cls+'">槓桿扣分 '+(d.lev===0?'0':d.lev)+' 分</span><span class="tag">負債比 '+(d.debt?d.debt+'%':'—')+'</span></div>'
+ +'<div class="rnote" style="color:var(--ink)">'+d.levMetrics+'</div><div class="rnote">'+d.levNote+'</div></div></div>';
+}).join('');
+document.getElementById('cards').innerHTML=D.map(function(d){
+ return '<div class="card stock"><h3>'+d.name+' <span class="tag">'+d.code+'</span> <span class="tag">'+d.grp+'</span></h3>'
+ +'<div class="nums"><div><b>'+d.price+' 元</b><span>12/31 收盤</span></div><div><b>'+d.eps+' 元</b><span>2026 前三季 EPS</span></div><div><b>'+(d.pe?d.pe.toFixed(1)+' 倍':'—')+'</b><span>本益比</span></div>'
+ +'<div><b>'+d.yld.toFixed(2)+'%</b><span>現金殖利率</span></div><div><b>'+d.pb.toFixed(2)+' 倍</b><span>P/B</span></div><div><b>'+(d.debt?d.debt+'%':'—')+'</b><span>負債比（Q3）</span></div></div>'
+ +'<p>'+d.card+'</p>'+(d.levType?'<p><b>'+d.levType+' · 槓桿扣分 '+(d.lev===0?'0':d.lev)+' 分</b><br>'+d.levMetrics+'</p>':'')+'<p class="sub">'+d.note+'</p></div>';
+}).join('');
+document.getElementById('opnon').innerHTML=D.filter(function(d){return d.op!==null}).map(function(d){
+ var v=d.op,w=Math.min(58,Math.abs(v)*0.58),left=v>=0?40:40-w;
+ return '<div class="orow"><div><div class="rname">'+d.name+'</div><div class="rmeta">'+d.grp+'</div></div><div><div class="rhead"><b>業外占稅前 '+(v>=0?'+':'')+v+'%</b><span class="tag">EPS '+d.eps+' 元</span></div><div class="obar"><div class="zero"></div><div class="fill" style="left:'+left+'%;width:'+w+'%;background:'+(v>=40?'#d97706':v>=0?'var(--green)':'#c2410c')+'"></div></div><div class="rnote">'+d.note+'</div></div></div>';
+}).join('')+'<p class="sub" style="margin-top:10px">雲豹、泓德、上緯控股前三季稅前虧損或本業虧損，比重失真未列圖；寶晶能源僅半年報。詳見下方判讀。</p>';
+document.getElementById('detailTable').innerHTML='<tr><th>公司</th><th>代號</th><th>組別</th><th>12/31 收盤</th><th>前三季 EPS</th><th>本益比</th><th>殖利率</th><th>P/B</th><th>常態 EPS*</th><th>業外占稅前</th></tr>'
++D.map(function(d){return '<tr><td>'+d.name+'</td><td>'+d.code+'</td><td>'+d.grp+'</td><td>'+d.price+'</td><td>'+d.eps+'</td><td>'+(d.pe?d.pe.toFixed(1):'—')+'</td><td>'+d.yld.toFixed(2)+'%</td><td>'+d.pb.toFixed(2)+'</td><td>'+d.norm.toFixed(2)+'</td><td>'+(d.op===null?'—':(d.op>=0?'+':'')+d.op+'%')+'</td></tr>'}).join('');
+document.getElementById('yieldRange').addEventListener('input',render);
+document.getElementById('fullRange').addEventListener('input',render);
+document.getElementById('tabs').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+ document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id==='p-'+b.dataset.p)});
+});
+document.getElementById('themeBtn').addEventListener('click',function(){
+ var dark=document.body.classList.toggle('dark');this.textContent=dark?'淺色':'深色';
+});
+render();
+</script></body></html>

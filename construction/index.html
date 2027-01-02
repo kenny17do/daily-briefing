@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="營建業報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>台灣營建業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#5b6b7a;--line:#d8e0e7;--navy:#0d3b5c;--blue:#2563eb;--green:#0a7d4f;--purple:#7c3aed;--amber:#b45309;--red:#c2410c;--chip:#e8eef3;--good:#e3f2e9;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e8eff5;--mut:#9db0c0;--line:#2b3c4c;--navy:#7db8dd;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 48px}
+h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:22px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+body.dark .tabs button.on{color:#0d141b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.65}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .n{font-size:22px;font-weight:800}.kpi .l{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.sw{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:5px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:16px;white-space:nowrap}
+.rmeta{color:var(--mut);font-size:12.5px;margin-top:2px}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.rnote{color:var(--mut);font-size:13px;line-height:1.55;margin-top:3px}
+.track{position:relative;height:52px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.85}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}
+.anchor span{position:absolute;top:21px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.score{display:grid;grid-template-columns:118px 44px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.score:last-child{border-bottom:0}
+.snum{font-size:20px;font-weight:800;text-align:right}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative}
+.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}
+.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--amber)}
+.snote{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.55;margin-top:-4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.nums div{background:var(--chip);border-radius:9px;padding:8px}
+.nums b{display:block;font-size:16px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.65;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+details div{font-size:14px;line-height:1.75;padding-bottom:12px}
+a{color:var(--blue)}
+.orow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.orow:last-child{border-bottom:0}
+.obar{position:relative;height:18px;background:var(--chip);border-radius:6px;margin:8px 0 4px}
+.obar .zero{position:absolute;left:44.4%;top:-3px;width:2px;height:24px;background:var(--mut)}
+.obar .fill{position:absolute;top:3px;height:12px;border-radius:4px}
+.olegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}
+.sliders label{font-weight:800;font-size:16px;display:block;margin-top:6px}
+.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}
+.sliders .val{color:var(--navy);font-weight:800;font-size:17px;margin:2px 0 10px}
+.foot{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:26px}
+.panel{display:none}.panel.on{display:block}
+svg{width:100%;height:auto;display:block}
+@media(max-width:700px){table{font-size:11.5px;table-layout:fixed;width:100%}th,td{padding:7px 3px;white-space:normal}.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}.twrap{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div>
+<div class="wrap">
+<div class="top"><div>
+<h1>台灣營建業比較報告</h1>
+<div class="sub">大型建商 13 家：龍頭綜合 4 家＋中型建商 6 家＋資產低配息 3 家，分三組判讀 · 財報基準 2026 前三季 · 股價 2026-12-31 收盤 · 月營收至 2026-11 · 推估標明方法</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<div class="tabs" id="tabs">
+<button data-p="home" class="on" type="button">位置圖與結論</button>
+<button data-p="cards" type="button">逐家卡片</button>
+<button data-p="cycle" type="button">完工週期與政策</button>
+<button data-p="opnon" type="button">本業／業外</button>
+<button data-p="detail" type="button">明細展開</button>
+</div>
+
+<section class="panel on" id="p-home">
+<h2>結論先行：完工高點的便宜要打折，資產折價要看配息</h2>
+<div class="verdict">
+<div class="vbox g"><b>龍頭綜合</b><p><b>冠德</b>相對便宜：P/B 0.75 倍低於五年中位 0.96 倍，現價低於三錨中點約兩成，負債比 57% 為龍頭組最低。<b>興富發</b>殖利率 11.0%、本益比 7.3 倍看似最便宜，但 2026 前三季 EPS 3.83 元、11 月累計營收年增 160% 是完工入帳高點，常態化後僅屬合理，股利 4 元不可直接資本化。<b>國建</b>三錨貼近現價、屬合理；<b>欣陸</b>含營造與環保水務，營益率 8.7% 為龍頭組最低但獲利平穩，略低於中點。</p></div>
+<div class="vbox w"><b>中型建商</b><p><b>長虹、皇翔</b>相對便宜：長虹 P/B 0.92 倍為五年取樣最低、殖利率 8.0%；皇翔 P/B 0.78 倍、殖利率 9.1%，但負債比 78% 是折扣項。<b>華固</b>品質最好（毛利率 27%、配息 8 元加股票 0.5 元），但現價高於三錨中點，買的是雙北精品品牌、不是便宜。<b>達麗</b>本益比 3.9 倍是完工高點假象（前三季 EPS 6.52 元），常態化後合理。<b>潤隆</b> P/B 2.11 倍全體最高、現價高於三錨中點，偏貴；<b>宏普</b>帳面便宜但 EPS 波動極大、11 月營收年減 99%，便宜要打波動折扣。</p></div>
+<div class="vbox b"><b>資產低配息</b><p><b>京城</b> P/B 0.50 倍、負債比 47%、流動比 3.54，土地資產折價深，但五年取樣殖利率全為 0——不配息，折價兌現全靠股價重估，股利錨缺席。<b>太子</b> P/B 0.48 倍全體次低，但營益率僅 4.6%、EPS 長期在 0.5 元以下，低價反映低獲利。<b>鄉林</b>前三季虧損 EPS −0.34 元、負債比 80%、流動比 0.95，全體最弱，資產折價抵不過財務壓力。</p></div>
+</div>
+
+<h2>產業位置：信用管制下，完工入帳與推案節奏分化</h2>
+<div class="kpis">
+<div class="kpi"><div class="n">+160%</div><div class="l">興富發 2026 年 1–11 月累計營收年增（潤隆 +630%、達麗 +264%）；完工交屋集中入帳，營收與 EPS 同步衝高，是高點不是常態</div></div>
+<div class="kpi"><div class="n">−43%</div><div class="l">華固 1–11 月累計營收年減（宏普 −45%、鄉林 −38%、京城 −32%）；無大案完工的年份，建商營收自然腰斬</div></div>
+<div class="kpi"><div class="n">0.46–2.11</div><div class="l">13 家 P/B 區間（宏普 0.46 倍至潤隆 2.11 倍）；土地以歷史成本入帳，帳面淨值系統性低估，但折價深淺差很多</div></div>
+<div class="kpi"><div class="n">80%</div><div class="l">鄉林負債比全體最高（皇翔 78%、興富發與潤隆 78%）；建商負債含預售合約負債與土地融資，判讀要拆（明細未逐項取得，見說明）</div></div>
+</div>
+<p class="sub" style="margin-top:8px">判讀：營建股的 EPS 由完工交屋年度決定，單年本益比幾乎沒有意義——達麗本益比 3.9 倍與京城 21.7 倍，差別主要在誰今年交屋。正確的尺是跨建案週期常態化：常態 EPS 取五年 TTM 序列剔除完工高點與空窗低點後的中位附近，股利錨用常態 EPS × 常態配發率，不資本化高點股利（興富發 4 元、宏普 2 元都屬高點配發）。全貌錨是營建版的「AC 未認列」：土地與在建存貨以歷史成本入帳，市價通常高於帳面，調整淨值給溢價係數；但兌現要靠開發銷售與政策（信用管制、房地合一稅、囤房稅），折價不會自動收斂，京城不配息就是例子。預售合約負債是未來營收的領先指標，本次未取得逐家明細（公開彙總表僅到流動負債總額），以負債比與流動比替代並標明，未核實者不寫成查證值。</p>
+
+<h2>本業／業外：建商 EPS 多半乾淨，利息是主要拖累</h2>
+<div class="card">
+<p style="margin:0;font-size:14px;line-height:1.75">2026 前三季逐家拆（合併財報）：業外占稅前比重普遍低，<b>本業最乾淨</b>是潤隆（業外約 0%）、冠德（1%）、達麗（2%）、興富發（4%），EPS 就是交屋賺的。<b>業外拖累</b>最重是京城（−2.4 億元、占稅前 −42%）與皇翔（−2.6 億、−20%）、宏普（−1.8 億、−25%），主要為土地融資利息（逐項未核實）——土地庫存愈大、利息拖累愈久，這是資產折價的持有成本。<b>鄉林</b>本業虧 6.1 億元，業外 +1.0 億僅小幅彌補。逐家明細在「本業／業外」分頁。</p>
+</div>
+
+<h2>位置圖：距三錨中點 × 常態殖利率</h2>
+<div class="card"><div id="scatter"></div>
+<div class="legend"><span>● 龍頭綜合</span><span>■ 中型建商</span><span>▲ 資產低配息</span><span>左上＝便宜又高殖利率；右下＝貴又低殖利率（京城、鄉林常態股利為 0，貼底軸）</span></div></div>
+
+<h2>股價區間推估（三把尺）</h2>
+<div class="sliders">
+<label for="yieldRange">要求殖利率</label>
+<input type="range" id="yieldRange" min="4" max="7" step="0.1" value="5.5" aria-label="要求殖利率">
+<div class="val" id="yieldVal">5.5%（龍頭 5.5%、中型 6.0%、資產 6.5%）</div>
+<label for="fullRange">全貌錨倍數</label>
+<input type="range" id="fullRange" min="0.8" max="1.2" step="0.01" value="1" aria-label="全貌錨倍數">
+<div class="val" id="fullVal">1.00 倍（帶 0.90–1.10 倍；1.00＝報告原假設，逐家調整淨值再乘此倍數）</div>
+<div class="sub">拉動即時重算股利錨、全貌錨、綜合區間、距中點、綜合評分與排序；歷史錨不變。</div>
+</div>
+<div class="legend">
+<span><i class="sw" style="border-top:3px solid var(--blue)"></i>藍實線＝歷史 P/B＋本益比尺（歷）</span>
+<span><i class="sw" style="border-top:3px dashed var(--green)"></i>綠虛線＝常態股利尺（股）</span>
+<span><i class="sw" style="border-top:5px solid var(--purple)"></i>紫粗線＝土地調整淨值尺（全）</span>
+<span>◆ 菱形＝2026-12-31 現價；框＝三錨中點 ±10%；標籤數字＝該尺估價</span>
+</div>
+<div class="card" id="ranges"></div>
+
+<h2>綜合評分排序（50 分 ≈ 合理）</h2>
+<div class="card" id="scores"></div>
+<p class="sub">公式：三錨位置 25＋估值位階（P/B 對歷史中位）20＋常態殖利率 20＋獲利品質 15＋財務風險 20。分項與算法收在「明細展開」。</p>
+</section>
+
+<section class="panel" id="p-cards"><h2>逐家卡片</h2><div id="cardGrid"></div></section>
+
+<section class="panel" id="p-cycle">
+<h2>完工週期與政策：營建股的判讀框架</h2>
+<div class="card"><div class="twrap"><table>
+<tr><th>2026 前三季</th><th>營收（億）</th><th>毛利率</th><th>營益率</th><th>EPS</th><th>11月累計營收年增</th><th>負債比／流動比</th></tr>
+<tr><td>國建 2501</td><td>197</td><td>30.0%</td><td>20.5%</td><td>2.88</td><td>+11.7%</td><td>61%／1.93</td></tr>
+<tr><td>興富發 2542</td><td>472</td><td>32.1%</td><td>25.4%</td><td>3.83</td><td>+159.9%</td><td>78%／1.43</td></tr>
+<tr><td>冠德 2520</td><td>189</td><td>24.7%</td><td>16.1%</td><td>2.55</td><td>+19.3%</td><td>57%／1.51</td></tr>
+<tr><td>欣陸 3703</td><td>229</td><td>16.8%</td><td>8.7%</td><td>1.87</td><td>+12.9%</td><td>71%／1.28</td></tr>
+<tr><td>華固 2548</td><td>78</td><td>27.1%</td><td>19.7%</td><td>3.86</td><td>−42.8%</td><td>62%／2.14</td></tr>
+<tr><td>長虹 5534</td><td>43</td><td>32.7%</td><td>23.5%</td><td>2.41</td><td>−11.1%</td><td>55%／1.91</td></tr>
+<tr><td>達麗 6177</td><td>114</td><td>40.1%</td><td>32.7%</td><td>6.52</td><td>+264.5%</td><td>72%／1.40</td></tr>
+<tr><td>潤隆 1808</td><td>154</td><td>26.9%</td><td>21.7%</td><td>3.17</td><td>+630.2%</td><td>78%／1.53</td></tr>
+<tr><td>皇翔 2545</td><td>56</td><td>40.4%</td><td>27.4%</td><td>2.92</td><td>+12.7%</td><td>78%／1.47</td></tr>
+<tr><td>宏普 2536</td><td>51</td><td>21.6%</td><td>18.0%</td><td>2.06</td><td>−45.1%</td><td>66%／1.68</td></tr>
+<tr><td>京城 2524</td><td>22</td><td>51.9%</td><td>37.1%</td><td>1.37</td><td>−31.6%</td><td>47%／3.54</td></tr>
+<tr><td>太子 2511</td><td>76</td><td>25.9%</td><td>4.6%</td><td>0.23</td><td>+43.7%</td><td>44%／2.92</td></tr>
+<tr><td>鄉林 5531</td><td>5</td><td>24.3%</td><td>−114.3%</td><td>−0.34</td><td>−37.7%</td><td>80%／0.95</td></tr>
+</table></div></div>
+<details open><summary>完工週期判讀</summary><div>
+<p><b>2026 年是完工大年，但分布極不均。</b>興富發、潤隆、達麗累計營收年增 160%–630%，EPS 同步衝到週期高點（達麗前三季 6.52 元、近四季約 10.5 元）；華固、宏普、京城、鄉林則在交屋空窗期，營收年減三到四成。同一產業、同一政策環境，數字差異幾乎全是建案時程。這正是常態化方法存在的原因：高點 EPS 不資本化（達麗常態取 4.5 元、潤隆 3.5 元、興富發 3.0 元推估），空窗期也不把低點當常態（華固常態 9 元、長虹 6 元推估）。</p>
+<p><b>毛利率看土地取得成本。</b>京城 51.9%、皇翔與達麗約 40%，反映早期低成本土地或都更分回；欣陸 16.8% 因含營造工程（大陸工程）與環保水務，口徑不同、不可直接比。毛利率高但周轉慢（京城）與毛利率中但周轉快（興富發），是兩種完全不同的生意，估值倍數不能共用。</p>
+<p><b>負債比要拆三層。</b>建商負債含預售合約負債（買方先付、交屋轉營收，不是還款壓力）、土地與在建融資（真槓桿、付利息）、公司債。本次未取得逐家合約負債與借款明細，僅能以負債比與流動比排序並標明：鄉林 80%／0.95 最緊，太子 44%／2.92 與京城 47%／3.54 最鬆。但太子與京城的低槓桿同時意味土地開發節奏慢，折價有理由。</p>
+<p><b>政策是這組最大的變數。</b>信用管制（第二戶貸款成數、豪宅門檻）直接壓預售去化與換約；房地合一稅壓短期交易、拉長持有；囤房稅壓多戶持有與建商餘屋。政策方向決定土地庫存的兌現速度——全貌錨的溢價係數（1.0–1.3 倍）已保守處理，但若管制再加碼，溢價要往下修，這正是滑桿存在的用途。反之，管制鬆綁時資產折價收斂最快的會是京城、宏普這類 P/B 0.5 倍上下者，前提是財務撐得住（鄉林不在此列）。</p>
+<p><b>土地庫存與預售能見度未核實。</b>逐家土地庫存坪數、預售合約負債、在建案量本次未取得查證值，全貌錨以淨值溢價係數推估（依 P/B 位階、負債比、流動比與配息紀律分級），不寫未查證的庫存數字。財報季大更新時應補合約負債明細，那是判斷 2027–2028 年入帳節奏最關鍵的一項。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-opnon">
+<h2>本業／業外拆解（2026 前三季，合併財報）</h2>
+<p class="sub">營業利益＝本業（交屋入帳）；業外淨額＝稅前淨利−營業利益，主要為土地融資利息與轉投資收益（逐項未核實）。長條＝業外占稅前淨利比重。鄉林稅前為負，比重不具意義、僅列金額。</p>
+<div class="olegend"><span><i class="sw" style="border-top:8px solid var(--green)"></i>業外加分</span><span><i class="sw" style="border-top:8px solid var(--red)"></i>業外拖累（多為利息）</span><span>中線＝0%</span></div>
+<div class="card" id="opnonRows"></div>
+<details open><summary>怎麼讀這張表</summary><div>
+<p><b>利息是土地庫存的持有成本。</b>京城業外 −2.4 億元占稅前 −42%、皇翔 −20%、宏普 −25%：土地買了不開發、或開發節奏慢，利息每年照付，資產折價被利息逐年吃掉。判讀資產型建商時，折價深度要跟利息拖累一起看——京城折價最深、利息拖累也最重，兩者是同一件事的兩面。</p>
+<p><b>業外乾淨代表入帳品質好。</b>潤隆、冠德、達麗、興富發業外占比在 4% 以下，EPS 幾乎全是交屋毛利；但要注意這同時是完工高點，乾淨不等於可持續，常態化仍要做。</p>
+<p><b>太子營益率 4.6% 是結構問題。</b>營收 76 億元不小（飯店、百貨與建設並存），但營業利益僅 3.5 億元；P/B 0.48 倍的折價反映的是低資本報酬率，不是市場看錯。資產多、賺錢慢，是這組的共同病，太子最典型。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-detail">
+<h2>明細展開：方法、口徑與分項</h2>
+<details><summary>三把尺怎麼算（可稽核）</summary><div>
+<p><b>歷史錨（歷）</b>＝（常態 EPS × 歷史本益比倍數 ＋ 每股淨值 × 歷史 P/B 中位）÷ 2，兩把歷史尺平均。P/B 中位取 2021 年中至 2026 年底、每半年一次共 11 個取樣點（2021 年底休市日缺值）證交所 BWIBBU_d；潤隆中位 3.71 倍受 2024 年增資前小股本扭曲、封頂取 1.80 倍推估，達麗中位 1.89 倍封頂取 1.60 倍推估，鄉林取 0.80 倍（低於中位 0.91 倍，反映虧損與槓桿）。本益比倍數取取樣中位下修：建商本益比中位含空窗期高倍數（國建中位 12.1 倍、興富發 14.6 倍、京城 14.1 倍），錨取 8–11 倍推估。常態 EPS 以各取樣點 TTM EPS（收盤價÷本益比反推）序列為基礎，剔除完工高點（達麗 2026 年底約 10.5 元、潤隆 2024 年中 15.9 元）與空窗低點後取中位附近並保守下修，逐家假設見卡片。鄉林常態 EPS 為負，本益比尺缺席、歷史錨僅用 P/B 尺。</p>
+<p><b>股利錨（股）</b>＝常態股利 ÷ 要求殖利率（龍頭 5.5%、中型 6.0%、資產 6.5%）。常態股利＝跨建案週期常態 EPS × 常態配發率（多在 60–80%），與實際配息交叉核對：完工高點配發不視為常態（興富發 2026 年配 4 元、常態取 2.4 元；宏普配 2 元、常態取 1.2 元；達麗配 3 元、常態取 2.7 元推估）。京城五年取樣殖利率全為 0、2026 年未配息，鄉林虧損未配息，兩家股利錨缺席——缺席本身就是結論：資產折價沒有現金回報支撐。</p>
+<p><b>全貌錨（全）</b>＝調整後每股淨值推估：2026 Q3 每股淨值乘逐家係數，係數反映土地／存貨帳面低估程度（歷史成本 vs 市價）減去兌現折扣（政策、開發節奏、槓桿）。華固 1.30 倍、潤隆 1.30 倍、達麗 1.20 倍、興富發 1.15 倍、長虹 1.10 倍、國建與冠德 1.05 倍、皇翔與欣陸 1.00 倍、宏普 0.95 倍、京城 0.85 倍、太子 0.80 倍、鄉林 0.70 倍。係數低於 1 者（京城、太子、鄉林、宏普）代表兌現折扣大於土地低估——不配息、低周轉或高槓桿把隱含價值吃掉。此尺輸入為推估、非查證值（逐家土地庫存市值未取得），區間判讀重於點估計。</p>
+<p>區間框＝三錨中點 ±10%。首頁兩支滑桿可自主調整要求殖利率與全貌錨倍數，拉動即時重算三錨、區間、距中點、評分與排序。三錨分歧大（最高／最低 &gt;1.6 倍）代表估值對假設敏感，卡片會標示。</p>
+</div></details>
+<details><summary>評分公式與分項</summary><div id="scoreDetail"></div></details>
+<details><summary>全體總表（2026-12-31）</summary><div class="twrap"><table id="allTable"></table></div></details>
+<details><summary>資料來源與口徑</summary><div>
+<p>股價、本益比、P/B、殖利率：2026-12-31 收盤，證交所 OpenAPI（STOCK_DAY_ALL、BWIBBU_ALL），13 家均為上市公司。歷史本益比／P/B／收盤價：證交所 BWIBBU_d 半年取樣（2021-06-30 至 2026-12-31 共 11 點，2021-12-31 休市缺值），TTM EPS 以收盤價÷本益比反推。財報：2026 Q3 合併財報彙總（證交所 t187ap06_L_ci 綜合損益、t187ap07_L_ci 資產負債、t187ap17_L 營益分析），金額為前三季累計，千元換算億元；負債比與流動比由流動／非流動資產負債總額計算，每股淨值以收盤價÷P/B 反推。月營收：2026-11（證交所 t187ap05_L）。股利：證交所 t187ap45_L，2026 年配發（股利年度 114 年），華固另配股票股利 0.5 元。</p>
+<p>未取得／未核實項目：逐家土地庫存、預售合約負債、在建案量、借款與利息明細、現金流量表（公開彙總表僅到流動資產／負債總額），全貌錨因此以淨值係數推估並標明；業外逐項（利息、轉投資）未核實，僅以稅前減營業利益拆解。推估值均標明方法，不以舊值冒充查證值。</p>
+</div></details>
+</section>
+
+<p class="foot">本報告為公開資料整理與估值推估，不是投資建議。營建業受信用管制、房地合一稅、囤房稅等政策與完工入帳節奏影響，EPS 與股利可能大幅波動；推估區間不保證未來股價。資料基準：財報 2026 前三季、股價 2026-12-31、月營收 2026-11。</p>
+</div>
+
+<script>
+var D=[
+{n:"國建",c:"2501",g:"龍頭",p:22.35,bv:29.8,pb:0.75,pe:5.87,eps9:2.88,div:1.2,normEps:2.0,histPE:10,histPB:0.84,normDiv:1.2,full:31.3,q:11,r:13,note:"國泰集團建商，營益率20.5%、負債比61%、流動比1.93，財務穩健。近四季EPS約3.8元為完工高點，常態取2.0元推估；三錨貼近現價，屬合理，配息1.2元殖利率5.4%。"},
+{n:"興富發",c:"2542",g:"龍頭",p:36.5,bv:24.83,pb:1.47,pe:7.33,eps9:3.83,div:4.0,normEps:3.0,histPE:10,histPB:1.59,normDiv:2.4,full:28.6,q:12,r:9,note:"規模龍頭，前三季營收472億、累計年增160%為完工大年，股利4元殖利率11.0%。但常態EPS取3.0元、常態股利2.4元推估後僅屬合理；負債比78%偏高，高殖利率不可直接資本化。"},
+{n:"冠德",c:"2520",g:"龍頭",p:31.05,bv:41.4,pb:0.75,pe:9.0,eps9:2.55,div:1.6,normEps:4.5,histPE:8,histPB:0.96,normDiv:2.2,full:43.5,q:11,r:13,note:"P/B 0.75倍低於五年中位0.96倍，負債比57%為龍頭組最低，含捷運聯開與商場租金。配發率偏低（股利1.6元），常態股利取2.2元推估；現價低於三錨中點約兩成，相對便宜。"},
+{n:"欣陸",c:"3703",g:"龍頭",p:23.2,bv:34.12,pb:0.68,pe:8.44,eps9:1.87,div:1.05,normEps:2.0,histPE:11,histPB:0.88,normDiv:1.05,full:34.1,q:10,r:11,note:"大陸建設控股，含營造工程與環保水務，營益率8.7%為龍頭組最低但獲利平穩度佳（TTM EPS 0.75–4.23元）。P/B 0.68倍低於中位0.88倍，略低於三錨中點；建設純度低，土地溢價係數取1.0。"},
+{n:"華固",c:"2548",g:"中型",p:105.5,bv:63.17,pb:1.67,pe:8.95,eps9:3.86,div:8.0,normEps:9.0,histPE:9,histPB:1.58,normDiv:6.5,full:82.1,q:14,r:13,note:"雙北精品建商品牌最強，配息8元加股票0.5元，流動比2.14。2026年交屋空窗、累計營收年減43%，常態EPS取9元推估；現價仍高於三錨中點，買品質不買便宜。"},
+{n:"長虹",c:"5534",g:"中型",p:63.5,bv:69.02,pb:0.92,pe:10.91,eps9:2.41,div:5.5,normEps:6.0,histPE:10,histPB:1.18,normDiv:4.5,full:75.9,q:13,r:14,note:"內湖商辦與住宅並重，毛利率32.7%、負債比55%全體偏低。P/B 0.92倍為五年取樣最低（中位1.18倍），殖利率8.0%；常態股利取4.5元推估後仍相對便宜。"},
+{n:"達麗",c:"6177",g:"中型",p:40.8,bv:26.84,pb:1.52,pe:3.87,eps9:6.52,div:3.0,normEps:4.5,histPE:9,histPB:1.60,normDiv:2.7,full:32.2,q:12,r:10,note:"前三季EPS 6.52元、毛利率40.1%、累計營收年增264%，本益比3.9倍是完工高點假象。常態EPS取4.5元推估後屬合理；負債比72%，高點股利3元不可資本化。"},
+{n:"潤隆",c:"1808",g:"中型",p:36.8,bv:17.44,pb:2.11,pe:5.96,eps9:3.17,div:1.5,normEps:3.5,histPE:10,histPB:1.80,normDiv:1.8,full:22.7,q:11,r:9,note:"興富發集團，累計營收年增630%為完工大年，但P/B 2.11倍全體最高、負債比78%。歷史P/B中位3.71倍受增資前小股本扭曲、封頂1.80倍推估；現價高於三錨中點，偏貴。"},
+{n:"皇翔",c:"2545",g:"中型",p:30.8,bv:39.49,pb:0.78,pe:13.05,eps9:2.92,div:2.8,normEps:4.0,histPE:9,histPB:1.09,normDiv:2.4,full:39.5,q:11,r:8,note:"毛利率40.4%、P/B 0.78倍低於中位1.09倍、殖利率9.1%，帳面相對便宜。但負債比78%、業外利息拖累占稅前20%，槓桿是主要折扣項。"},
+{n:"宏普",c:"2536",g:"中型",p:18.15,bv:39.46,pb:0.46,pe:4.08,eps9:2.06,div:2.0,normEps:1.8,histPE:10,histPB:0.72,normDiv:1.2,full:37.5,q:8,r:11,note:"P/B 0.46倍、殖利率11.0%帳面最便宜，但EPS跨週期波動極大（TTM 多次為負至 4.45 元），11月營收年減99%。常態股利取1.2元推估，便宜要打波動折扣。"},
+{n:"京城",c:"2524",g:"資產",p:29.35,bv:58.7,pb:0.50,pe:21.74,eps9:1.37,div:0,normEps:3.0,histPE:10,histPB:0.73,normDiv:0,full:49.9,q:10,r:14,note:"高雄土地資產股，毛利率51.9%、負債比47%、流動比3.54，P/B 0.50倍折價深。但五年取樣殖利率全為0、2026年未配息，股利錨缺席；業外利息拖累占稅前42%，折價兌現全靠開發與重估。"},
+{n:"太子",c:"2511",g:"資產",p:7.66,bv:15.96,pb:0.48,pe:21.28,eps9:0.23,div:0.3,normEps:0.5,histPE:12,histPB:0.67,normDiv:0.3,full:12.8,q:3,r:11,note:"P/B 0.48倍全體次低、負債比44%全體最低，但營益率僅4.6%、EPS長期在0.5元以下，資產多而資本報酬率低。低價反映低獲利，不是單純低估。"},
+{n:"鄉林",c:"5531",g:"資產",p:6.09,bv:9.82,pb:0.62,pe:null,eps9:-0.34,div:0,normEps:-0.5,histPE:null,histPB:0.80,normDiv:0,full:6.9,q:2,r:5,note:"前三季虧損EPS −0.34元、本業虧6.1億，負債比80%、流動比0.95全體最緊，未配息。P/B 0.62倍的資產折價抵不過財務壓力，全體最弱。"}
+];
+var YIELD=5.5,FULLM=1;
+function anchors(d){var adj=d.g==="中型"?0.5:d.g==="資產"?1.0:0;var y=(YIELD+adj)/100;
+ var parts=[];if(d.histPE!=null&&d.normEps>0)parts.push(d.normEps*d.histPE);parts.push(d.bv*d.histPB);
+ var hist=parts.reduce(function(a,b){return a+b},0)/parts.length;
+ return{hist:hist,div:d.normDiv>0?d.normDiv/y:null,full:d.full*FULLM};}
+function median(a){a=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});
+ return a.length%2?a[Math.floor(a.length/2)]:(a[a.length/2-1]+a[a.length/2])/2;}
+var sorted=[];
+function compute(){D.forEach(function(d){var a=anchors(d);d.a=a;d.mid=median([a.hist,a.div,a.full]);
+ var pos=Math.max(0,Math.min(25,12.5+(d.mid/d.p-1)*35));
+ var ratio=d.pb/d.histPB;
+ var vs=Math.max(0,Math.min(20,(1.2-ratio)/0.6*20));
+ var ny=d.normDiv>0?d.normDiv/d.p*100:0;d.ny=ny;
+ var ys=Math.max(0,Math.min(20,ny/6*20));
+ d.parts=[pos,vs,ys,d.q,d.r];d.score=Math.round(pos+vs+ys+d.q+d.r);
+ d.tag=d.score>=70?["相對便宜","g"]:d.score>=45?["合理","w"]:["偏貴／弱","b"];
+ if(d.c==="2524")d.tag=["資產折價無配息","w"];
+ if(d.c==="5531")d.tag=["虧損高槓桿","b"];
+ if(d.c==="1808")d.tag=["偏貴","b"];});sorted=D.slice().sort(function(a,b){return b.score-a.score});}
+compute();
+function fmt(x){return x==null?"—":x.toFixed(x<20?1:0);}
+function renderScatter(){var W=760,H=380,L=56,R=16,T=18,B=44,x0=.55,x1=1.65,y0=-0.5,y1=9;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return T+(y1-v)/(y1-y0)*(H-T-B)}
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="距三錨中點與常態殖利率位置圖">';
+[0,2,4,6,8].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="var(--mut)">'+v+'%</text>';});
+[.6,.8,1,1.2,1.4,1.6].forEach(function(v){s+='<text x="'+X(v)+'" y="'+(H-22)+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+v.toFixed(1)+'</text>';});
+s+='<line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--amber)" stroke-dasharray="4 4"/>';
+s+='<text x="'+(W-R)+'" y="'+(H-4)+'" text-anchor="end" font-size="12" fill="var(--mut)">現價 ÷ 三錨中點（倍）→</text>';
+s+='<text x="'+L+'" y="'+(T-4)+'" font-size="12" fill="var(--mut)">常態殖利率</text>';
+D.forEach(function(d){var x=X(Math.max(x0,Math.min(x1,d.p/d.mid))),y=Y(Math.max(y0,Math.min(y1,d.ny))),
+ col=d.g==="龍頭"?"var(--blue)":d.g==="中型"?"var(--green)":"var(--purple)";
+ if(d.g==="龍頭")s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+col+'" opacity=".85"/>';
+ else if(d.g==="中型")s+='<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="'+col+'" opacity=".85"/>';
+ else s+='<path d="M'+x+' '+(y-8)+' L'+(x+7)+' '+(y+6)+' L'+(x-7)+' '+(y+6)+' Z" fill="'+col+'" opacity=".85"/>';
+ var off={"長虹":[-42,-6],"皇翔":[10,16],"冠德":[-42,-8],"宏普":[10,-10],"興富發":[10,4],"達麗":[-42,16],"國建":[10,-10],"欣陸":[-42,14],"華固":[10,4],"潤隆":[10,4],"京城":[-42,-8],"太子":[10,16],"鄉林":[10,-8]}[d.n]||[10,4];
+ s+='<text x="'+(x+off[0])+'" y="'+(y+off[1])+'" font-size="13" font-weight="700" fill="var(--ink)">'+d.n+'</text>';});
+document.getElementById("scatter").innerHTML=s+"</svg>";}
+function renderRanges(){document.getElementById("ranges").innerHTML=sorted.map(function(d){
+ var vals=[d.a.hist,d.a.div,d.a.full,d.p].filter(function(x){return x!=null});
+ var lo=Math.min.apply(null,vals)*.85,hi=Math.max.apply(null,vals)*1.12;
+ function pc(v){return ((v-lo)/(hi-lo)*100);}
+ function anch(v,col,label,style,dy){return v==null?"":'<div class="anchor" style="left:'+pc(v).toFixed(1)+'%;background:'+col+';'+style+'"><span style="color:'+col+';top:'+(21+(dy||0))+'px">'+label+fmt(v)+'</span></div>';}
+ var present=[d.a.hist,d.a.div,d.a.full].filter(function(x){return x!=null});
+ var spread=present.length>1?Math.max.apply(null,present)/Math.min.apply(null,present):0;
+ var dyDiv=(d.a.div!=null&&d.a.hist!=null&&Math.abs(pc(d.a.div)-pc(d.a.hist))<10)?14:0;
+ var dyFull=(d.a.hist!=null&&Math.abs(pc(d.a.full)-pc(d.a.hist))<10)?14:0;
+ return '<div class="rrow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · 現價 '+d.p+'</div></div><div>'+
+ '<div class="rhead"><span class="rprice">'+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元</span><span class="tag '+d.tag[1]+'">'+d.tag[0]+'</span>'+
+ '<span class="tag">'+d.g+'</span>'+(spread>1.6?'<span class="tag w">三錨分歧大 '+spread.toFixed(1)+' 倍</span>':"")+
+ (present.length<3?'<span class="tag w">股利錨缺席</span>':"")+'</div>'+
+ '<div class="rnote">距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'% · '+d.note+'</div>'+
+ '<div class="track"><div class="band" style="left:'+pc(d.mid*.9).toFixed(1)+'%;width:'+(pc(d.mid*1.1)-pc(d.mid*.9)).toFixed(1)+'%"></div>'+
+ anch(d.a.hist,"var(--blue)","歷","",0)+
+ anch(d.a.div,"var(--green)","股","background:repeating-linear-gradient(var(--green) 0 4px,transparent 4px 7px)",dyDiv)+
+ anch(d.a.full,"var(--purple)","全","width:5px",dyFull)+
+ '<div class="cur" style="left:'+pc(d.p).toFixed(1)+'%"></div></div></div></div>';}).join("");}
+function renderScores(){document.getElementById("scores").innerHTML=sorted.map(function(d){
+ return '<div class="score"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+d.g+'</div></div>'+
+ '<div class="snum">'+d.score+'</div><div class="sbar"><div class="sfill" style="width:'+d.score+'%"></div><div class="smid"></div></div>'+
+ '<div class="snote">'+d.note+'</div></div>';}).join("");
+document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨位置/25</th><th>估值位階/20</th><th>常態殖利率/20</th><th>獲利品質/15</th><th>財務風險/20</th><th>總分</th></tr>'+
+sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
+"<p>三錨位置依現價距三錨中點距離計分；估值位階以目前 P/B 對歷史 P/B 中位（封頂調整後）的比值換算，比值 0.6 以下滿分、1.2 以上零分；常態殖利率以常態股利÷現價、6% 滿分，京城與鄉林未配息為 0 分；獲利品質看毛利率、營益率與 EPS 平穩度；財務風險看負債比與流動比。50 分≈合理。</p>";}
+var O={
+"2501":{op:40.3,non:2.1,pre:42.4,items:"轉投資與利息淨額小額",v:"本業乾淨"},
+"2542":{op:119.9,non:4.8,pre:124.7,items:"轉投資收益等小額",v:"本業乾淨"},
+"2520":{op:30.5,non:0.3,pre:30.9,items:"業外約為零",v:"本業最乾淨"},
+"3703":{op:19.9,non:-0.1,pre:19.8,items:"業外約為零",v:"本業乾淨"},
+"2548":{op:15.3,non:1.1,pre:16.5,items:"利息收入等小額",v:"本業為主"},
+"5534":{op:10.1,non:-0.2,pre:10.0,items:"財務成本小額",v:"本業乾淨"},
+"6177":{op:37.4,non:0.8,pre:38.2,items:"業外小額",v:"本業乾淨"},
+"1808":{op:33.5,non:0.1,pre:33.6,items:"業外約為零",v:"本業最乾淨"},
+"2545":{op:15.4,non:-2.6,pre:12.8,items:"土地融資利息為主（逐項未核實）",v:"利息拖累"},
+"2536":{op:9.1,non:-1.8,pre:7.3,items:"利息與匯兌等（逐項未核實）",v:"利息拖累"},
+"2524":{op:8.1,non:-2.4,pre:5.7,items:"土地融資利息為主（逐項未核實）",v:"利息拖累最重"},
+"2511":{op:3.5,non:0.5,pre:4.0,items:"轉投資收益小額",v:"本業弱"},
+"5531":{op:-6.1,non:1.0,pre:-5.1,items:"本業虧損，業外小幅彌補",v:"本業虧損"}};
+var groups=["龍頭","中型","資產"];
+var gname={"龍頭":"龍頭綜合","中型":"中型建商","資產":"資產低配息"};
+function renderCards(){document.getElementById("cardGrid").innerHTML=groups.map(function(g){
+ return "<h2>"+gname[g]+"</h2><div class='grid'>"+D.filter(function(d){return d.g===g}).map(function(d){
+ var o=O[d.c];
+ return '<div class="card stock"><h3>'+d.n+' <span class="rmeta">'+d.c+'</span> <span class="tag '+d.tag[1]+'">'+d.score+' 分 · '+d.tag[0]+'</span></h3>'+
+ '<div class="nums"><div><b>'+d.p+'</b><span>收盤 12/31</span></div><div><b>'+(d.pe==null?"—":d.pe.toFixed(1))+'</b><span>本益比（P/B '+d.pb.toFixed(2)+'）</span></div><div><b>'+d.bv.toFixed(1)+'</b><span>每股淨值 Q3</span></div>'+
+ '<div><b>'+d.eps9.toFixed(2)+'</b><span>2026前三季 EPS</span></div><div><b>'+d.div+'</b><span>2026 配發股利</span></div><div><b>'+d.ny.toFixed(1)+'%</b><span>常態殖利率（推估）</span></div></div>'+
+ '<p>三錨：歷 '+fmt(d.a.hist)+' · 股 '+(d.a.div?fmt(d.a.div):"缺席")+' · 全 '+fmt(d.a.full)+' 元；區間 '+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元，距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'%。</p>'+
+ '<p>本業／業外（2026前三季）：營業利益 '+o.op.toFixed(1)+' 億、業外 '+(o.non>=0?"+":"")+o.non.toFixed(1)+' 億（'+o.v+'）。'+o.items+'。</p><p>'+d.note+'</p></div>';}).join("")+"</div>";}).join("");}
+function renderTable(){document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>本益比</th><th>P/B</th><th>淨值</th><th>前三季EPS</th><th>2026股利</th><th>殖利率</th><th>評分</th></tr>"+
+D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+gname[d.g]+"</td><td>"+d.p+"</td><td>"+(d.pe==null?"—":d.pe.toFixed(1))+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.eps9.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+d.score+"</td></tr>"}).join("");}
+function renderOpnon(){document.getElementById("opnonRows").innerHTML=D.slice().sort(function(a,b){
+ function sh(d){var o=O[d.c];return (o.pre!=null&&o.pre>0)?o.non/o.pre*100:-999;}
+ return sh(b)-sh(a);}).map(function(d){
+ var o=O[d.c],share=(o.pre!=null&&o.pre>0)?o.non/o.pre*100:null,bar="";
+ if(share!=null){var w=Math.min(Math.abs(share),55)/90*100;
+  bar='<div class="obar"><div class="zero"></div><div class="fill" style="background:'+(share>=0?"var(--green)":"var(--red)")+';'+(share>=0?"left:44.4%":"right:55.6%")+';width:'+w+'%"></div></div>';}
+ return '<div class="orow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+gname[d.g]+'</div></div><div>'+
+ '<div class="rhead"><span class="rprice">本業 '+o.op.toFixed(1)+' 億 · 業外 '+(o.non>=0?"+":"")+o.non.toFixed(1)+' 億</span>'+
+ '<span class="tag '+(share==null||share<=-20?"b":share<=-8?"w":"g")+'">'+(share==null?o.v:"業外占稅前 "+share.toFixed(0)+"% · "+o.v)+'</span></div>'+bar+
+ '<div class="rnote">稅前淨利 '+o.pre.toFixed(1)+' 億。'+o.items+'。</div></div></div>';}).join("");}
+function renderAll(){compute();renderScatter();renderRanges();renderScores();renderCards();renderTable();}
+renderAll();renderOpnon();
+document.getElementById("yieldRange").addEventListener("input",function(){YIELD=parseFloat(this.value);
+ document.getElementById("yieldVal").textContent=YIELD.toFixed(1)+"%（龍頭 "+YIELD.toFixed(1)+"%、中型 "+(YIELD+0.5).toFixed(1)+"%、資產 "+(YIELD+1.0).toFixed(1)+"%）";renderAll();});
+document.getElementById("fullRange").addEventListener("input",function(){FULLM=parseFloat(this.value);
+ document.getElementById("fullVal").textContent=FULLM.toFixed(2)+" 倍（帶 "+(FULLM-0.1).toFixed(2)+"–"+(FULLM+0.1).toFixed(2)+" 倍；1.00＝報告原假設，逐家調整淨值再乘此倍數）";renderAll();});
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+ document.querySelectorAll(".panel").forEach(function(x){x.classList.toggle("on",x.id==="p-"+b.dataset.p)});});
+document.getElementById("themeBtn").addEventListener("click",function(){var d=document.body.classList.toggle("dark");this.textContent=d?"淺色":"深色";});
+</script>
+</body>
+</html>

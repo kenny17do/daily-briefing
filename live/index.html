@@ -136,14 +136,18 @@
   <div class="topbar">
     <a class="home-link" href="../">← 回主頁</a>
     <div class="tabs" role="tablist" aria-label="產業分頁">
-      <button type="button" class="tab-btn" id="tab-fin" role="tab" aria-selected="true">金融股（13 家金控）</button>
-      <button type="button" class="tab-btn" id="tab-ship" role="tab" aria-selected="false">航運業（13 家）</button>
+      <button type="button" class="tab-btn" id="tab-fin" role="tab" aria-selected="true">金融（13 金控）</button>
+      <button type="button" class="tab-btn" id="tab-ship" role="tab" aria-selected="false">航運（13 家）</button>
+      <button type="button" class="tab-btn" id="tab-retail" role="tab" aria-selected="false">通路零售（13 家）</button>
+      <button type="button" class="tab-btn" id="tab-sports" role="tab" aria-selected="false">運動（13 家）</button>
+      <button type="button" class="tab-btn" id="tab-cons" role="tab" aria-selected="false">營建（13 家）</button>
+      <button type="button" class="tab-btn" id="tab-tele" role="tab" aria-selected="false">電信公用（13 家）</button>
     </div>
     <button type="button" class="theme-btn" id="theme-btn" aria-label="切換深色模式">深色</button>
   </div>
 
   <h1>產業報告每日版</h1>
-  <p class="subtitle">金融 13 家金控＋航運 13 家：按「更新股價」抓最近收盤價，位置圖、三錨區間與評分即時重算。細節點各分頁的詳細報告。</p>
+  <p class="subtitle">六個產業各 13 家：按「更新股價」抓最近收盤價，位置圖、三錨區間與評分即時重算。細節點各分頁的詳細報告。</p>
 
   <div class="price-bar">
     <button type="button" class="update-btn" id="update-btn">更新股價</button>
@@ -157,16 +161,21 @@
   <div class="tab-body" id="tab-body"></div>
 
   <p class="page-foot">
-    本頁為既有兩份產業報告的每日版：假設與結論口徑不變，股價連動重算位置、區間與評分。
+    本頁為六份產業報告的每日版：假設與結論口徑不變，股價連動重算位置、區間與評分。
     區間與評分是相對位置推估，不是目標價或買賣建議；詳細報告每月更新位階、每季更新季報。
   </p>
 </main>
 
 <script>
 "use strict";
-/* 假設沿用兩份報告（2026 前三季），與 Muse 每日版同一份資料與公式；只有股價即時抓。 */
+/* 假設沿用六份報告（2026 前三季），與各詳細報告同一份資料與公式；只有股價每日抓最近收盤價。 */
 var FIN = [{"name": "凱基金", "code": "2883", "price": 27.85, "bvps": 27.11, "pbLo": 0.85, "pbHi": 1.54, "fullBvps": 27.7, "fullPb": "1.01", "eps": 2.31, "disp": 3.66, "recPay": 57, "totalDiv": 1.79, "divT": "常態 EPS 2.31×去年配發率57%＋一次性增額（30%情境總股利1.79−常態）只加一次；常態含證券景氣財、偏上限", "warn": "相對便宜，非嚴重低估", "fullBvpsEff": 27.7, "baseScore": 69, "fixedScore": 10.9, "verdict": "現價在區間下緣、全貌 P/B 1.01，相對便宜"}, {"name": "玉山金", "code": "2884", "price": 36.9, "bvps": 19.69, "pbLo": 1.62, "pbHi": 2.82, "fullBvps": null, "fullPb": "2.90", "eps": 2.22, "disp": 0, "payLo": 65, "payHi": 70, "divT": "常態 EPS 2.22 × 指引 65–70%", "warn": "商譽墊高區間，勿照單全收", "hatch": 1, "gw": "商譽全扣全貌 BVPS 12.71 元（全貌 P/B 2.90 倍），此錨不進中位數", "fullBvpsEff": 12.71, "baseScore": 24, "fixedScore": 6, "verdict": "商譽占淨值 44.6%、全貌 P/B 2.90"}, {"name": "國票金", "code": "2889", "price": 13.5, "bvps": 12.66, "pbLo": 0.98, "pbHi": 1.38, "fullBvps": 12.56, "fullPb": "1.07", "eps": 1.03, "disp": 0, "payLo": 72.5, "payHi": 72.5, "divT": "常態 EPS 1.03 × 五年平均現金配發率 72.5%", "warn": "去年九成配發難維持", "fullBvpsEff": 12.56, "baseScore": 66, "fixedScore": 8.5, "verdict": "全貌 P/B 1.07、幾乎無隱藏損失；配發難維持"}, {"name": "華南金", "code": "2880", "price": 35.45, "bvps": 17.93, "pbLo": 1.45, "pbHi": 2.9, "fullBvps": 15.9, "fullPb": "2.23", "eps": 2.14, "disp": 0, "payLo": 70, "payHi": 70, "divT": "常態 EPS 2.14 × 約70%", "warn": "全貌錨遠低於現價", "fullBvpsEff": 15.9, "baseScore": 33, "fixedScore": 7.9, "verdict": "全貌 P/B 2.23，全貌錨遠低於現價"}, {"name": "中信金", "code": "2891", "price": 57.9, "bvps": 35.55, "pbLo": 1.1, "pbHi": 2.54, "fullBvps": 32.35, "fullPb": "1.79", "eps": 3.73, "disp": 3.73, "payLo": 60, "payHi": 65, "divLo": 2.5, "divHi": 4.85, "divT": "常態 EPS 3.73×62.5%＋一次性增額只加一次；總股利三情境：公司下限 2.50／法人中間 2.85／還原上限 4.85", "warn": "一次性增額落點看壽險上繳審核、全貌錨低於現價", "fullBvpsEff": 32.35, "baseScore": 43, "fixedScore": 9.6, "verdict": "殖利率金控最高，但全貌 P/B 1.79 偏貴"}, {"name": "永豐金", "code": "2890", "price": 32.6, "bvps": 18.95, "pbLo": 1.16, "pbHi": 2.54, "fullBvps": 17.71, "fullPb": "1.84", "eps": 2.63, "disp": 0, "payLo": 65, "payHi": 70, "divT": "常態 EPS 2.63 × 指引 65–70%", "warn": "股利錨與其他兩錨分歧", "fullBvpsEff": 17.71, "baseScore": 43, "fixedScore": 8.5, "verdict": "全貌 P/B 1.84、三錨分歧大"}, {"name": "兆豐金", "code": "2886", "price": 43.15, "bvps": 27.53, "pbLo": 1.37, "pbHi": 2.02, "fullBvps": 26.95, "fullPb": "1.60", "eps": 2.4, "disp": 0, "payLo": 70, "payHi": 70, "divT": "常態 EPS 2.40 × 約70%", "warn": "", "fullBvpsEff": 26.95, "baseScore": 46, "fixedScore": 11.4, "verdict": "配息紀律最強、殖利率 4.06%"}, {"name": "國泰金", "code": "2882", "price": 94.4, "bvps": 71.4, "pbLo": 0.89, "pbHi": 2.17, "fullBvps": 64.42, "fullPb": "1.47", "eps": 7.83, "disp": 9.53, "payLo": 35, "payHi": 53, "divT": "常態 EPS 7.83×44%（歷史35–53%中值）＋處分約9.53×44%只加一次", "warn": "一次性增額只加一次，不再資本化", "fullBvpsEff": 64.42, "baseScore": 48, "fixedScore": 11.9, "verdict": "區間中段、全貌 P/B 1.47，合理"}, {"name": "第一金", "code": "2892", "price": 32.4, "bvps": 21.5, "pbLo": 1.33, "pbHi": 2.13, "fullBvps": 19.83, "fullPb": "1.63", "eps": 2.04, "disp": 0, "payLo": 60, "payHi": 65, "divT": "常態 EPS 2.04 × 60–65%（指引 60% 以上）", "warn": "", "fullBvpsEff": 19.83, "baseScore": 42, "fixedScore": 7.6, "verdict": "區間中點、全貌 P/B 1.63"}, {"name": "台新新光金", "code": "2887", "price": 30.65, "bvps": 26.17, "pbLo": 0.87, "pbHi": 1.58, "fullBvps": null, "fullPb": "4.66", "eps": 2.77, "disp": 0, "payLo": 52.4, "payHi": 52.4, "divT": "常態 EPS 2.77 × 去年現金配發率 52.4%（壽險處分依公司說法不計入）", "warn": "商譽墊高區間，勿照單全收", "hatch": 1, "gw": "商譽情境全貌 BVPS：全扣 6.58／認一半約 19.2／全算約 33.40 元；現價等於已認列相當部分商譽，此錨不進中位數", "fullBvpsEff": 6.58, "baseScore": 23, "fixedScore": 5, "verdict": "商譽占淨值 91.4%、全貌 P/B 4.66，假便宜"}, {"name": "合庫金", "code": "5880", "price": 24.15, "bvps": 18.27, "pbLo": null, "pbHi": null, "fullBvps": 16.57, "fullPb": "1.46‡", "eps": 1.4, "disp": 0, "payLo": 58.8, "payHi": 58.8, "divT": "常態 EPS 1.40 × 去年現金配發率 58.8%", "warn": "歷史錨缺、全貌未加 CSM，兩錨偏保守", "fullBvpsEff": 16.57, "baseScore": 40, "fixedScore": 10.1, "verdict": "常態殖利率與 ROE 偏低"}, {"name": "元大金", "code": "2885", "price": 58.2, "bvps": 29.45, "pbLo": null, "pbHi": null, "fullBvps": 28.49, "fullPb": "2.04", "eps": 4.47, "disp": 0, "payLo": 50, "payHi": 60, "divT": "常態 EPS 4.47 × 指引 50–60%", "warn": "歷史錨缺、全貌錨遠低於現價", "fullBvpsEff": 28.49, "baseScore": 26, "fixedScore": 7.2, "verdict": "現價高於區間中點約兩成、位階高檔"}, {"name": "富邦金", "code": "2881", "price": 127, "bvps": 88.9, "pbLo": 0.87, "pbHi": 1.99, "fullBvps": 67.03, "fullPb": "1.89", "eps": 8.76, "disp": 9.97, "payLo": 40, "payHi": 50, "divT": "常態 EPS 8.76×45%（指引40–50%中值）＋處分約9.97×45%只加一次", "warn": "一次性增額只加一次，不再資本化", "fullBvpsEff": 67.03, "baseScore": 26, "fixedScore": 7.1, "verdict": "品質好，但現價高於區間中點約兩成"}];
 var SHIP = [{"n": "長榮", "c": "2603", "g": "貨櫃", "p": 271, "bv": 281.2, "pb": 0.96, "eps": 36.72, "div": 16, "hist": 0.86, "normEps": 28, "payout": 0.5, "full": 1.02, "q": 14, "r": 15, "note": "規模與配息三雄最佳，但股價貼近淨值、52週高檔；未付造船款71.9億美元，景氣定價已滿。"}, {"n": "陽明", "c": "2609", "g": "貨櫃", "p": 62.7, "bv": 99.1, "pb": 0.63, "eps": 8.03, "div": 2, "hist": 0.79, "normEps": 5.5, "payout": 0.41, "full": 0.95, "q": 10, "r": 18, "note": "P/B 0.63倍、負債比27%最保守，資產折價最深；股利錨低，買的是淨值不是殖利率。"}, {"n": "萬海", "c": "2615", "g": "貨櫃", "p": 107.5, "bv": 110.3, "pb": 0.97, "eps": 18.18, "div": 3, "hist": 0.85, "normEps": 11, "payout": 0.25, "full": 1, "q": 10, "r": 14, "note": "獲利率三雄最強，但配發率僅約27%，前三季業外占稅前20%、含金融評價利益61.3億；低本益比是景氣高點分母。"}, {"n": "裕民", "c": "2606", "g": "散裝", "p": 71.4, "bv": 50.6, "pb": 1.41, "eps": 7.35, "div": 2.8, "hist": 1.3, "normEps": 5.5, "payout": 0.6, "full": 1.05, "q": 12, "r": 16, "note": "P/B 1.41倍全體最高，長約與集團溢價；貴不貴看長約能否穿越BDI回落。"}, {"n": "慧洋-KY", "c": "2637", "g": "散裝", "p": 92.6, "bv": 70.2, "pb": 1.32, "eps": 11.61, "div": 3.5, "hist": 1.15, "normEps": 7, "payout": 0.57, "full": 1.08, "q": 11, "r": 16, "note": "期租占九成八、配息紀律最佳，處分舊船證明船隊市值高於帳面；品質已被P/B反映。"}, {"n": "新興", "c": "2605", "g": "散裝", "p": 32.45, "bv": 33.8, "pb": 0.96, "eps": 5.78, "div": 1, "hist": 0.85, "normEps": 3, "payout": 0.5, "full": 1.05, "q": 6, "r": 12, "note": "本益比5.65倍看似最便宜，但前三季業外占稅前47%（賣船13.5億），EPS含一次性利益；VLCC與海岬現貨彈性雙向。"}, {"n": "中航", "c": "2612", "g": "散裝", "p": 55.1, "bv": 72.5, "pb": 0.76, "eps": 6.16, "div": 2.2, "hist": 0.75, "normEps": 5, "payout": 0.45, "full": 0.98, "q": 12, "r": 14, "note": "海岬型為主、小股本高彈性，淨值折價組；長約高價延遲效應支撐獲利。"}, {"n": "台航", "c": "2617", "g": "散裝", "p": 29.15, "bv": 44.2, "pb": 0.66, "eps": 3.54, "div": 1.5, "hist": 0.75, "normEps": 3.4, "payout": 0.49, "full": 1.02, "q": 12, "r": 16, "note": "獲利與配息最平穩的散裝股，P/B 0.66倍、殖利率5.15%，折價有資產墊底。"}, {"n": "正德", "c": "2641", "g": "散裝", "p": 15.8, "bv": 25.9, "pb": 0.61, "eps": 2.14, "div": 0.5, "hist": 0.7, "normEps": 1.8, "payout": 0.35, "full": 1, "q": 8, "r": 13, "note": "淨值折價最深（0.61倍），但配發率低、股利錨弱，折價收斂缺催化劑。"}, {"n": "榮運", "c": "2607", "g": "其他", "p": 57.2, "bv": 60.9, "pb": 0.94, "eps": 5.19, "div": 2.7, "hist": 0.95, "normEps": 3.8, "payout": 0.55, "full": 0.95, "q": 8, "r": 15, "note": "倉儲物流非船公司，但前三季業外占稅前39%（處分7.2億＋股利3.8億），帳面EPS含一次性利益；P/B近1倍。"}, {"n": "台驊控股", "c": "2636", "g": "其他", "p": 69.7, "bv": 79.2, "pb": 0.88, "eps": 9.5, "div": 5, "hist": 0.95, "normEps": 7.5, "payout": 0.55, "full": 0.9, "q": 10, "r": 14, "note": "承攬業輕資產、殖利率7.17%最高；但前三季業外占稅前39%（股利＋利息＋金融評價），本業EPS占比約六成。"}, {"n": "中櫃", "c": "2613", "g": "其他", "p": 20.35, "bv": 24.5, "pb": 0.83, "eps": 1.44, "div": 1, "hist": 0.85, "normEps": 1.3, "payout": 0.7, "full": 0.95, "q": 8, "r": 15, "note": "貨櫃場站穩定收租型，配發率高但成長低，合理偏保守。"}, {"n": "益航", "c": "2601", "g": "其他", "p": 4.73, "bv": 10.5, "pb": 0.45, "eps": -2.21, "div": 0, "hist": 0.5, "normEps": 0, "payout": 0, "full": 0.7, "q": 3, "r": 6, "note": "P/B 0.45倍、近四季EPS −2.21元；前三季本業賺2.4億，虧損來自轉投資−2.67億，價值陷阱型便宜，無股利錨。"}];
+
+var RETAIL = [{"n": "統一超", "c": "2912", "g": "定存型", "p": 207, "bv": 42.61, "pb": 4.86, "pe": 18.55, "eps9": 8.94, "div": 9, "normEps": 11.2, "histMult": 24, "histPB": false, "normDiv": 9, "full": 270, "q": 13, "r": 15, "note": "本益比18.6倍低於五年中位約27倍，股利9元連六年；業外含菲律賓7-ELEVEN等轉投資，租賃負債推估約950億元已進全貌錨。"}, {"n": "全家", "c": "5903", "g": "定存型", "p": 191, "bv": 41.68, "pb": 4.58, "pe": 23.44, "eps9": 6.07, "div": 6.5, "normEps": 8, "histMult": 24, "histPB": false, "normDiv": 6.5, "full": 252, "q": 12, "r": 15, "note": "4,536店、既存店日均銷售連三季正成長；本益比23.4倍接近歷史中位，股利6.5元（2025年11.5元為異常高配發，不視為常態）。"}, {"n": "寶雅", "c": "5904", "g": "定存型", "p": 61.3, "bv": 7.77, "pb": 7.89, "pe": 17.03, "eps9": 2.7, "div": 2.55, "normEps": 3.5, "histMult": 21, "histPB": false, "normDiv": 2.8, "full": 39, "q": 15, "r": 15, "note": "前三季淨利+31%、同店+6.8%、營益率16.8%全體最佳；2026年8月1拆10，每股數字為新面額。成長已反映在價位，全貌錨低是資產輕的必然。"}, {"n": "全國電", "c": "6281", "g": "定存型", "p": 48.95, "bv": 29.01, "pb": 1.69, "pe": 12.85, "eps9": 3.16, "div": 3.3, "normEps": 3.6, "histMult": 16, "histPB": false, "normDiv": 3.8, "full": 56, "q": 11, "r": 15, "note": "殖利率6.7%、本益比12.9倍，家電通路獲利停止下滑；股利從5元逐年降至3.3元，常態股利取3.8元推估，節能補助截止是變數。"}, {"n": "特力", "c": "2908", "g": "定存型", "p": 21.45, "bv": 14.59, "pb": 1.47, "pe": 14.59, "eps9": 1.31, "div": 0.55, "normEps": 1.2, "histMult": 15, "histPB": false, "normDiv": 0.8, "full": 15, "q": 9, "r": 12, "note": "前三季EPS 1.31元較去年同期0.07元大幅回升（併購Hampton、毛利率跳升），但11月營收年減17.5%，回升已被定價，現價高於三錨中點。"}, {"n": "富邦媒", "c": "8454", "g": "成長型", "p": 222.5, "bv": 33.59, "pb": 6.62, "pe": 21.21, "eps9": 7.02, "div": 10, "normEps": 10.5, "histMult": 26, "histPB": false, "normDiv": 10.5, "full": 183, "q": 12, "r": 15, "note": "GMV年增逐季加速至11.4%，前三季營業現金流30.6億元覆蓋股利；歷史本益比中位含2021年泡沫，錨取26倍推估。物流資本支出是FCF折扣項。"}, {"n": "網家", "c": "8044", "g": "成長型", "p": 21.25, "bv": 31.71, "pb": 0.67, "pe": null, "eps9": -1.44, "div": 0, "normEps": 0, "histMult": null, "histPB": true, "normDiv": 0, "full": 17.4, "q": 5, "r": 8, "note": "電商本業虧3.84億元，金融科技賺6.79億元但持股約四成，歸母虧2.91億元；僅全貌錨（淨值×0.55推估），歷史與股利錨缺席。"}, {"n": "遠百", "c": "2903", "g": "資產型", "p": 18.65, "bv": 21.82, "pb": 0.85, "pe": 13.23, "eps9": 0.97, "div": 1.25, "normEps": 1.4, "histMult": 15, "histPB": false, "normDiv": 1.25, "full": 22.9, "q": 10, "r": 12, "note": "營益率12.5%（專櫃抽成口徑）、殖利率6.7%、P/B 0.85倍；營收衰退中，11月年減10%，便宜來自資產與股利。"}, {"n": "潤泰全", "c": "2915", "g": "資產型", "p": 48.55, "bv": 174.91, "pb": 0.28, "pe": 3.36, "eps9": 12.2, "div": 1.9, "normEps": 0, "histMult": 0.45, "histPB": true, "normDiv": 2.2, "full": 61.2, "q": 5, "r": 11, "note": "業外占稅前100%，EPS本質是南山人壽；淨值一年暴增主因IFRS 17與OCI，股利僅1.9元。折價兌現靠南山上市或配息。"}, {"n": "潤泰新", "c": "9945", "g": "資產型", "p": 26.25, "bv": 64.85, "pb": 0.4, "pe": 4.25, "eps9": 5.14, "div": 1.1, "normEps": 0, "histMult": 0.75, "histPB": true, "normDiv": 1.2, "full": 32.4, "q": 8, "r": 12, "note": "營建本業營益64.17億元，南山認列96.92億元占稅前57%；淨值從36元跳到64.85元，股利1.1元含公積配發。"}, {"n": "三商", "c": "2905", "g": "資產型", "p": 12.75, "bv": 25.29, "pb": 0.5, "pe": null, "eps9": -37.41, "div": 0.3, "normEps": 0, "histMult": 0.8, "histPB": true, "normDiv": 0.3, "full": 15.2, "q": 3, "r": 8, "note": "三商美邦人壽9/1脫離合併、轉換玉山金股份，口徑斷裂；現為玉山金持股加餐飲零售控股，評分僅供參考。"}, {"n": "燦坤", "c": "2430", "g": "資產型", "p": 15.4, "bv": 37.11, "pb": 0.41, "pe": 26.55, "eps9": 0.21, "div": 0.8, "normEps": 0.6, "histMult": 13, "histPB": false, "normDiv": 0.7, "full": 16.7, "q": 6, "r": 12, "note": "P/B 0.41倍但本益比26.6倍，前三季EPS僅0.21元；股利0.8元高於當期獲利，常態股利下修至0.7元推估。"}, {"n": "麗嬰房", "c": "2911", "g": "資產型", "p": 5.37, "bv": 12.12, "pb": 0.44, "pe": 1.17, "eps9": -1.06, "div": 0, "normEps": 0, "histMult": null, "histPB": true, "normDiv": 0, "full": 6.7, "q": 2, "r": 6, "note": "本益比1.17倍是假便宜：處分上海麗嬰房一次性利得加不動產重估灌高淨值，本業前三季虧2.48億元、營收年減24%。僅全貌錨。"}];
+var SPORTS = [{"n": "寶成", "c": "9904", "g": "代工", "p": 24.15, "bv": 69.87, "pb": 0.35, "pe": 5.12, "eps9": 3.66, "div": 1.3, "normEps": 3.4, "histMult": 7.3, "histPB": false, "normDiv": 1.3, "full": 38.4, "q": 7, "r": 10, "note": "P/B 0.35倍、本益比5.1倍全體最低，但前三季業外102.9億占稅前69%（南山人壽轉投資）、OCI +660億灌高淨值，EPS與淨值都不是製鞋本業。常態EPS下修至3.4元推估，全貌錨為淨值×0.55折價推估。"}, {"n": "豐泰", "c": "9910", "g": "代工", "p": 55.7, "bv": 24.93, "pb": 2.23, "pe": 13.36, "eps9": 2.72, "div": 4.1, "normEps": 5, "histMult": 16, "histPB": false, "normDiv": 4, "full": 54.8, "q": 10, "r": 13, "note": "股價自2025年底116.5元腰斬至55.7元，殖利率7.4%、本益比13.4倍遠低於五年取樣中位約23倍（該中位含低EPS年份，錨取16倍推估）。常態EPS 5元低於2022–2025年底TTM 5.3–10.2元，便宜的前提是品牌訂單不再下修。"}, {"n": "百和", "c": "9938", "g": "代工", "p": 30.35, "bv": 44.5, "pb": 0.68, "pe": 11.2, "eps9": 1.98, "div": 3, "normEps": 3.6, "histMult": 12.4, "histPB": false, "normDiv": 2.7, "full": 37.8, "q": 10, "r": 12, "note": "鞋材龍頭毛利率30.2%、營益率10.9%為製鞋組最佳，P/B 0.68倍、殖利率9.9%。業外-3.8億拖累稅前（匯損等，未逐項核實），本業比EPS乾淨；流動比1.10偏低是折扣項。"}, {"n": "來億-KY", "c": "6890", "g": "代工", "p": 114, "bv": 96, "pb": 1.19, "pe": 10.85, "eps9": 6.68, "div": 9, "normEps": 10, "histMult": 14, "histPB": false, "normDiv": 7.5, "full": 105.6, "q": 11, "r": 14, "note": "2024年上市後股價自380.5元（2024年底）跌至114元，本益比10.9倍、負債比28%、流動比4.67全體最穩。2026股利9元含資本公積2元，常態股利只取7.5元推估；歷史取樣僅2024年起，錨取14倍推估。"}, {"n": "鈺齊-KY", "c": "9802", "g": "代工", "p": 64.9, "bv": 66.86, "pb": 0.97, "pe": 15.27, "eps9": 2.46, "div": 5.1, "normEps": 5.5, "histMult": 15, "histPB": false, "normDiv": 4.4, "full": 63.5, "q": 10, "r": 12, "note": "戶外鞋代工，11月營收年增35%、累計+15.7%為代工組最強，但前三季EPS僅2.46元、營益率4.7%，成長還沒轉成獲利。P/B 0.97倍、殖利率7.9%，便宜與否看毛利率能否回升。"}, {"n": "志強-KY", "c": "6768", "g": "代工", "p": 59, "bv": 74.69, "pb": 0.79, "pe": 12.16, "eps9": 3.4, "div": 5.16, "normEps": 5.5, "histMult": 14, "histPB": false, "normDiv": 4.4, "full": 67.2, "q": 10, "r": 13, "note": "P/B 0.79倍、殖利率8.8%、負債比37%，三錨全在現價上方。EPS跨景氣波動大（年底TTM 2.1–8.2元），常態EPS取5.5元、不資本化2025年高點7.6元。"}, {"n": "儒鴻", "c": "1476", "g": "代工", "p": 388, "bv": 112.12, "pb": 3.46, "pe": 15.86, "eps9": 18.7, "div": 15, "normEps": 21, "histMult": 19, "histPB": false, "normDiv": 14, "full": 291, "q": 15, "r": 15, "note": "品質全體最佳：營益率20.9%、負債比17%、業外僅占稅前3%，11月營收年增20.7%。但現價高於股利錨與全貌錨約三成，買的是品質與成長、不是便宜；歷史錨399元是唯一支撐。"}, {"n": "聚陽", "c": "1477", "g": "代工", "p": 285.5, "bv": 53.89, "pb": 5.3, "pe": 18.84, "eps9": 11.62, "div": 15, "normEps": 15, "histMult": 18, "histPB": false, "normDiv": 12.5, "full": 183, "q": 13, "r": 14, "note": "成衣代工獲利平穩（年底TTM EPS 10.2–16.5元逐年墊高），半年配息、2026年共15元。但P/B 5.3倍全體最高、本益比18.8倍接近歷史中位，現價高於三錨中點14%，合理偏貴。"}, {"n": "喬山", "c": "1736", "g": "器材", "p": 111, "bv": 48.16, "pb": 2.3, "pe": 9.57, "eps9": 5.95, "div": 4.5, "normEps": 8.5, "histMult": 16, "histPB": false, "normDiv": 4.8, "full": 86.7, "q": 12, "r": 10, "note": "健身器材龍頭毛利率56%、營收累計+12.5%，近四季EPS 11.6元使本益比僅9.6倍；但配發率僅約四成，股利錨與全貌錨都在現價下方，負債比71%（含通路租賃推估）。便宜與否取決於高EPS能否維持。"}, {"n": "力山", "c": "1515", "g": "器材", "p": 23.4, "bv": 21.93, "pb": 1.07, "pe": 15.29, "eps9": 0.47, "div": 0.6, "normEps": 1, "histMult": 12, "histPB": false, "normDiv": 0.6, "full": 16.4, "q": 5, "r": 9, "note": "本業前三季虧0.4億，EPS 0.47元全靠業外1.5億；11月營收年減18.7%。現價高於三錨中點近一倍，是全體最貴又最弱，P/B 1.07倍的資產底是唯一支撐。"}, {"n": "岱宇", "c": "1598", "g": "器材", "p": 18.8, "bv": 25.44, "pb": 0.74, "pe": null, "eps9": 0.81, "div": 0.5, "normEps": 0, "histMult": 0.9, "histPB": true, "normDiv": 0.4, "full": 17.8, "q": 4, "r": 8, "note": "本業前三季虧0.1億、近四季EPS為負，本益比無意義，歷史錨改用淨值×0.9倍推估；股利0.5元為資本公積配發、非盈餘。11月營收年增34%是轉機訊號，但還沒轉成獲利。"}, {"n": "柏文", "c": "8462", "g": "健身", "p": 160, "bv": 33.11, "pb": 4.83, "pe": 13.93, "eps9": 8.84, "div": 7.38, "normEps": 10.5, "histMult": 18, "histPB": false, "normDiv": 7.4, "full": 106, "q": 13, "r": 11, "note": "健身工廠營益率17.5%、營收累計+18.4%、EPS逐年墊高（年底TTM 0.8→11.5元），訂閱制現金先收。負債比79%、流動比0.83含租賃與預收款，全貌錨因此低；現價接近三錨中點，成長已反映。"}, {"n": "世界健身-KY", "c": "2762", "g": "健身", "p": 76.8, "bv": 22.57, "pb": 3.4, "pe": 10.73, "eps9": 5.63, "div": 5.95, "normEps": 6.8, "histMult": 15, "histPB": false, "normDiv": 5.2, "full": 58.7, "q": 11, "r": 8, "note": "季配息、2026年共5.95元（含資本公積，常態取5.2元推估），本益比10.7倍低於柏文。但負債比87%、流動比0.26全體最高槓桿，租賃與預收款結構使全貌錨僅58.7元，便宜要打槓桿折扣。"}];
+var CONS = [{"n": "國建", "c": "2501", "g": "龍頭", "p": 22.35, "bv": 29.8, "pb": 0.75, "pe": 5.87, "eps9": 2.88, "div": 1.2, "normEps": 2, "histPE": 10, "histPB": 0.84, "normDiv": 1.2, "full": 31.3, "q": 11, "r": 13, "note": "國泰集團建商，營益率20.5%、負債比61%、流動比1.93，財務穩健。近四季EPS約3.8元為完工高點，常態取2.0元推估；三錨貼近現價，屬合理，配息1.2元殖利率5.4%。"}, {"n": "興富發", "c": "2542", "g": "龍頭", "p": 36.5, "bv": 24.83, "pb": 1.47, "pe": 7.33, "eps9": 3.83, "div": 4, "normEps": 3, "histPE": 10, "histPB": 1.59, "normDiv": 2.4, "full": 28.6, "q": 12, "r": 9, "note": "規模龍頭，前三季營收472億、累計年增160%為完工大年，股利4元殖利率11.0%。但常態EPS取3.0元、常態股利2.4元推估後僅屬合理；負債比78%偏高，高殖利率不可直接資本化。"}, {"n": "冠德", "c": "2520", "g": "龍頭", "p": 31.05, "bv": 41.4, "pb": 0.75, "pe": 9, "eps9": 2.55, "div": 1.6, "normEps": 4.5, "histPE": 8, "histPB": 0.96, "normDiv": 2.2, "full": 43.5, "q": 11, "r": 13, "note": "P/B 0.75倍低於五年中位0.96倍，負債比57%為龍頭組最低，含捷運聯開與商場租金。配發率偏低（股利1.6元），常態股利取2.2元推估；現價低於三錨中點約兩成，相對便宜。"}, {"n": "欣陸", "c": "3703", "g": "龍頭", "p": 23.2, "bv": 34.12, "pb": 0.68, "pe": 8.44, "eps9": 1.87, "div": 1.05, "normEps": 2, "histPE": 11, "histPB": 0.88, "normDiv": 1.05, "full": 34.1, "q": 10, "r": 11, "note": "大陸建設控股，含營造工程與環保水務，營益率8.7%為龍頭組最低但獲利平穩度佳（TTM EPS 0.75–4.23元）。P/B 0.68倍低於中位0.88倍，略低於三錨中點；建設純度低，土地溢價係數取1.0。"}, {"n": "華固", "c": "2548", "g": "中型", "p": 105.5, "bv": 63.17, "pb": 1.67, "pe": 8.95, "eps9": 3.86, "div": 8, "normEps": 9, "histPE": 9, "histPB": 1.58, "normDiv": 6.5, "full": 82.1, "q": 14, "r": 13, "note": "雙北精品建商品牌最強，配息8元加股票0.5元，流動比2.14。2026年交屋空窗、累計營收年減43%，常態EPS取9元推估；現價仍高於三錨中點，買品質不買便宜。"}, {"n": "長虹", "c": "5534", "g": "中型", "p": 63.5, "bv": 69.02, "pb": 0.92, "pe": 10.91, "eps9": 2.41, "div": 5.5, "normEps": 6, "histPE": 10, "histPB": 1.18, "normDiv": 4.5, "full": 75.9, "q": 13, "r": 14, "note": "內湖商辦與住宅並重，毛利率32.7%、負債比55%全體偏低。P/B 0.92倍為五年取樣最低（中位1.18倍），殖利率8.0%；常態股利取4.5元推估後仍相對便宜。"}, {"n": "達麗", "c": "6177", "g": "中型", "p": 40.8, "bv": 26.84, "pb": 1.52, "pe": 3.87, "eps9": 6.52, "div": 3, "normEps": 4.5, "histPE": 9, "histPB": 1.6, "normDiv": 2.7, "full": 32.2, "q": 12, "r": 10, "note": "前三季EPS 6.52元、毛利率40.1%、累計營收年增264%，本益比3.9倍是完工高點假象。常態EPS取4.5元推估後屬合理；負債比72%，高點股利3元不可資本化。"}, {"n": "潤隆", "c": "1808", "g": "中型", "p": 36.8, "bv": 17.44, "pb": 2.11, "pe": 5.96, "eps9": 3.17, "div": 1.5, "normEps": 3.5, "histPE": 10, "histPB": 1.8, "normDiv": 1.8, "full": 22.7, "q": 11, "r": 9, "note": "興富發集團，累計營收年增630%為完工大年，但P/B 2.11倍全體最高、負債比78%。歷史P/B中位3.71倍受增資前小股本扭曲、封頂1.80倍推估；現價高於三錨中點，偏貴。"}, {"n": "皇翔", "c": "2545", "g": "中型", "p": 30.8, "bv": 39.49, "pb": 0.78, "pe": 13.05, "eps9": 2.92, "div": 2.8, "normEps": 4, "histPE": 9, "histPB": 1.09, "normDiv": 2.4, "full": 39.5, "q": 11, "r": 8, "note": "毛利率40.4%、P/B 0.78倍低於中位1.09倍、殖利率9.1%，帳面相對便宜。但負債比78%、業外利息拖累占稅前20%，槓桿是主要折扣項。"}, {"n": "宏普", "c": "2536", "g": "中型", "p": 18.15, "bv": 39.46, "pb": 0.46, "pe": 4.08, "eps9": 2.06, "div": 2, "normEps": 1.8, "histPE": 10, "histPB": 0.72, "normDiv": 1.2, "full": 37.5, "q": 8, "r": 11, "note": "P/B 0.46倍、殖利率11.0%帳面最便宜，但EPS跨週期波動極大（TTM 多次為負至 4.45 元），11月營收年減99%。常態股利取1.2元推估，便宜要打波動折扣。"}, {"n": "京城", "c": "2524", "g": "資產", "p": 29.35, "bv": 58.7, "pb": 0.5, "pe": 21.74, "eps9": 1.37, "div": 0, "normEps": 3, "histPE": 10, "histPB": 0.73, "normDiv": 0, "full": 49.9, "q": 10, "r": 14, "note": "高雄土地資產股，毛利率51.9%、負債比47%、流動比3.54，P/B 0.50倍折價深。但五年取樣殖利率全為0、2026年未配息，股利錨缺席；業外利息拖累占稅前42%，折價兌現全靠開發與重估。"}, {"n": "太子", "c": "2511", "g": "資產", "p": 7.66, "bv": 15.96, "pb": 0.48, "pe": 21.28, "eps9": 0.23, "div": 0.3, "normEps": 0.5, "histPE": 12, "histPB": 0.67, "normDiv": 0.3, "full": 12.8, "q": 3, "r": 11, "note": "P/B 0.48倍全體次低、負債比44%全體最低，但營益率僅4.6%、EPS長期在0.5元以下，資產多而資本報酬率低。低價反映低獲利，不是單純低估。"}, {"n": "鄉林", "c": "5531", "g": "資產", "p": 6.09, "bv": 9.82, "pb": 0.62, "pe": null, "eps9": -0.34, "div": 0, "normEps": -0.5, "histPE": null, "histPB": 0.8, "normDiv": 0, "full": 6.9, "q": 2, "r": 5, "note": "前三季虧損EPS −0.34元、本業虧6.1億，負債比80%、流動比0.95全體最緊，未配息。P/B 0.62倍的資產折價抵不過財務壓力，全體最弱。"}];
+var TELE = [{"name": "中華電", "code": "2412", "grp": "電信寡占", "price": 174.5, "norm": 5.1, "pay": 0.95, "histPE": 26, "full": 132, "w": [0.35, 0.4, 0.25], "q": 8, "note": "品質最好、價格最貴：避風港溢價＋IDC/AI 成長，殖利率 3.0% 安全邊際薄", "bv": 48.74}, {"name": "台灣大", "code": "3045", "grp": "電信寡占", "price": 129, "norm": 5.5, "pay": 0.9, "histPE": 23, "full": 105, "w": [0.35, 0.4, 0.25], "q": 5, "note": "三雄相對合理：EPS 居首、含 momo 零售與 AIDC，價格貼近三錨合成", "bv": 29.05}, {"name": "遠傳", "code": "4904", "grp": "電信寡占", "price": 103, "norm": 4.15, "pay": 0.9, "histPE": 24, "full": 92, "w": [0.35, 0.4, 0.25], "q": 4, "note": "略高於三錨：資通訊成長扎實，價格已反映", "bv": 24.94}, {"name": "大台北", "code": "9908", "grp": "瓦斯定存", "price": 28.5, "norm": 1.9, "pay": 0.7, "histPE": 15, "full": 34, "w": [0.35, 0.4, 0.25], "q": 2, "note": "P/B 0.90 唯一低於淨值；但 EPS 六成九來自業外投資收益", "bv": 31.67}, {"name": "欣天然", "code": "9918", "grp": "瓦斯定存", "price": 40.9, "norm": 2.7, "pay": 0.6, "histPE": 16, "full": 24, "w": [0.35, 0.4, 0.25], "q": 0, "note": "價格貼近三錨；配發率偏低，股利錨支撐有限", "bv": 19.2}, {"name": "欣高", "code": "9931", "grp": "瓦斯定存", "price": 35.1, "norm": 2.9, "pay": 0.65, "histPE": 14, "full": 38, "w": [0.35, 0.4, 0.25], "q": 2, "note": "殖利率 5.13% 組內最高、相對便宜；業外占比 55% 要留意", "bv": 34.08}, {"name": "欣泰", "code": "8917", "grp": "瓦斯定存", "price": 52.1, "norm": 2.55, "pay": 0.85, "histPE": 19, "full": 22, "w": [0.35, 0.4, 0.25], "q": 3, "note": "本業最乾淨、配發率約 95%；P/B 3.1 倍偏貴（12/31 無成交）", "bv": 16.7}, {"name": "欣雄", "code": "8908", "grp": "瓦斯定存", "price": 38.55, "norm": 2.05, "pay": 0.85, "histPE": 17, "full": 17, "w": [0.35, 0.4, 0.25], "q": -2, "note": "2026/10 轉上市；工業用戶占比高、負債比 65% 組內最高", "bv": 13.2}, {"name": "台汽電", "code": "8926", "grp": "電力綠能", "price": 57.3, "norm": 4.6, "pay": 0.5, "histPE": 14, "full": 52, "w": [0.35, 0.4, 0.25], "q": 5, "note": "合理價＋槓桿可控：IPP 售電台電、利息保障 6.4 倍，槓桿扣 3 分後 61 分", "bv": 24.38, "lev": -3, "levType": "專案／IPP 型", "levMetrics": "淨負債約 208 億 · 淨負債／EBITDA 約 3.4 倍（年化，近四季口徑約 4.8）· 利息保障 6.4 倍 · FCF 近四季 −10 億", "levNote": "PPA 售電合約現金流覆蓋利息充足，只扣 3 分；負債比升至 60.5% 與 FCF 為負是扣分原因，PPA 到期續約是後續觀察點。"}, {"name": "雲豹能源", "code": "6869", "grp": "電力綠能", "price": 58.6, "norm": 0.4, "pay": 0.5, "histPE": 20, "full": 42, "w": [0.2, 0.2, 0.6], "q": -8, "note": "既不便宜、槓桿又高：利息保障 0.8 倍，扣 12 分後 5 分觸底", "bv": 34.47, "lev": -12, "levType": "開發商型", "levMetrics": "淨負債約 44 億（租賃負債另約 22 億未計）· 淨負債／EBITDA 約 6.8 倍 · 利息保障 0.8 倍 · 狹義 FCF 近四季約 0，但投資流出前三季 18.7 億靠籌資支應", "levNote": "營業利益 1.29 億撐不起財務成本 1.62 億；短期借款 32.4 億（6 月底）再融資壓力大，扣 12 分。"}, {"name": "泓德能源", "code": "6873", "grp": "電力綠能", "price": 41.5, "norm": 0.9, "pay": 0.6, "histPE": 20, "full": 55, "w": [0.2, 0.2, 0.6], "q": -7, "note": "便宜但槓桿風險高：P/B 0.59 折價深，扣 16 分後 32 分，殖利率是過去配息", "bv": 70.34, "lev": -16, "levType": "開發商型", "levMetrics": "淨負債約 115 億 · 淨負債／EBITDA 約 13.8 倍 · 利息保障 0.3 倍 · FCF 近四季 −23 億（約市值 −39%）", "levNote": "財務成本前三季約 4.84 億、營業利益僅 1.62 億；短債＋公司債＋特別股負債疊加，P/B 折價是槓桿補償，扣 16 分為全組最重。"}, {"name": "上緯控股", "code": "3708", "grp": "電力綠能", "price": 95, "norm": 0.6, "pay": 0.5, "histPE": 18, "full": 210, "w": [0.1, 0.1, 0.8], "q": -4, "note": "便宜且槓桿風險可控：淨現金、負債比 11.3%，折價在資產再部署不在償債", "bv": 296.88, "lev": 0, "levType": "資產型 · 淨現金", "levMetrics": "淨現金約 10 億 · 負債比 11.3% · 淨負債／EBITDA 不適用（淨現金）· FCF 近四季 −2 億", "levNote": "槓桿不扣分：折價來自資產再部署不確定與本業虧損，不是償債風險；209.7 億上緯新材持股價值波動才是主要風險。"}, {"name": "寶晶能源", "code": "6987", "grp": "電力綠能", "price": 22.9, "norm": 1.25, "pay": 0.75, "histPE": 18, "full": 20, "w": [0.35, 0.4, 0.25], "q": -3, "note": "合理價＋專案融資型：CPPA 售電覆蓋借款，扣 6 分後 47 分，興櫃流動性低（*半年報 EPS）", "bv": 18.03, "lev": -6, "levType": "專案融資型", "levMetrics": "淨負債推估約 49 億 · 淨負債／EBITDA 推估約 4.7 倍 · 利息保障 3.1 倍（EBITDA 口徑 6.0）· 上半年營業現金流 2.0 億，FCF 推估約 0 上下", "levNote": "CPPA 售電與光儲合約對應長期借款，型態健康；負債比 68.8%、營業現金流上半年驟降與興櫃流動性，扣 6 分。"}];
 
 var clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
 var fmt = function (x, d) { return x.toFixed(d === undefined ? 1 : d); };
@@ -187,7 +196,9 @@ var state = {
   prices: {},        // code -> {price, prevClose}
   priceDate: null,   // 證交所資料日期（西元 YYYY-MM-DD）
   finR: 4.0, finMult: 1.2,
-  shipYld: 5.5, shipMult: 1.0
+  shipYld: 5.5, shipMult: 1.0,
+  secYld: { retail: 5.0, sports: 5.0, cons: 5.5, tele: 4.0 },
+  secMult: { retail: 1.0, sports: 1.0, cons: 1.0, tele: 1.0 }
 };
 function priceOf(code, base) {
   var r = state.prices[code];
@@ -329,11 +340,11 @@ function rangeChartHtml(lo, hi, price, ticks, hatch, aria) {
   return html;
 }
 
-function legendHtml(bandText) {
+function legendHtml(bandText, histText, divText, fullText) {
   return '<div class="legend">' +
-    '<span><span class="sw" style="height:14px;width:3px;background:var(--hist)"></span>歷＝歷史 P/B 尺</span>' +
-    '<span><span class="sw" style="height:14px;width:3px;background:repeating-linear-gradient(var(--div) 0 3px, transparent 3px 5px)"></span>股＝股利尺</span>' +
-    '<span><span class="sw" style="height:14px;width:5px;border-radius:2px;background:var(--full)"></span>全＝全貌淨值尺</span>' +
+    '<span><span class="sw" style="height:14px;width:3px;background:var(--hist)"></span>歷＝' + (histText || "歷史 P/B 尺") + '</span>' +
+    '<span><span class="sw" style="height:14px;width:3px;background:repeating-linear-gradient(var(--div) 0 3px, transparent 3px 5px)"></span>股＝' + (divText || "股利尺") + '</span>' +
+    '<span><span class="sw" style="height:14px;width:5px;border-radius:2px;background:var(--full)"></span>全＝' + (fullText || "全貌淨值尺") + '</span>' +
     '<span><span class="sw" style="height:10px;width:10px;transform:rotate(45deg);background:var(--now)"></span>現價</span>' +
     "<span>" + bandText + "</span></div>";
 }
@@ -410,7 +421,7 @@ function finSkeleton() {
   return '' +
   '<section aria-label="結論">' +
     '<h2>結論：哪幾家比較 OK（依即時評分）</h2>' +
-    '<p class="concl-note">評分 50 分≈合理、60 分以上相對便宜、35 分以下偏貴或假便宜。相對位置判讀，非買賣建議。本頁為 13 家金控每日版（原報告 31 檔總覽不在此頁）。</p>' +
+    '<p class="concl-note">評分 50 分≈合理、60 分以上相對便宜、35 分以下偏貴或假便宜。相對位置判讀，非買賣建議。本分頁為 13 家金控（原報告 31 檔總覽不在此頁）。</p>' +
     '<a class="detail-link" href="../financial/">看詳細報告（台灣金融股比較報告，每月更新位階、每季更新季報）→</a>' +
     '<div class="concl-grid">' +
       conclBoxHtml("真便宜，先看這幾家", "good", "fin-names-good",
@@ -588,11 +599,237 @@ function updateShip() {
   document.getElementById("ship-reset").hidden = (state.shipYld === 5.5 && state.shipMult === 1.0);
 }
 
+/* ---------- 通路零售／運動／營建／電信公用：沿用各報告三錨與評分公式 ---------- */
+var SECTORS = {
+  retail: {
+    data: RETAIL, yldDef: 5.0, yldMin: 3.5, yldMax: 6.5,
+    adj: { "成長型": -0.5, "資產型": 0.5 }, adjNote: "定存型 ±0、成長型低 0.5%、資產型高 0.5%",
+    title: "結論先行：同一張圖，三種尺（依即時評分）",
+    note: "現金流定存型、成長轉現金流、資產型分組判讀；P/B 系統性看起來貴，歷史錨改本益比五年位階、股利錨以自由現金流交叉驗證、全貌錨含 IFRS 16 租賃負債。50 分≈合理、70 分以上相對便宜。",
+    link: "../retail/", linkText: "看詳細報告（台灣通路零售業比較報告，每月更新位階、每季更新季報）→",
+    boxes: [
+      ["相對便宜", "good", "統一超距三錨中點約 −23%、全國電殖利率與本益比雙低，是定存型裡的便宜；潤泰全、潤泰新折價深但兌現靠南山人壽，遠百便宜來自資產與股利，要分開看。"],
+      ["合理至合理偏貴", "warn", "富邦媒已轉現金流（GMV 加速、營業現金流覆蓋股利），現價接近中點；寶雅成長最強但價位已反映，全家合理，特力回升已被定價。"],
+      ["假便宜／未轉型", "bad", "麗嬰房本益比低是處分利得假象、本業仍虧；網家電商本業未轉現金流、無股利錨；三商因人壽脫離合併口徑斷裂，分數僅供參考。"]
+    ],
+    desc: "歷史錨＝常態 EPS × 歷史本益比倍數（資產型改淨值 × 歷史 P/B）；股利錨＝常態股利 ÷ 要求殖利率；全貌錨＝企業價值／調整淨值推估（含租賃負債）。一次性損益不資本化；框＝三錨中點 ±10%。",
+    histLegend: "歷史本益比／淨值尺", divLegend: "常態股利尺", fullLegend: "全貌 EV／調整淨值尺",
+    special: { "2911": ["假便宜／價值陷阱", "bad"], "2905": ["口徑斷裂", "warn"], "8044": ["未轉現金流", "bad"] },
+    foot: "公式：三錨位置 25＋估值位階（本益比或 P/B 對歷史錨）20＋常態殖利率 20＋獲利品質 15＋財務風險 20，50 分≈合理。財報基準 2026 前三季；租賃負債、全貌錨與部分常態股利為推估，假設待財報季大更新時修訂，股價更新不改變假設。"
+  },
+  sports: {
+    data: SPORTS, yldDef: 5.0, yldMin: 3.5, yldMax: 6.5,
+    adj: { "健身": -0.5, "器材": 0.5 }, adjNote: "代工 ±0、器材高 0.5%、健身房低 0.5%",
+    title: "結論先行：代工被殺到便宜，品質股不便宜（依即時評分）",
+    note: "代工製造看品牌庫存週期與訂單，器材看通路庫存，健身房是訂閱制現金流（租賃與預收款推高負債比）。常態化核心：景氣高點 EPS 不資本化。50 分≈合理、70 分以上相對便宜。",
+    link: "../sports/", linkText: "看詳細報告（台灣運動產業比較報告，每月更新位階、每季更新季報）→",
+    boxes: [
+      ["相對便宜", "good", "豐泰、來億-KY、百和、志強-KY 是代工被景氣低點定價；世界健身-KY 是訂閱制現金流被低估，但槓桿全體最高，便宜要打折扣。"],
+      ["合理至品質偏貴", "warn", "儒鴻、聚陽品質最好但估值已反映；柏文成長反映在價位；喬山本益比低但配發率僅約四成，便宜與否看高 EPS 能否維持。寶成要拆看：業外占稅前 69%，南山轉投資主導。"],
+      ["偏貴／弱", "bad", "力山器材組景氣與財務都弱、本業虧損靠業外；岱宇營收轉機還沒轉成獲利，股利為資本公積配發，殖利率不代表便宜。"]
+    ],
+    desc: "歷史錨＝常態 EPS × 歷史本益比倍數（岱宇改淨值 × 0.9）；股利錨＝常態股利 ÷ 要求殖利率；全貌錨＝調整淨值推估（健身房扣租賃槓桿折價）。框＝三錨中點 ±10%。",
+    histLegend: "歷史本益比尺", divLegend: "常態股利尺", fullLegend: "全貌調整淨值尺",
+    special: {},
+    foot: "公式：三錨位置 25＋估值位階 20＋常態殖利率 20＋獲利品質 15＋財務風險 20，50 分≈合理。財報基準 2026 前三季；逐家現金流量、存貨應收、客戶集中度與健身房會員數未取得查證值，全貌錨與部分常態數字為推估，財報季補。股價更新不改變假設。"
+  },
+  cons: {
+    data: CONS, yldDef: 5.5, yldMin: 4.0, yldMax: 7.0, consHist: true,
+    adj: { "中型": 0.5, "資產": 1.0 }, adjNote: "龍頭 ±0、中型高 0.5%、資產高 1.0%",
+    title: "結論先行：完工高點的便宜要打折，資產折價要看配息（依即時評分）",
+    note: "EPS 由完工交屋年度決定，單年本益比幾乎無意義；常態 EPS 跨建案週期取中位附近，高點股利不資本化。全貌錨是土地歷史成本的調整淨值，兌現靠開發與政策。50 分≈合理、70 分以上相對便宜。",
+    link: "../construction/", linkText: "看詳細報告（台灣營建業比較報告，每月更新位階、每季更新季報）→",
+    boxes: [
+      ["相對便宜", "good", "冠德、長虹、皇翔、宏普帳面相對便宜；皇翔負債比 78%、宏普 EPS 波動極大，便宜都要打折扣，冠德與長虹財務相對穩。"],
+      ["合理至合理偏貴", "warn", "興富發、達麗殖利率高、本益比低是完工入帳高點，常態化後只是合理；華固品質最好但買的是品牌不是便宜；國建、欣陸貼近中點。京城土地折價深但不配息，股利錨缺席。"],
+      ["偏貴／弱", "bad", "潤隆 P/B 全體最高、現價高於中點；鄉林虧損加高槓桿全體最弱；太子低價反映低獲利，不是單純低估。"]
+    ],
+    desc: "歷史錨＝常態 EPS × 歷史本益比與淨值 × 歷史 P/B 兩者平均；股利錨＝常態股利 ÷ 要求殖利率；全貌錨＝土地調整淨值推估。框＝三錨中點 ±10%。",
+    histLegend: "歷史本益比／P/B 尺", divLegend: "常態股利尺", fullLegend: "全貌土地調整淨值尺",
+    special: { "2524": ["資產折價無配息", "warn"], "5531": ["虧損高槓桿", "bad"], "1808": ["偏貴", "bad"] },
+    foot: "公式：三錨位置 25＋估值位階（P/B 對歷史 P/B）20＋常態殖利率 20＋獲利品質 15＋財務風險 20，50 分≈合理。財報基準 2026 前三季；土地庫存與預售合約負債明細未取得查證值，全貌錨用調整係數推估，財報季補。股價更新不改變假設。"
+  },
+  tele: {
+    data: TELE, yldDef: 4.0, yldMin: 3.0, yldMax: 6.0, tele: true,
+    adj: {}, adjNote: "三組同一要求殖利率",
+    title: "結論先行：電信被避風港買貴了，瓦斯才是定存價，綠能便宜要先扣槓桿（依即時評分）",
+    note: "電信寡占、瓦斯定存、電力綠能三組；綠能組已加槓桿風險扣分（專案融資型與開發商型分開，扣分固定不隨股價變）。68 分以上相對便宜、55 分以上合理。",
+    link: "../telecom/", linkText: "看詳細報告（台灣電信公用事業比較報告，每月更新位階、每季更新季報）→",
+    boxes: [
+      ["相對便宜", "good", "上緯控股資產折價且淨現金、槓桿不扣分；欣高殖利率組內最高、大台北唯一低於淨值，是瓦斯定存價。"],
+      ["合理至合理偏貴", "warn", "台汽電、寶晶能源槓桿有合約現金流對應、風險可控；台灣大、遠傳貼近三錨合成；瓦斯其餘各家定存邏輯完整但價格不便宜。"],
+      ["偏貴／槓桿風險高", "bad", "中華電品質最好但最貴，買的是安心不是便宜；泓德、雲豹是開發商型槓桿，折價是槓桿補償，扣分後墊底。"]
+    ],
+    desc: "歷史錨＝常態 EPS × 歷史本益比；股利錨＝常態 EPS × 配發率 ÷ 要求殖利率；全貌錨＝調整淨值／資產價值推估。三錨依逐家權重合成（框＝三錨最低–最高），評分含綠能槓桿扣分（固定）。",
+    histLegend: "歷史本益比尺", divLegend: "股利尺", fullLegend: "全貌資產尺",
+    special: {},
+    foot: "公式：58 − 距三錨合成距離 × 55 ＋ 品質調整 ＋ 綠能槓桿扣分（台汽電 −3、寶晶 −6、雲豹 −12、泓德 −16、上緯 0，固定不隨股價與滑桿變），夾在 5–92 分。財報基準 2026 前三季；FCF、淨負債／EBITDA 與利息保障部分為推估（寶晶半年報口徑），財報季補。股價更新不改變假設與扣分。"
+  }
+};
+
+function sectorCompute(key, co, price, yld, mult) {
+  var cfg = SECTORS[key], aHist, aDiv, aFull, mid, lo, hi, score, parts, ny, tag, cls;
+  if (cfg.tele) {
+    aHist = co.norm * co.histPE;
+    aDiv = (co.norm * co.pay) / (yld / 100);
+    aFull = co.full * mult;
+    mid = aHist * co.w[0] + aDiv * co.w[1] + aFull * co.w[2];
+    lo = Math.min(aHist, aDiv, aFull); hi = Math.max(aHist, aDiv, aFull);
+    var gap = clamp(price / mid - 1, -0.6, 0.85);
+    score = clamp(Math.round(58 - gap * 55 + co.q + (co.lev || 0)), 5, 92);
+    parts = [58 - gap * 55, co.q, co.lev || 0];
+    ny = (co.norm * co.pay / price) * 100;
+    if (score >= 68) { tag = "相對便宜"; cls = "good"; }
+    else if (score >= 55) { tag = "合理"; cls = "warn"; }
+    else if (score >= 42) { tag = "略貴"; cls = "warn"; }
+    else { tag = "偏貴／高風險"; cls = "bad"; }
+    return { co: co, name: co.name, code: co.code, grp: co.grp, price: price,
+      aHist: aHist, aDiv: aDiv, aFull: aFull, lo: lo, hi: hi, mid: mid,
+      dist: (price / mid - 1) * 100, score: score, parts: parts, tag: tag, cls: cls,
+      pb: price / co.bv, ny: ny, note: co.note,
+      spread: Math.max(aHist, aDiv, aFull) / Math.min(aHist, aDiv, aFull) };
+  }
+  var y = (yld + (cfg.adj[co.g] || 0)) / 100;
+  if (cfg.consHist) {
+    var hp = [];
+    if (co.histPE !== null && co.normEps > 0) hp.push(co.normEps * co.histPE);
+    hp.push(co.bv * co.histPB);
+    aHist = hp.reduce(function (s, x) { return s + x; }, 0) / hp.length;
+  } else {
+    aHist = co.histMult === null ? null : (co.histPB ? co.bv * co.histMult : co.normEps * co.histMult);
+  }
+  aDiv = co.normDiv > 0 ? co.normDiv / y : null;
+  aFull = co.full * mult;
+  mid = median([aHist, aDiv, aFull].filter(function (x) { return x !== null; }));
+  lo = mid * 0.9; hi = mid * 1.1;
+  var pos = clamp(12.5 + (mid / price - 1) * 35, 0, 25);
+  var ratio;
+  if (cfg.consHist) ratio = (price / co.bv) / co.histPB;
+  else if (co.histMult === null) ratio = 1.1;
+  else if (co.histPB) ratio = (price / co.bv) / co.histMult;
+  else ratio = co.pe === null ? 1.1 : (co.pe * price / co.p) / co.histMult;
+  var vs = clamp(((1.2 - ratio) / 0.6) * 20, 0, 20);
+  ny = co.normDiv > 0 ? (co.normDiv / price) * 100 : 0;
+  var ys = clamp((ny / 6) * 20, 0, 20);
+  parts = [pos, vs, ys, co.q, co.r];
+  score = Math.round(pos + vs + ys + co.q + co.r);
+  if (score >= 70) { tag = "相對便宜"; cls = "good"; }
+  else if (score >= 45) { tag = "合理"; cls = "warn"; }
+  else { tag = "偏貴／弱"; cls = "bad"; }
+  if (cfg.special[co.c]) { tag = cfg.special[co.c][0]; cls = cfg.special[co.c][1]; }
+  var present = [aHist, aDiv, aFull].filter(function (x) { return x !== null; });
+  return { co: co, name: co.n, code: co.c, grp: co.g, price: price,
+    aHist: aHist, aDiv: aDiv, aFull: aFull, lo: lo, hi: hi, mid: mid,
+    dist: (price / mid - 1) * 100, score: score, parts: parts, tag: tag, cls: cls,
+    pb: price / co.bv, ny: ny, note: co.note,
+    spread: present.length > 1 ? Math.max.apply(null, present) / Math.min.apply(null, present) : 0,
+    missing: 3 - present.length };
+}
+
+function sectorSkeleton(key) {
+  var cfg = SECTORS[key];
+  return '' +
+  '<section aria-label="結論">' +
+    "<h2>" + cfg.title + "</h2>" +
+    '<p class="concl-note">' + cfg.note + "</p>" +
+    '<a class="detail-link" href="' + cfg.link + '">' + cfg.linkText + "</a>" +
+    '<div class="concl-grid">' +
+      cfg.boxes.map(function (b, i) { return conclBoxHtml(b[0], b[1], key + "-names-" + i, b[2]); }).join("") +
+    "</div></section>" +
+  '<section aria-label="位置圖" class="card"><h2>位置圖：現價÷三錨中點 × 常態殖利率</h2><div id="' + key + '-scatter"></div></section>' +
+  '<section aria-label="股價區間推估" class="card">' +
+    "<h2>股價區間推估（三把尺）</h2>" +
+    '<p class="desc">' + cfg.desc + "</p>" +
+    '<div class="sliders">' +
+      '<div class="slider-row"><label for="' + key + '-yld">要求殖利率</label>' +
+      '<input id="' + key + '-yld" type="range" min="' + cfg.yldMin + '" max="' + cfg.yldMax + '" step="0.1" value="' + state.secYld[key] + '" aria-label="要求殖利率">' +
+      '<span class="val" id="' + key + '-yld-val"></span></div>' +
+      '<div class="slider-row"><label for="' + key + '-mult">全貌錨倍數</label>' +
+      '<input id="' + key + '-mult" type="range" min="0.8" max="1.2" step="0.01" value="' + state.secMult[key] + '" aria-label="全貌錨倍數">' +
+      '<span class="val" id="' + key + '-mult-val"></span></div>' +
+      '<button type="button" class="reset-btn" id="' + key + '-reset" hidden>回到報告假設（' + fmt(cfg.yldDef) + '%／1.00 倍）</button>' +
+    "</div>" +
+    legendHtml(cfg.tele ? "框＝三錨最低–最高" : "框＝三錨中點 ±10%", cfg.histLegend, cfg.divLegend, cfg.fullLegend) +
+    '<div id="' + key + '-rows"></div>' +
+  "</section>" +
+  '<details class="card"><summary>明細展開：逐家三錨、假設與評分分項</summary><div class="detail-list" id="' + key + '-detail"></div></details>';
+}
+
+function updateSector(key) {
+  var cfg = SECTORS[key];
+  var calcs = cfg.data.map(function (co) {
+    var base = cfg.tele ? co.price : co.p, code = cfg.tele ? co.code : co.c;
+    return sectorCompute(key, co, priceOf(code, base), state.secYld[key], state.secMult[key]);
+  });
+  var byScore = calcs.slice().sort(function (a, b) { return b.score - a.score; });
+  var nameFn = function (c) { return c.name + " " + c.score; };
+  var hiT = cfg.tele ? 68 : 70, loT = cfg.tele ? 55 : 45;
+  setNames(key + "-names-0", byScore.filter(function (c) { return c.score >= hiT; }), nameFn);
+  setNames(key + "-names-1", byScore.filter(function (c) { return c.score >= loT && c.score < hiT; }), nameFn);
+  setNames(key + "-names-2", byScore.filter(function (c) { return c.score < loT; }), nameFn);
+
+  document.getElementById(key + "-scatter").innerHTML = scatterHtml(
+    calcs.map(function (c) { return { x: c.price / c.mid, y: c.ny, label: c.name, cls: c.cls }; }),
+    "現價 ÷ 三錨中點（倍，越左越便宜）→", "常態殖利率 %",
+    "左上＝便宜又高殖利率；右下＝貴又低殖利率。常態殖利率＝常態股利÷現價，隨股價與下方滑桿即時重算。"
+  );
+
+  document.getElementById(key + "-rows").innerHTML = byScore.map(function (c) {
+    var ticks = [];
+    if (c.aHist !== null) ticks.push({ ch: "歷", cls: "hist", value: c.aHist });
+    if (c.aDiv !== null) ticks.push({ ch: "股", cls: "div", value: c.aDiv });
+    ticks.push({ ch: "全", cls: "full", value: c.aFull });
+    return '<div class="row"><div class="row-head">' +
+      '<span class="name">' + c.name + "</span>" +
+      '<span class="meta">' + c.code + " · " + c.grp + " · 現價 <b>" + fmtPrice(c.price) + "</b>" + chgHtml(c.code) + "</span>" +
+      '<span class="right"><b>' + fmt(c.lo) + "–" + fmt(c.hi) + ' 元</b><span class="pill ' + c.cls + '">' + c.tag + " " + c.score + "</span></span></div>" +
+      '<div class="row-sub">距中點 ' + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
+      " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
+      (c.spread >= 1.6 ? " · 三錨分歧大（最高/最低 " + fmt(c.spread) + " 倍）" : "") +
+      (c.missing ? " · 錨缺席 " + c.missing + " 把" : "") +
+      (c.co.levType ? " · " + c.co.levType + "，槓桿扣分 " + (c.co.lev === 0 ? "0" : c.co.lev) : "") + "</div>" +
+      rangeChartHtml(c.lo, c.hi, c.price, ticks, false,
+        c.name + "三錨中點 " + fmt(c.mid) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.tag) +
+      '<p class="row-note">' + c.note + "</p></div>";
+  }).join("");
+
+  document.getElementById(key + "-detail").innerHTML = byScore.map(function (c) {
+    var co = c.co, lines;
+    if (cfg.tele) {
+      lines = "<span>歷史錨 " + fmt(c.aHist) + " 元 · 股利錨 " + fmt(c.aDiv) + " 元 · 全貌錨 " + fmt(c.aFull) +
+        " 元 · 權重合成 " + fmt(c.mid) + " 元（權重 " + co.w.join("/") + "）</span>" +
+        '<span class="dim">常態 EPS ' + fmt(co.norm, 2) + " × 配發率 " + fmt(co.pay * 100, 0) + "% · 每股淨值約 " + fmt(co.bv) + "</span>" +
+        '<span class="dim">評分：價格位置 ' + fmt(c.parts[0]) + "＋品質調整 " + c.parts[1] +
+        (co.levType ? "＋槓桿扣分 " + c.parts[2] + "（" + co.levType + "）" : "") + "＝" + c.score + "</span>" +
+        (co.levMetrics ? '<span class="dim">' + co.levMetrics + "。" + co.levNote + "</span>" : "");
+    } else {
+      lines = "<span>歷史錨 " + (c.aHist !== null ? fmt(c.aHist) + " 元" : "缺席") +
+        " · 股利錨 " + (c.aDiv !== null ? fmt(c.aDiv) + " 元" : "缺席") +
+        " · 全貌錨 " + fmt(c.aFull) + " 元 · 中點 " + fmt(c.mid) + " 元</span>" +
+        '<span class="dim">每股淨值 ' + fmt(co.bv) + " · 前三季 EPS " + fmt(co.eps9, 2) +
+        " · 常態 EPS " + fmt(co.normEps) + " · 常態股利 " + fmt(co.normDiv, 2) + " 元 · 2026 股利 " + fmt(co.div, 2) + " 元</span>" +
+        '<span class="dim">評分分項：三錨位置 ' + fmt(c.parts[0]) + "＋估值位階 " + fmt(c.parts[1]) +
+        "＋常態殖利率 " + fmt(c.parts[2]) + "＋獲利品質 " + c.parts[3] + "＋財務風險 " + c.parts[4] + "＝" + c.score + "</span>";
+    }
+    return '<div class="detail-item"><b>' + c.name + " " + c.code + '</b> <span class="dim">' + c.grp +
+      '</span><div class="lines">' + lines + "</div></div>";
+  }).join("") +
+  '<p class="dim" style="font-size:13px;margin:0">' + cfg.foot + "</p>";
+
+  document.getElementById(key + "-yld-val").textContent = fmt(state.secYld[key]) + "%（" + cfg.adjNote + "）";
+  document.getElementById(key + "-mult-val").textContent =
+    fmt(state.secMult[key], 2) + " 倍（帶 " + fmt(state.secMult[key] - 0.1, 2) + "–" + fmt(state.secMult[key] + 0.1, 2) + " 倍）";
+  document.getElementById(key + "-reset").hidden = (state.secYld[key] === cfg.yldDef && state.secMult[key] === 1.0);
+}
+
+
 /* ---------- 分頁切換 ---------- */
+var TAB_KEYS = ["fin", "ship", "retail", "sports", "cons", "tele"];
 function renderTab() {
   var body = document.getElementById("tab-body");
-  document.getElementById("tab-fin").setAttribute("aria-selected", state.tab === "fin" ? "true" : "false");
-  document.getElementById("tab-ship").setAttribute("aria-selected", state.tab === "ship" ? "true" : "false");
+  TAB_KEYS.forEach(function (k) {
+    document.getElementById("tab-" + k).setAttribute("aria-selected", state.tab === k ? "true" : "false");
+  });
   if (state.tab === "fin") {
     body.innerHTML = finSkeleton();
     document.getElementById("fin-r").addEventListener("input", function (e) { state.finR = Number(e.target.value); updateFin(); });
@@ -604,7 +841,7 @@ function renderTab() {
       updateFin();
     });
     updateFin();
-  } else {
+  } else if (state.tab === "ship") {
     body.innerHTML = shipSkeleton();
     document.getElementById("ship-yld").addEventListener("input", function (e) { state.shipYld = Number(e.target.value); updateShip(); });
     document.getElementById("ship-mult").addEventListener("input", function (e) { state.shipMult = Number(e.target.value); updateShip(); });
@@ -615,10 +852,23 @@ function renderTab() {
       updateShip();
     });
     updateShip();
+  } else {
+    var key = state.tab, cfg = SECTORS[key];
+    body.innerHTML = sectorSkeleton(key);
+    document.getElementById(key + "-yld").addEventListener("input", function (e) { state.secYld[key] = Number(e.target.value); updateSector(key); });
+    document.getElementById(key + "-mult").addEventListener("input", function (e) { state.secMult[key] = Number(e.target.value); updateSector(key); });
+    document.getElementById(key + "-reset").addEventListener("click", function () {
+      state.secYld[key] = cfg.yldDef; state.secMult[key] = 1.0;
+      document.getElementById(key + "-yld").value = String(cfg.yldDef);
+      document.getElementById(key + "-mult").value = "1.0";
+      updateSector(key);
+    });
+    updateSector(key);
   }
 }
-document.getElementById("tab-fin").addEventListener("click", function () { state.tab = "fin"; renderTab(); });
-document.getElementById("tab-ship").addEventListener("click", function () { state.tab = "ship"; renderTab(); });
+TAB_KEYS.forEach(function (k) {
+  document.getElementById("tab-" + k).addEventListener("click", function () { state.tab = k; renderTab(); });
+});
 
 /* ---------- 深色模式：跟隨系統，可手動切換（本次開啟有效） ---------- */
 var themeBtn = document.getElementById("theme-btn");
@@ -631,13 +881,17 @@ themeBtn.addEventListener("click", function () {
   applyTheme(document.documentElement.dataset.theme !== "dark");
 });
 
-/* ---------- 抓價：證交所 OpenAPI（上市）＋櫃買 OpenAPI（正德上櫃） ----------
+/* ---------- 抓價：證交所 OpenAPI（上市）＋櫃買 OpenAPI（上櫃五檔） ----------
    都是最近收盤價，不是盤中即時價；抓不到就保留上次價格／報告基準價並顯示原因。 */
 var TWSE_URL = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL";
 var TPEX_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes";
 var WANTED = {};
 FIN.forEach(function (co) { WANTED[co.code] = true; });
 SHIP.forEach(function (co) { WANTED[co.c] = true; });
+RETAIL.concat(SPORTS, CONS).forEach(function (co) { WANTED[co.c] = true; });
+TELE.forEach(function (co) { WANTED[co.code] = true; });
+/* 上櫃（櫃買 OpenAPI）與興櫃（無公開收盤 API，顯示基準價） */
+var OTC = { "2641": "正德 15.80", "5903": "全家 191.00", "5904": "寶雅 61.30", "8044": "網家 21.25", "8917": "欣泰 52.10" };
 
 function rocToIso(d) {
   // 民國日期 1151231 -> 2026-12-31
@@ -680,24 +934,21 @@ function updatePrices() {
       date = rocToIso(row.Date) || date;
       found++;
     });
-    if (!found) throw new Error("證交所回傳資料中找不到這 26 檔");
+    if (!found) throw new Error("證交所回傳資料中找不到這批股票");
     state.priceDate = date;
     twseOk = true;
   }).catch(function (e) { twseErr = e; });
 
   var tpexP = fetchJson(TPEX_URL).then(function (rows) {
-    for (var i = 0; i < rows.length; i++) {
-      if (rows[i].SecuritiesCompanyCode === "2641") {
-        var close = parseNum(rows[i].Close);
-        if (close !== null && close > 0) {
-          var change = parseNum(rows[i].Change);
-          state.prices["2641"] = { price: close, prevClose: change === null ? null : close - change };
-          tpexOk = true;
-        }
-        break;
-      }
-    }
-  }).catch(function () { /* 櫃買未開放跨站讀取時走這裡，正德保留基準價 */ });
+    rows.forEach(function (row) {
+      if (!OTC[row.SecuritiesCompanyCode]) return;
+      var close = parseNum(row.Close);
+      if (close === null || close <= 0) return;
+      var change = parseNum(row.Change);
+      state.prices[row.SecuritiesCompanyCode] = { price: close, prevClose: change === null ? null : close - change };
+      tpexOk = true;
+    });
+  }).catch(function () { /* 櫃買未開放跨站讀取時走這裡，上櫃股保留基準價 */ });
 
   Promise.all([twseP, tpexP]).then(function () {
     fetching = false;
@@ -719,9 +970,12 @@ function updatePrices() {
       errs.push("證交所抓取失敗" + (twseErr && twseErr.message ? "（" + twseErr.message + "）" : "") +
         "，顯示" + (state.priceDate ? "上次抓到的價格" : "報告基準價") + "，可按「更新股價」重試。");
     }
-    if (!tpexOk && !state.prices["2641"]) {
-      errs.push("正德（2641 上櫃）櫃買 OpenAPI 未開放跨站讀取，顯示基準價 15.80（2026-12-31）。");
+    var otcMissing = Object.keys(OTC).filter(function (c) { return !state.prices[c]; });
+    if (otcMissing.length) {
+      errs.push("上櫃股櫃買 OpenAPI 未開放跨站讀取，顯示基準價（2026-12-31）：" +
+        otcMissing.map(function (c) { return OTC[c]; }).join("、") + "。");
     }
+    errs.push("寶晶能源（6987 興櫃）無公開收盤價 API，顯示基準價 22.90（2026-12-31）。");
     if (errs.length) {
       errEl.textContent = errs.join(" ");
       errEl.hidden = false;

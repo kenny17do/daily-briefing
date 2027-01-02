@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="運動產業報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>台灣運動產業比較報告</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#12202e;--mut:#5b6b7a;--line:#d8e0e7;--navy:#0d3b5c;--blue:#2563eb;--green:#0a7d4f;--purple:#7c3aed;--amber:#b45309;--red:#c2410c;--chip:#e8eef3;--good:#e3f2e9;--warn:#fdf0dc;--bad:#fde8e0}
+body.dark{--bg:#0d141b;--card:#16212c;--ink:#e8eff5;--mut:#9db0c0;--line:#2b3c4c;--navy:#7db8dd;--chip:#223444;--good:#17382a;--warn:#3d2f14;--bad:#3d2115}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 48px}
+h1{font-size:26px;margin:6px 0 2px}h2{font-size:19px;margin:22px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:13px;line-height:1.6}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.toggle{white-space:nowrap;flex:none;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{min-height:42px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+body.dark .tabs button.on{color:#0d141b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vbox{border-radius:12px;padding:12px;border:1px solid var(--line)}
+.vbox.g{background:var(--good)}.vbox.w{background:var(--warn)}.vbox.b{background:var(--bad)}
+.vbox b{font-size:16px}.vbox p{margin:6px 0 0;font-size:13.5px;line-height:1.65}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi .n{font-size:22px;font-weight:800}.kpi .l{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.sw{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:5px}
+.rrow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rrow:last-child{border-bottom:0}
+.rname{font-weight:800;font-size:16px;white-space:nowrap}
+.rmeta{color:var(--mut);font-size:12.5px;margin-top:2px}
+.rhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.rprice{font-weight:800;font-size:16px}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.tag.g{background:var(--good)}.tag.w{background:var(--warn)}.tag.b{background:var(--bad)}
+.rnote{color:var(--mut);font-size:13px;line-height:1.55;margin-top:3px}
+.track{position:relative;height:52px;background:var(--chip);border-radius:8px;margin-top:8px}
+.band{position:absolute;top:9px;height:16px;border:2px solid var(--navy);border-radius:6px;opacity:.85}
+.anchor{position:absolute;top:4px;width:3px;height:20px;margin-left:-1px}
+.anchor span{position:absolute;top:21px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.cur{position:absolute;top:6px;width:15px;height:15px;margin-left:-8px;background:#d97706;border:2px solid var(--card);transform:rotate(45deg);border-radius:3px;z-index:2}
+.score{display:grid;grid-template-columns:118px 44px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.score:last-child{border-bottom:0}
+.snum{font-size:20px;font-weight:800;text-align:right}
+.sbar{height:10px;background:var(--chip);border-radius:5px;position:relative}
+.sfill{position:absolute;left:0;top:0;height:10px;border-radius:5px;background:var(--navy)}
+.smid{position:absolute;left:50%;top:-3px;width:2px;height:16px;background:var(--amber)}
+.snote{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.55;margin-top:-4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stock h3{margin:0;font-size:18px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.nums div{background:var(--chip);border-radius:9px;padding:8px}
+.nums b{display:block;font-size:16px}.nums span{font-size:11.5px;color:var(--mut)}
+.stock p{font-size:13.5px;line-height:1.65;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:6px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+details div{font-size:14px;line-height:1.75;padding-bottom:12px}
+a{color:var(--blue)}
+.orow{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.orow:last-child{border-bottom:0}
+.obar{position:relative;height:18px;background:var(--chip);border-radius:6px;margin:8px 0 4px}
+.obar .zero{position:absolute;left:44.4%;top:-3px;width:2px;height:24px;background:var(--mut)}
+.obar .fill{position:absolute;top:3px;height:12px;border-radius:4px}
+.olegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:6px 0}
+.sliders{background:var(--chip);border-radius:14px;padding:16px;margin:12px 0}
+.sliders label{font-weight:800;font-size:16px;display:block;margin-top:6px}
+.sliders label:first-child{margin-top:0}
+.sliders input[type=range]{width:100%;min-height:44px;accent-color:#b45309;cursor:pointer}
+.sliders .val{color:var(--navy);font-weight:800;font-size:17px;margin:2px 0 10px}
+.foot{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:26px}
+.panel{display:none}.panel.on{display:block}
+svg{width:100%;height:auto;display:block}
+@media(max-width:700px){table{font-size:11.5px;table-layout:fixed;width:100%}th,td{padding:7px 3px;white-space:normal}.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}.twrap{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div>
+<div class="wrap">
+<div class="top"><div>
+<h1>台灣運動產業比較報告</h1>
+<div class="sub">製鞋代工 6 家＋運動紡織 2 家＋運動器材 3 家＋健身房 2 家，共 13 家，分三組判讀 · 財報基準 2026 前三季 · 股價 2026-12-31 收盤 · 月營收至 2026-11 · 推估標明方法</div>
+</div><button class="toggle" id="themeBtn" type="button">深色</button></div>
+
+<div class="tabs" id="tabs">
+<button data-p="home" class="on" type="button">位置圖與結論</button>
+<button data-p="cards" type="button">逐家卡片</button>
+<button data-p="oem" type="button">代工專區</button>
+<button data-p="gym" type="button">器材與健身房</button>
+<button data-p="opnon" type="button">本業／業外</button>
+<button data-p="detail" type="button">明細展開</button>
+</div>
+
+<section class="panel on" id="p-home">
+<h2>結論先行：代工被殺到便宜，品質股不便宜</h2>
+<div class="verdict">
+<div class="vbox g"><b>代工製造（製鞋＋紡織）</b><p><b>豐泰、來億、百和、志強</b>相對便宜：豐泰股價一年腰斬至 55.7 元、殖利率 7.4%；來億自 2024 年底 380.5 元跌至 114 元、本益比 10.9 倍且負債比僅 28%；百和、志強 P/B 0.68／0.79 倍、殖利率 9.9%／8.8%。<b>儒鴻、聚陽</b>品質最好（營益率 20.9%／14.1%）但現價高於三錨中點 33%／14%，是好公司、不是便宜價。<b>寶成</b> P/B 0.35 倍看似最便宜，實為南山人壽轉投資灌高淨值，製鞋本業營益率僅 2.5%。</p></div>
+<div class="vbox w"><b>運動器材</b><p><b>喬山</b>分化最明顯：近四季 EPS 11.6 元、本益比 9.6 倍看似便宜，但配發率僅約四成，股利錨與全貌錨都在現價下方，便宜與否取決於高 EPS 能否維持、股利會否跟上。<b>力山、岱宇</b>本業前三季都虧損，EPS 靠業外撐，力山現價高於三錨中點近一倍、全體最弱；岱宇 11 月營收年增 34% 是轉機訊號，但還沒轉成獲利。</p></div>
+<div class="vbox b"><b>健身房（訂閱制）</b><p><b>世界健身</b>本益比 10.7 倍、季配息，常態殖利率推估 6.8%，比柏文便宜；代價是負債比 87%、流動比 0.26，租賃與會員預收款把槓桿推到全體最高。<b>柏文</b>營益率 17.5%、營收累計 +18.4%、EPS 逐年墊高，品質較好，但現價已接近三錨中點，成長反映在價位裡。兩家的全貌錨都低，是租賃負債與預收款結構的必然，不宜單看 P/B。</p></div>
+</div>
+
+<h2>產業位置：品牌庫存週期壓代工，訂閱制抗循環</h2>
+<div class="kpis">
+<div class="kpi"><div class="n">−52%</div><div class="l">豐泰 2026 年股價跌幅（2025 年底 116.5 元 → 55.7 元）；來億同期間 250.5 → 114 元（−54%），代工組全面去評價</div></div>
+<div class="kpi"><div class="n">+15.7%</div><div class="l">鈺齊 2026 年 1–11 月營收年增，代工組最強；但前三季營益率僅 4.7%，訂單回來、毛利未回</div></div>
+<div class="kpi"><div class="n">20.9%</div><div class="l">儒鴻 2026 前三季營業利益率，全體最佳；負債比 17% 全體最低，品質與財務同時最強</div></div>
+<div class="kpi"><div class="n">87%</div><div class="l">世界健身負債比（柏文 79%），健身房租賃負債＋會員預收款的結構性槓桿，全貌錨必須扣</div></div>
+</div>
+<p class="sub" style="margin-top:8px">判讀：運動產業三組的估值邏輯完全不同。代工製造是景氣循環股——品牌（Nike、adidas 等）庫存去化時訂單先被砍、存貨與應收先爆，常態化方法是核心：高點 EPS 不資本化（鈺齊 2022 年底 TTM EPS 16.8 元、志強 2025 年底 7.6 元都不當常態），股利錨用跨景氣常態 EPS × 常態配發率。運動器材看通路庫存與家用需求退潮後的常態獲利，喬山與力山／岱宇已分化成兩個世界。健身房是訂閱制現金流，會員費先收、服務後給，邏輯接近超商；但門市全租，租賃負債與預收款使負債比系統性偏高，全貌錨要用調整淨值（扣租賃槓桿折價）而不是帳面 P/B。客戶集中度（單一品牌占比）逐家未取得核實數字，僅以定性標示，不寫未查證的百分比。</p>
+
+<h2>本業／業外：誰的 EPS 是乾淨的</h2>
+<div class="card">
+<p style="margin:0;font-size:14px;line-height:1.75">2026 前三季逐家拆（合併財報）：<b>本業最乾淨</b>是來億（業外占稅前 1%）、儒鴻（3%）、聚陽（−2%）、柏文（−5%），EPS 幾乎全是本業賺的。<b>轉投資主導</b>的是寶成：營業利益 46.3 億元、業外 102.9 億元占稅前 69%，主要為南山人壽等轉投資權益法收益，另有其他綜合損益 +660.2 億元直接進權益、把每股淨值推到 69.87 元——寶成的 EPS 與淨值本質上是壽險＋製鞋的混合體，不能用製鞋的尺資本化。<b>靠業外撐 EPS</b>的是力山與岱宇：本業分別虧 0.4 億、0.1 億，稅前靠業外 1.5 億、1.4 億轉正。<b>業外拖累</b>最重是百和（−3.8 億、占稅前 −39%）與喬山（−6.0 億、−23%），本業比帳面 EPS 強。逐家明細在「本業／業外」分頁。</p>
+</div>
+
+<h2>位置圖：距三錨中點 × 常態殖利率</h2>
+<div class="card"><div id="scatter"></div>
+<div class="legend"><span>● 代工製造</span><span>■ 運動器材</span><span>▲ 健身房</span><span>左上＝便宜又高殖利率；右下＝貴又低殖利率（岱宇股利為資本公積配發，殖利率不代表便宜）</span></div></div>
+
+<h2>股價區間推估（三把尺）</h2>
+<div class="sliders">
+<label for="yieldRange">要求殖利率</label>
+<input type="range" id="yieldRange" min="3.5" max="6.5" step="0.1" value="5" aria-label="要求殖利率">
+<div class="val" id="yieldVal">5.0%（代工 5.0%、器材 5.5%、健身房 4.5%）</div>
+<label for="fullRange">全貌錨倍數</label>
+<input type="range" id="fullRange" min="0.8" max="1.2" step="0.01" value="1" aria-label="全貌錨倍數">
+<div class="val" id="fullVal">1.00 倍（帶 0.90–1.10 倍；1.00＝報告原假設，逐家調整淨值再乘此倍數）</div>
+<div class="sub">拉動即時重算股利錨、全貌錨、綜合區間、距中點、綜合評分與排序；歷史錨不變。</div>
+</div>
+<div class="legend">
+<span><i class="sw" style="border-top:3px solid var(--blue)"></i>藍實線＝歷史本益比尺（歷）</span>
+<span><i class="sw" style="border-top:3px dashed var(--green)"></i>綠虛線＝常態股利尺（股）</span>
+<span><i class="sw" style="border-top:5px solid var(--purple)"></i>紫粗線＝全貌調整淨值尺（全）</span>
+<span>◆ 菱形＝2026-12-31 現價；框＝三錨中點 ±10%；標籤數字＝該尺估價</span>
+</div>
+<div class="card" id="ranges"></div>
+
+<h2>綜合評分排序（50 分 ≈ 合理）</h2>
+<div class="card" id="scores"></div>
+<p class="sub">公式：三錨位置 25＋估值位階（本益比對歷史，岱宇用 P/B）20＋常態殖利率 20＋獲利品質 15＋財務風險 20。分項與算法收在「明細展開」。</p>
+</section>
+
+<section class="panel" id="p-cards"><h2>逐家卡片</h2><div id="cardGrid"></div></section>
+
+<section class="panel" id="p-oem">
+<h2>代工專區：訂單、客戶集中與品牌庫存週期</h2>
+<div class="card"><div class="twrap"><table>
+<tr><th>2026 前三季</th><th>營收（億）</th><th>毛利率</th><th>營益率</th><th>EPS</th><th>11月累計營收年增</th><th>負債比／流動比</th></tr>
+<tr><td>寶成 9904</td><td>1,877</td><td>21.2%</td><td>2.5%</td><td>3.66</td><td>−0.1%</td><td>34%／1.57</td></tr>
+<tr><td>豐泰 9910</td><td>608</td><td>19.2%</td><td>5.8%</td><td>2.72</td><td>−2.3%</td><td>50%／1.46</td></tr>
+<tr><td>百和 9938</td><td>123</td><td>30.2%</td><td>10.9%</td><td>1.98</td><td>+3.4%</td><td>54%／1.10</td></tr>
+<tr><td>來億-KY 6890</td><td>266</td><td>15.4%</td><td>7.8%</td><td>6.68</td><td>−5.4%</td><td>28%／4.67</td></tr>
+<tr><td>鈺齊-KY 9802</td><td>144</td><td>14.2%</td><td>4.7%</td><td>2.46</td><td>+15.7%</td><td>42%／1.17</td></tr>
+<tr><td>志強-KY 6768</td><td>153</td><td>16.8%</td><td>5.3%</td><td>3.40</td><td>+2.0%</td><td>37%／2.32</td></tr>
+<tr><td>儒鴻 1476</td><td>303</td><td>31.1%</td><td>20.9%</td><td>18.70</td><td>+7.1%</td><td>17%／3.90</td></tr>
+<tr><td>聚陽 1477</td><td>265</td><td>25.1%</td><td>14.1%</td><td>11.62</td><td>+2.5%</td><td>42%／1.78</td></tr>
+</table></div></div>
+<details open><summary>代工判讀</summary><div>
+<p><b>週期位置。</b>2026 年代工組股價全面去評價（豐泰 −52%、來億 −54%、百和 −40%、志強 −44%、鈺齊 −36%，以 2025 年底至 2026 年底收盤計），但營收並未同步崩落：11 月累計營收僅來億（−5.4%）與豐泰（−2.3%）衰退，鈺齊 +15.7%、儒鴻 +7.1%。市場定價的是品牌訂單能見度與毛利率壓力，不是當期營收。這正是常態化方法適用的情境：用跨景氣 EPS 而非高點或低點 EPS 資本化。</p>
+<p><b>便宜的一群。</b>豐泰常態 EPS 取 5.0 元（2022–2025 年底 TTM 為 10.2／5.4／5.7／5.3 元，2026 年底 TTM 4.2 元），股利 4.1 元、配發率約八成，歷／股兩錨都在 80 元；風險是單一品牌客戶集中（占比未取得核實數字）與越南產能成本。來億財務最穩（負債比 28%、流動比 4.67、業外約為零），2026 股利 9 元含資本公積 2 元，常態只取 7.5 元推估，仍有 6.6% 常態殖利率。百和與志強 P/B 不到 0.8 倍、殖利率近 9%，百和毛利率 30.2% 為製鞋組最佳，但流動比 1.10 偏低；志強 EPS 波動最大，常態假設最敏感。</p>
+<p><b>品質的一群。</b>儒鴻與聚陽是運動紡織／成衣，營益率 20.9%／14.1% 遠高於製鞋代工，獲利平穩度也最好（聚陽年底 TTM EPS 逐年墊高）。代價是價位：儒鴻現價 388 元高於股利錨 280 元與全貌錨 291 元，僅歷史錨 399 元支撐；聚陽 P/B 5.3 倍全體最高。這兩家要用「品質溢價是否值得」判讀，不是用便宜判讀。</p>
+<p><b>寶成要拆開看。</b>製鞋本業營益率 2.5%、前三季營業利益 46.3 億元；業外 102.9 億元（南山人壽等轉投資）占稅前 69%，OCI +660.2 億元把淨值推到每股 69.87 元、P/B 壓到 0.35 倍。常態 EPS 因此下修至 3.4 元推估（低於 TTM 4.72 元）、全貌錨給淨值 0.55 倍折價推估。寶成的便宜是「南山價值折價」，兌現靠南山配息或上市，與製鞋訂單無關；股利 1.3 元、殖利率 5.4% 是目前唯一的現金回報。</p>
+<p><b>存貨／應收品質。</b>品牌砍單時存貨與應收先爆，但本次未取得逐家存貨、應收帳款明細（公開彙總表僅到流動資產總額），全貌錨因此以流動比與負債比做折價推估並標明，未逐項核實者不寫成查證值。流動比最低的百和（1.10）、鈺齊（1.17）折價較深，來億（4.67）、儒鴻（3.90）最輕。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-gym">
+<h2>器材與健身房：通路庫存 vs 訂閱制現金流</h2>
+<div class="card"><div class="twrap"><table>
+<tr><th>2026 前三季</th><th>營收（億）</th><th>毛利率</th><th>營益率</th><th>EPS</th><th>11月累計營收年增</th><th>負債比／流動比</th></tr>
+<tr><td>喬山 1736</td><td>400</td><td>56.0%</td><td>7.9%</td><td>5.95</td><td>+12.5%</td><td>71%／1.23</td></tr>
+<tr><td>力山 1515</td><td>37</td><td>13.3%</td><td>−1.0%</td><td>0.47</td><td>+1.0%</td><td>55%／1.09</td></tr>
+<tr><td>岱宇 1598</td><td>44</td><td>42.0%</td><td>−0.1%</td><td>0.81</td><td>+4.2%</td><td>54%／1.01</td></tr>
+<tr><td>柏文 8462（健身工廠）</td><td>53</td><td>34.3%</td><td>17.5%</td><td>8.84</td><td>+18.4%</td><td>79%／0.83</td></tr>
+<tr><td>世界健身-KY 2762</td><td>87</td><td>21.0%</td><td>10.2%</td><td>5.63</td><td>+7.4%</td><td>87%／0.26</td></tr>
+</table></div></div>
+<details open><summary>器材與健身房判讀</summary><div>
+<p><b>喬山是器材組唯一的現金流股。</b>毛利率 56%（自有品牌＋通路）、營收累計 +12.5%、近四季 EPS 11.6 元，本益比 9.6 倍為全體次低。但配發率僅約四成（股利 4.5 元），股利錨 87 元與全貌錨 87 元都在現價 111 元下方，歷史錨 136 元在上方——三錨分歧本身就是結論：市場在賭高 EPS 維持或配發率提升，兩者都未發生前，股利尺不支持現價。負債比 71% 含通路租賃（推估，未逐項核實）。</p>
+<p><b>力山與岱宇本業未轉正。</b>兩家前三季營業利益都為負，EPS 靠業外；岱宇近四季 EPS 為負、本益比無意義，股利 0.5 元是資本公積配發而非盈餘，歷史錨改用淨值 0.9 倍推估。岱宇 11 月營收年增 34.0%、累計 +4.2%，是通路庫存去化後的訂單回溫訊號，但毛利率 42% 卻營益率 −0.1%，費用結構未修好前不能用股利尺。力山 11 月營收年減 18.7%，現價高於三錨中點近一倍，全體最弱。</p>
+<p><b>健身房看會員、預收款與租賃負債。</b>兩家都是訂閱制：會員費先收（預收款列負債）、服務後給，現金流領先獲利，邏輯接近超商。柏文營益率 17.5%、營收累計 +18.4%、年底 TTM EPS 自 2023 年 0.8 元墊高至 11.5 元，成長與獲利品質較好；世界健身營收規模較大（87 億 vs 53 億）、季配息、配發紀律強（2026 年共 5.95 元，含資本公積部分，常態取 5.2 元推估），本益比 10.7 倍低於柏文 13.9 倍。</p>
+<p><b>槓桿是健身房的折扣項。</b>門市全租使租賃負債龐大，加上會員預收款，負債比柏文 79%、世界健身 87%，流動比 0.83／0.26。預收款不是還款壓力（是服務義務），但租賃負債是真金白銀的租金承諾；本次未取得逐家租賃負債與預收款明細，全貌錨以淨值倍數折價推估（柏文 3.2 倍、世界健身 2.6 倍，低於帳面 P/B 4.83／3.40 倍）並標明。會員數逐家未取得核實數字，不寫未查證的會員規模；判讀以營收成長與營益率替代。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-opnon">
+<h2>本業／業外拆解（2026 前三季，合併財報）</h2>
+<p class="sub">營業利益＝本業；業外淨額＝稅前淨利−營業利益。長條＝業外占稅前淨利比重。寶成業外主要為南山人壽等轉投資權益法收益，另有 OCI +660.2 億元進權益、不在此表；力山、岱宇本業虧損、稅前靠業外轉正，比重超過 100%。</p>
+<div class="olegend"><span><i class="sw" style="border-top:8px solid var(--green)"></i>業外加分（占比愈高、EPS 愈不乾淨）</span><span><i class="sw" style="border-top:8px solid var(--red)"></i>業外拖累</span><span>中線＝0%</span></div>
+<div class="card" id="opnonRows"></div>
+<details open><summary>怎麼讀這張表</summary><div>
+<p><b>寶成必須拆。</b>營業利益 46.3 億元是製鞋與通路本業，業外 102.9 億元主要為南山人壽等轉投資收益，占稅前 69%；同時其他綜合損益 +660.2 億元直接進權益，每股淨值衝到 69.87 元、P/B 僅 0.35 倍。南山收益與 OCI 都隨壽險評價波動，不能跟製鞋 EPS 用同一倍數資本化：常態 EPS 下修至 3.4 元推估、全貌錨給淨值 0.55 倍折價，股利錨只取實際配息 1.3 元。</p>
+<p><b>業外拖累不全是壞事。</b>百和業外 −3.8 億元（占稅前 −39%）、喬山 −6.0 億元（−23%），主要為匯損與財務成本（逐項未核實）；兩家本業營益率 10.9%／7.9% 都比帳面 EPS 顯示的強。判讀時把本業獲利與匯率／利息分開，常態 EPS 因此高於當期年化。</p>
+<p><b>靠業外轉正要打折。</b>力山本業虧 0.4 億元、業外 +1.5 億元；岱宇本業虧 0.1 億元、業外 +1.4 億元。兩家 EPS 為正不代表本業賺錢，股利錨因此壓低（力山常態股利 0.6 元、岱宇 0.4 元推估），歷史錨對岱宇改用淨值尺。</p>
+<p><b>租賃利息在業外。</b>健身房與喬山的業外拖累含 IFRS 16 租賃負債利息，租金被拆成折舊（營業費用）與利息（業外）兩段；看營益率時要記得這點，全貌錨的調整淨值就是把租賃槓桿折價算回去。</p>
+</div></details>
+</section>
+
+<section class="panel" id="p-detail">
+<h2>明細展開：方法、口徑與分項</h2>
+<details><summary>三把尺怎麼算（可稽核）</summary><div>
+<p><b>歷史錨（歷）</b>＝常態 EPS × 歷史本益比倍數。倍數取 2021 年中至 2026 年底、每半年一次共 12 個取樣點的證交所本益比中位，再剔除失真值並下修：豐泰取樣中位約 23 倍含低 EPS 年份的高本益比，錨取 16 倍推估；來億 2024 年才上市、取樣僅 6 點且含上市初期 52–69 倍，錨取 14 倍推估；世界健身取樣中位約 28 倍含低 EPS 期，錨取 15 倍推估；喬山取樣含 EPS 近零年份（本益比 56–331 倍），錨取 16 倍推估；柏文取樣含疫情期虧損年份，錨取 18 倍推估。岱宇近四季 EPS 為負、本益比無意義，改用每股淨值 × 0.9 倍推估。常態 EPS 取跨景氣水準：以各年底 TTM EPS（收盤價÷本益比反推）為序列，剔除高點（鈺齊 2022 年底 16.8 元、豐泰 2022 年底 10.2 元）與低點後取中位附近並保守下修，逐家假設見卡片。</p>
+<p><b>股利錨（股）</b>＝常態股利 ÷ 要求殖利率（代工 5.0%、器材 5.5%、健身房 4.5%）。常態股利＝跨景氣常態 EPS × 常態配發率，並與實際配息交叉核對：資本公積配發不視為常態（來億 2026 年 9 元含資本公積 2 元、常態取 7.5 元；世界健身 5.95 元含資本公積、常態取 5.2 元；岱宇 0.5 元全為資本公積、常態取 0.4 元推估）。FCF 交叉驗證：本次未取得逐家現金流量表明細，改以配發率與財務結構驗證——常態配發率多在 65–85%（豐泰約 80%、來億約 75%、志強約 80%、柏文約 70%、世界健身約 76%），且負債比低的來億（28%）、志強（37%）、儒鴻（17%）股利覆蓋較穩；喬山配發率僅約四成，股利錨因此保守；世界健身負債比 87%，股利雖高但槓桿折扣已反映在評分財務風險項。此驗證為推估、非查證的自由現金流，標明未取得明細。</p>
+<p><b>全貌錨（全）</b>＝調整後每股淨值推估：以 2026 Q3 每股淨值乘逐家係數，係數反映存貨／應收品質（以流動比替代，未取得明細）、租賃負債與預收款槓桿、轉投資折價。寶成 0.55 倍（南山 OCI 灌高淨值）、百和 0.85 倍、鈺齊 0.95 倍、志強 0.90 倍、來億 1.10 倍、豐泰 2.20 倍、儒鴻 2.60 倍、聚陽 3.40 倍（資產輕、品牌與客戶關係不在帳上，係數高是必然）、喬山 1.80 倍、力山 0.75 倍、岱宇 0.70 倍、柏文 3.20 倍、世界健身 2.60 倍（健身房係數低於帳面 P/B，反映租賃槓桿）。此尺輸入為推估、非查證值，區間判讀重於點估計。</p>
+<p>區間框＝三錨中點 ±10%。首頁兩支滑桿可自主調整要求殖利率與全貌錨倍數，拉動即時重算三錨、區間、距中點、評分與排序。三錨分歧大（最高／最低 &gt;1.6 倍）代表估值對假設敏感，卡片會標示（喬山、世界健身、柏文、岱宇屬之）。</p>
+</div></details>
+<details><summary>評分公式與分項</summary><div id="scoreDetail"></div></details>
+<details><summary>全體總表（2026-12-31）</summary><div class="twrap"><table id="allTable"></table></div></details>
+<details><summary>資料來源與口徑</summary><div>
+<p>股價、本益比、P/B、殖利率：2026-12-31 收盤，證交所 OpenAPI（STOCK_DAY_ALL、BWIBBU_ALL），13 家均為上市公司（含柏文、世界健身-KY、來億-KY）。歷史本益比／P/B／收盤價：證交所 BWIBBU_d 半年取樣（2021-06-30 至 2026-12-31 共 12 點，來億與世界健身自 2024 年中起共 6 點），年底 TTM EPS 以收盤價÷本益比反推。財報：2026 Q3 合併財報彙總（證交所 t187ap06_L_ci 綜合損益、t187ap07_L_ci 資產負債、t187ap17_L 營益分析），金額為前三季累計，單位千元換算億元。月營收：2026-11（證交所 t187ap05_L）。股利：證交所 t187ap45_L 股利分派情形，2026 年配發金額含半年配（聚陽、鈺齊）與季配（世界健身）的年內合計，資本公積配發部分已標明。</p>
+<p>未取得／未核實項目：逐家存貨、應收帳款、租賃負債、預收款、現金流量表明細（公開彙總表僅到流動資產／負債總額），全貌錨與 FCF 驗證因此以流動比、負債比、配發率推估並標明；客戶集中度占比、健身房會員數未取得核實數字，僅定性描述。推估值均標明方法，不以舊值冒充查證值。</p>
+</div></details>
+</section>
+
+<p class="foot">本報告為公開資料整理與估值推估，不是投資建議。運動產業受品牌訂單、庫存週期、匯率與消費景氣影響，股利與 EPS 可能大幅波動；推估區間不保證未來股價。資料基準：財報 2026 前三季、股價 2026-12-31、月營收 2026-11。</p>
+</div>
+
+<script>
+
+var D=[
+{n:"寶成",c:"9904",g:"代工",p:24.15,bv:69.87,pb:0.35,pe:5.12,eps9:3.66,div:1.3,normEps:3.4,histMult:7.3,histPB:false,normDiv:1.3,full:38.4,q:7,r:10,note:"P/B 0.35倍、本益比5.1倍全體最低，但前三季業外102.9億占稅前69%（南山人壽轉投資）、OCI +660億灌高淨值，EPS與淨值都不是製鞋本業。常態EPS下修至3.4元推估，全貌錨為淨值×0.55折價推估。"},
+{n:"豐泰",c:"9910",g:"代工",p:55.7,bv:24.93,pb:2.23,pe:13.36,eps9:2.72,div:4.1,normEps:5.0,histMult:16,histPB:false,normDiv:4.0,full:54.8,q:10,r:13,note:"股價自2025年底116.5元腰斬至55.7元，殖利率7.4%、本益比13.4倍遠低於五年取樣中位約23倍（該中位含低EPS年份，錨取16倍推估）。常態EPS 5元低於2022–2025年底TTM 5.3–10.2元，便宜的前提是品牌訂單不再下修。"},
+{n:"百和",c:"9938",g:"代工",p:30.35,bv:44.50,pb:0.68,pe:11.20,eps9:1.98,div:3.0,normEps:3.6,histMult:12.4,histPB:false,normDiv:2.7,full:37.8,q:10,r:12,note:"鞋材龍頭毛利率30.2%、營益率10.9%為製鞋組最佳，P/B 0.68倍、殖利率9.9%。業外-3.8億拖累稅前（匯損等，未逐項核實），本業比EPS乾淨；流動比1.10偏低是折扣項。"},
+{n:"來億-KY",c:"6890",g:"代工",p:114,bv:96.00,pb:1.19,pe:10.85,eps9:6.68,div:9.0,normEps:10,histMult:14,histPB:false,normDiv:7.5,full:105.6,q:11,r:14,note:"2024年上市後股價自380.5元（2024年底）跌至114元，本益比10.9倍、負債比28%、流動比4.67全體最穩。2026股利9元含資本公積2元，常態股利只取7.5元推估；歷史取樣僅2024年起，錨取14倍推估。"},
+{n:"鈺齊-KY",c:"9802",g:"代工",p:64.9,bv:66.86,pb:0.97,pe:15.27,eps9:2.46,div:5.1,normEps:5.5,histMult:15,histPB:false,normDiv:4.4,full:63.5,q:10,r:12,note:"戶外鞋代工，11月營收年增35%、累計+15.7%為代工組最強，但前三季EPS僅2.46元、營益率4.7%，成長還沒轉成獲利。P/B 0.97倍、殖利率7.9%，便宜與否看毛利率能否回升。"},
+{n:"志強-KY",c:"6768",g:"代工",p:59,bv:74.69,pb:0.79,pe:12.16,eps9:3.40,div:5.16,normEps:5.5,histMult:14,histPB:false,normDiv:4.4,full:67.2,q:10,r:13,note:"P/B 0.79倍、殖利率8.8%、負債比37%，三錨全在現價上方。EPS跨景氣波動大（年底TTM 2.1–8.2元），常態EPS取5.5元、不資本化2025年高點7.6元。"},
+{n:"儒鴻",c:"1476",g:"代工",p:388,bv:112.12,pb:3.46,pe:15.86,eps9:18.70,div:15,normEps:21,histMult:19,histPB:false,normDiv:14,full:291,q:15,r:15,note:"品質全體最佳：營益率20.9%、負債比17%、業外僅占稅前3%，11月營收年增20.7%。但現價高於股利錨與全貌錨約三成，買的是品質與成長、不是便宜；歷史錨399元是唯一支撐。"},
+{n:"聚陽",c:"1477",g:"代工",p:285.5,bv:53.89,pb:5.30,pe:18.84,eps9:11.62,div:15,normEps:15,histMult:18,histPB:false,normDiv:12.5,full:183,q:13,r:14,note:"成衣代工獲利平穩（年底TTM EPS 10.2–16.5元逐年墊高），半年配息、2026年共15元。但P/B 5.3倍全體最高、本益比18.8倍接近歷史中位，現價高於三錨中點14%，合理偏貴。"},
+{n:"喬山",c:"1736",g:"器材",p:111,bv:48.16,pb:2.30,pe:9.57,eps9:5.95,div:4.5,normEps:8.5,histMult:16,histPB:false,normDiv:4.8,full:86.7,q:12,r:10,note:"健身器材龍頭毛利率56%、營收累計+12.5%，近四季EPS 11.6元使本益比僅9.6倍；但配發率僅約四成，股利錨與全貌錨都在現價下方，負債比71%（含通路租賃推估）。便宜與否取決於高EPS能否維持。"},
+{n:"力山",c:"1515",g:"器材",p:23.4,bv:21.93,pb:1.07,pe:15.29,eps9:0.47,div:0.6,normEps:1.0,histMult:12,histPB:false,normDiv:0.6,full:16.4,q:5,r:9,note:"本業前三季虧0.4億，EPS 0.47元全靠業外1.5億；11月營收年減18.7%。現價高於三錨中點近一倍，是全體最貴又最弱，P/B 1.07倍的資產底是唯一支撐。"},
+{n:"岱宇",c:"1598",g:"器材",p:18.8,bv:25.44,pb:0.74,pe:null,eps9:0.81,div:0.5,normEps:0,histMult:0.9,histPB:true,normDiv:0.4,full:17.8,q:4,r:8,note:"本業前三季虧0.1億、近四季EPS為負，本益比無意義，歷史錨改用淨值×0.9倍推估；股利0.5元為資本公積配發、非盈餘。11月營收年增34%是轉機訊號，但還沒轉成獲利。"},
+{n:"柏文",c:"8462",g:"健身",p:160,bv:33.11,pb:4.83,pe:13.93,eps9:8.84,div:7.38,normEps:10.5,histMult:18,histPB:false,normDiv:7.4,full:106,q:13,r:11,note:"健身工廠營益率17.5%、營收累計+18.4%、EPS逐年墊高（年底TTM 0.8→11.5元），訂閱制現金先收。負債比79%、流動比0.83含租賃與預收款，全貌錨因此低；現價接近三錨中點，成長已反映。"},
+{n:"世界健身-KY",c:"2762",g:"健身",p:76.8,bv:22.57,pb:3.40,pe:10.73,eps9:5.63,div:5.95,normEps:6.8,histMult:15,histPB:false,normDiv:5.2,full:58.7,q:11,r:8,note:"季配息、2026年共5.95元（含資本公積，常態取5.2元推估），本益比10.7倍低於柏文。但負債比87%、流動比0.26全體最高槓桿，租賃與預收款結構使全貌錨僅58.7元，便宜要打槓桿折扣。"}
+];
+var YIELD=5,FULLM=1;
+function anchors(d){var adj=d.g==="健身"?-0.5:d.g==="器材"?0.5:0;var y=(YIELD+adj)/100;
+ return{hist:d.histMult==null?null:(d.histPB?d.bv*d.histMult:d.normEps*d.histMult),
+ div:d.normDiv>0?d.normDiv/y:null,full:d.full*FULLM};}
+function median(a){a=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});
+ return a.length%2?a[Math.floor(a.length/2)]:(a[a.length/2-1]+a[a.length/2])/2;}
+var sorted=[];
+function compute(){D.forEach(function(d){var a=anchors(d);d.a=a;d.mid=median([a.hist,a.div,a.full]);
+ var pos=Math.max(0,Math.min(25,12.5+(d.mid/d.p-1)*35));
+ var ratio=d.histMult==null?1.1:(d.histPB?d.pb/d.histMult:(d.pe==null?1.1:d.pe/d.histMult));
+ var vs=Math.max(0,Math.min(20,(1.2-ratio)/0.6*20));
+ var ny=d.normDiv>0?d.normDiv/d.p*100:0;d.ny=ny;
+ var ys=Math.max(0,Math.min(20,ny/6*20));
+ d.parts=[pos,vs,ys,d.q,d.r];d.score=Math.round(pos+vs+ys+d.q+d.r);
+ d.tag=d.score>=70?["相對便宜","g"]:d.score>=45?["合理","w"]:["偏貴／弱","b"];
+ if(d.c==="2911")d.tag=["假便宜／價值陷阱","b"];
+ if(d.c==="2905")d.tag=["口徑斷裂","w"];
+ if(d.c==="8044")d.tag=["未轉現金流","b"];});sorted=D.slice().sort(function(a,b){return b.score-a.score});}
+compute();
+function fmt(x){return x==null?"—":x.toFixed(x<20?1:0);}
+/* scatter */
+function renderScatter(){var W=760,H=380,L=56,R=16,T=18,B=44,x0=.55,x1=2.05,y0=-0.5,y1=10;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return T+(y1-v)/(y1-y0)*(H-T-B)}
+var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="距三錨中點與常態殖利率位置圖">';
+[0,2,4,6,8,10].forEach(function(v){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="var(--mut)">'+v+'%</text>';});
+[.6,.8,1,1.2,1.4,1.6,1.8,2].forEach(function(v){s+='<text x="'+X(v)+'" y="'+(H-22)+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+v.toFixed(1)+'</text>';});
+s+='<line x1="'+X(1)+'" x2="'+X(1)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--amber)" stroke-dasharray="4 4"/>';
+s+='<text x="'+(W-R)+'" y="'+(H-4)+'" text-anchor="end" font-size="12" fill="var(--mut)">現價 ÷ 三錨中點（倍）→</text>';
+s+='<text x="'+L+'" y="'+(T-4)+'" font-size="12" fill="var(--mut)">常態殖利率</text>';
+D.forEach(function(d){var x=X(Math.max(x0,Math.min(x1,d.p/d.mid))),y=Y(Math.max(y0,Math.min(y1,d.ny))),
+ col=d.g==="代工"?"var(--blue)":d.g==="器材"?"var(--green)":"var(--purple)";
+ if(d.g==="代工")s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+col+'" opacity=".85"/>';
+ else if(d.g==="器材")s+='<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="'+col+'" opacity=".85"/>';
+ else s+='<path d="M'+x+' '+(y-8)+' L'+(x+7)+' '+(y+6)+' L'+(x-7)+' '+(y+6)+' Z" fill="'+col+'" opacity=".85"/>';
+ var off={"豐泰":[-42,-6],"來億-KY":[10,16],"世界健身-KY":[10,-10],"百和":[-40,-8],"志強-KY":[10,-12],"鈺齊-KY":[-52,16],"寶成":[-40,14],"柏文":[10,4],"喬山":[10,4],"儒鴻":[10,4],"聚陽":[-40,-8],"岱宇":[10,4],"力山":[-42,4]}[d.n]||[10,4];
+ s+='<text x="'+(x+off[0])+'" y="'+(y+off[1])+'" font-size="13" font-weight="700" fill="var(--ink)">'+d.n+'</text>';});
+document.getElementById("scatter").innerHTML=s+"</svg>";}
+/* ranges */
+function renderRanges(){document.getElementById("ranges").innerHTML=sorted.map(function(d){
+ var vals=[d.a.hist,d.a.div,d.a.full,d.p].filter(function(x){return x!=null});
+ var lo=Math.min.apply(null,vals)*.85,hi=Math.max.apply(null,vals)*1.12;
+ function pc(v){return ((v-lo)/(hi-lo)*100);}
+ function anch(v,col,label,style,dy){return v==null?"":'<div class="anchor" style="left:'+pc(v).toFixed(1)+'%;background:'+col+';'+style+'"><span style="color:'+col+';top:'+(21+(dy||0))+'px">'+label+fmt(v)+'</span></div>';}
+ var present=[d.a.hist,d.a.div,d.a.full].filter(function(x){return x!=null});
+ var spread=present.length>1?Math.max.apply(null,present)/Math.min.apply(null,present):0;
+ var dyDiv=(d.a.div!=null&&d.a.hist!=null&&Math.abs(pc(d.a.div)-pc(d.a.hist))<10)?14:0;
+ var dyFull=(d.a.hist!=null&&Math.abs(pc(d.a.full)-pc(d.a.hist))<10)?14:0;
+ return '<div class="rrow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · 現價 '+d.p+'</div></div><div>'+
+ '<div class="rhead"><span class="rprice">'+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元</span><span class="tag '+d.tag[1]+'">'+d.tag[0]+'</span>'+
+ '<span class="tag">'+d.g+'</span>'+(spread>1.6?'<span class="tag w">三錨分歧大 '+spread.toFixed(1)+' 倍</span>':"")+
+ (present.length<3?'<span class="tag w">錨缺席 '+(3-present.length)+' 把</span>':"")+'</div>'+
+ '<div class="rnote">距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'% · '+d.note+'</div>'+
+ '<div class="track"><div class="band" style="left:'+pc(d.mid*.9).toFixed(1)+'%;width:'+(pc(d.mid*1.1)-pc(d.mid*.9)).toFixed(1)+'%"></div>'+
+ anch(d.a.hist,"var(--blue)","歷","",0)+
+ anch(d.a.div,"var(--green)","股","background:repeating-linear-gradient(var(--green) 0 4px,transparent 4px 7px)",dyDiv)+
+ anch(d.a.full,"var(--purple)","全","width:5px",dyFull)+
+ '<div class="cur" style="left:'+pc(d.p).toFixed(1)+'%"></div></div></div></div>';}).join("");}
+/* scores */
+function renderScores(){document.getElementById("scores").innerHTML=sorted.map(function(d){
+ return '<div class="score"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+d.g+'</div></div>'+
+ '<div class="snum">'+d.score+'</div><div class="sbar"><div class="sfill" style="width:'+d.score+'%"></div><div class="smid"></div></div>'+
+ '<div class="snote">'+d.note+'</div></div>';}).join("");
+document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨位置/25</th><th>估值位階/20</th><th>常態殖利率/20</th><th>獲利品質/15</th><th>財務風險/20</th><th>總分</th></tr>'+
+sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
+"<p>三錨位置依現價距三錨中點距離計分；估值位階以目前本益比（岱宇用 P/B）對歷史錨倍數的比值換算，比值 0.6 以下滿分、1.2 以上零分；常態殖利率以常態股利÷現價、6% 滿分；獲利品質看營益率、業外占比與獲利平穩度；財務風險看負債比、流動比與租賃／預收款結構。50 分≈合理。</p>";}
+/* 本業/業外 2026前三季（億元，合併財報彙總） */
+var O={
+"9904":{op:46.3,non:102.9,pre:149.2,items:"業外主要為權益法認列南山人壽等轉投資收益（逐項未核實）；另OCI +660.2億進權益、不進EPS",v:"轉投資主導"},
+"9910":{op:35.2,non:3.6,pre:38.9,items:"利息與匯兌等淨額小額",v:"本業為主"},
+"9938":{op:13.3,non:-3.8,pre:9.6,items:"業外拖累39%，匯損與財務成本為主（逐項未核實）",v:"業外拖累"},
+"6890":{op:20.7,non:0.2,pre:20.9,items:"業外約為零，EPS全為本業",v:"本業最乾淨"},
+"9802":{op:6.8,non:-0.4,pre:6.4,items:"財務成本小額",v:"本業乾淨"},
+"6768":{op:8.1,non:1.3,pre:9.4,items:"其他收益與匯兌淨額",v:"本業為主"},
+"1476":{op:63.2,non:2.1,pre:65.3,items:"利息收入等小額",v:"本業乾淨"},
+"1477":{op:37.5,non:-0.7,pre:36.8,items:"財務成本小額",v:"本業乾淨"},
+"1736":{op:31.7,non:-6.0,pre:25.7,items:"業外拖累23%，財務成本（含租賃利息推估）為主",v:"利息拖累"},
+"1515":{op:-0.4,non:1.5,pre:1.1,items:"本業虧損，稅前靠業外收益（逐項未核實）",v:"靠業外"},
+"1598":{op:-0.1,non:1.4,pre:1.3,items:"本業約損益兩平，稅前靠業外收益（逐項未核實）",v:"靠業外"},
+"8462":{op:9.2,non:-0.4,pre:8.8,items:"租賃利息等財務成本小額",v:"本業乾淨"},
+"2762":{op:8.9,non:-1.1,pre:7.8,items:"租賃利息等財務成本",v:"利息拖累"}};
+/* cards */
+var groups=["代工","器材","健身"];
+var gname={"代工":"代工製造（製鞋＋運動紡織）","器材":"運動器材","健身":"健身房"};
+function renderCards(){document.getElementById("cardGrid").innerHTML=groups.map(function(g){
+ return "<h2>"+gname[g]+"</h2><div class='grid'>"+D.filter(function(d){return d.g===g}).map(function(d){
+ var o=O[d.c];
+ return '<div class="card stock"><h3>'+d.n+' <span class="rmeta">'+d.c+'</span> <span class="tag '+d.tag[1]+'">'+d.score+' 分 · '+d.tag[0]+'</span></h3>'+
+ '<div class="nums"><div><b>'+d.p+'</b><span>收盤 12/31</span></div><div><b>'+(d.pe==null?"—":d.pe.toFixed(1))+'</b><span>本益比（P/B '+d.pb.toFixed(2)+'）</span></div><div><b>'+d.bv.toFixed(1)+'</b><span>每股淨值 Q3</span></div>'+
+ '<div><b>'+d.eps9.toFixed(2)+'</b><span>2026前三季 EPS</span></div><div><b>'+d.div+'</b><span>2026 配發股利</span></div><div><b>'+d.ny.toFixed(1)+'%</b><span>常態殖利率（推估）</span></div></div>'+
+ '<p>三錨：歷 '+(d.a.hist?fmt(d.a.hist):"缺席")+' · 股 '+(d.a.div?fmt(d.a.div):"缺席")+' · 全 '+fmt(d.a.full)+' 元；區間 '+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元，距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'%。</p>'+
+ '<p>本業／業外（2026前三季）：'+(o.op==null?o.items:"營業利益 "+o.op.toFixed(1)+" 億、業外 "+(o.non>=0?"+":"")+o.non.toFixed(1)+" 億（"+o.v+"）。"+o.items+"。")+'</p><p>'+d.note+'</p></div>';}).join("")+"</div>";}).join("");}
+function renderTable(){document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>本益比</th><th>P/B</th><th>淨值</th><th>前三季EPS</th><th>2026股利</th><th>殖利率</th><th>評分</th></tr>"+
+D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+gname[d.g]+"</td><td>"+d.p+"</td><td>"+(d.pe==null?"—":d.pe.toFixed(1))+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.eps9.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+d.score+"</td></tr>"}).join("");}
+function renderOpnon(){document.getElementById("opnonRows").innerHTML=D.slice().sort(function(a,b){
+ function sh(d){var o=O[d.c];return (o.pre!=null&&o.pre>0)?o.non/o.pre*100:-999;}
+ return sh(b)-sh(a);}).map(function(d){
+ var o=O[d.c],share=(o.pre!=null&&o.pre>0)?o.non/o.pre*100:null,bar="";
+ if(share!=null){var w=Math.min(Math.abs(share),55)/90*100;
+  bar='<div class="obar"><div class="zero"></div><div class="fill" style="background:'+(share>=0?"var(--green)":"var(--red)")+';'+(share>=0?"left:44.4%":"right:55.6%")+';width:'+w+'%"></div></div>';}
+ return '<div class="orow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+gname[d.g]+'</div></div><div>'+
+ '<div class="rhead"><span class="rprice">'+(o.op==null?"口徑斷裂，不拆解":"本業 "+o.op.toFixed(1)+" 億 · 業外 "+(o.non>=0?"+":"")+o.non.toFixed(1)+" 億")+'</span>'+
+ '<span class="tag '+(share==null||share>=30?"b":share>=12?"w":"g")+'">'+(share==null?o.v:"業外占稅前 "+share.toFixed(0)+"% · "+o.v)+'</span></div>'+bar+
+ '<div class="rnote">'+(o.pre==null?"":"稅前淨利 "+o.pre.toFixed(1)+" 億。")+o.items+'。</div></div></div>';}).join("");}
+function renderAll(){compute();renderScatter();renderRanges();renderScores();renderCards();renderTable();}
+renderAll();renderOpnon();
+document.getElementById("yieldRange").addEventListener("input",function(){YIELD=parseFloat(this.value);
+ document.getElementById("yieldVal").textContent=YIELD.toFixed(1)+"%（代工 "+YIELD.toFixed(1)+"%、器材 "+(YIELD+0.5).toFixed(1)+"%、健身房 "+(YIELD-0.5).toFixed(1)+"%）";renderAll();});
+document.getElementById("fullRange").addEventListener("input",function(){FULLM=parseFloat(this.value);
+ document.getElementById("fullVal").textContent=FULLM.toFixed(2)+" 倍（帶 "+(FULLM-0.1).toFixed(2)+"–"+(FULLM+0.1).toFixed(2)+" 倍；1.00＝報告原假設，逐家調整淨值再乘此倍數）";renderAll();});
+/* tabs + theme */
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+ document.querySelectorAll(".panel").forEach(function(x){x.classList.toggle("on",x.id==="p-"+b.dataset.p)});});
+document.getElementById("themeBtn").addEventListener("click",function(){var d=document.body.classList.toggle("dark");this.textContent=d?"淺色":"深色";});
+
+</script>
+</body>
+</html>
