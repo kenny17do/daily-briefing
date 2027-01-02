@@ -85,7 +85,7 @@ a{color:var(--blue)}
 .foot{color:var(--mut);font-size:12.5px;line-height:1.7;margin-top:26px}
 .panel{display:none}.panel.on{display:block}
 svg{width:100%;height:auto;display:block}
-@media(max-width:700px){table{font-size:11.5px;table-layout:fixed;width:100%}th,td{padding:7px 3px;white-space:normal}.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}.twrap{overflow-x:auto}}
+@media(max-width:700px){#levTable th:nth-child(3),#levTable td:nth-child(3),#levTable th:nth-child(4),#levTable td:nth-child(4),#levTable th:nth-child(5),#levTable td:nth-child(5),#levTable th:nth-child(8),#levTable td:nth-child(8),#levTable th:nth-child(9),#levTable td:nth-child(9){display:none}#allTable th:nth-child(2),#allTable td:nth-child(2),#allTable th:nth-child(6),#allTable td:nth-child(6),#allTable th:nth-child(9),#allTable td:nth-child(9){display:none}table{font-size:11.5px;table-layout:fixed;width:100%}th,td{padding:7px 3px;white-space:normal}.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}.twrap{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -93,7 +93,7 @@ svg{width:100%;height:auto;display:block}
 <div class="wrap">
 <div class="top"><div>
 <h1>台灣運動產業比較報告</h1>
-<div class="sub">製鞋代工 6 家＋運動紡織 2 家＋運動器材 3 家＋健身房 2 家，共 13 家，分三組判讀 · 財報基準 2026 前三季 · 股價 2026-12-31 收盤 · 月營收至 2026-11 · 推估標明方法</div>
+<div class="sub">製鞋代工 6 家＋運動紡織 2 家＋運動器材 3 家＋健身房 2 家，共 13 家，分三組判讀 · 財報基準 2026 前三季 · 股價 2026-12-31 收盤 · 月營收至 2026-11 · 推估標明方法 · 已加入槓桿風險與淨現金流扣分（淨負債／EBITDA、利息保障、扣資本支出與租賃本金後 FCF）</div>
 </div><button class="toggle" id="themeBtn" type="button">深色</button></div>
 
 <div class="tabs" id="tabs">
@@ -102,15 +102,16 @@ svg{width:100%;height:auto;display:block}
 <button data-p="oem" type="button">代工專區</button>
 <button data-p="gym" type="button">器材與健身房</button>
 <button data-p="opnon" type="button">本業／業外</button>
+<button data-p="lev" type="button">槓桿與淨現金流</button>
 <button data-p="detail" type="button">明細展開</button>
 </div>
 
 <section class="panel on" id="p-home">
 <h2>結論先行：代工被殺到便宜，品質股不便宜</h2>
 <div class="verdict">
-<div class="vbox g"><b>代工製造（製鞋＋紡織）</b><p><b>豐泰、來億、百和、志強</b>相對便宜：豐泰股價一年腰斬至 55.7 元、殖利率 7.4%；來億自 2024 年底 380.5 元跌至 114 元、本益比 10.9 倍且負債比僅 28%；百和、志強 P/B 0.68／0.79 倍、殖利率 9.9%／8.8%。<b>儒鴻、聚陽</b>品質最好（營益率 20.9%／14.1%）但現價高於三錨中點 33%／14%，是好公司、不是便宜價。<b>寶成</b> P/B 0.35 倍看似最便宜，實為南山人壽轉投資灌高淨值，製鞋本業營益率僅 2.5%。</p></div>
-<div class="vbox w"><b>運動器材</b><p><b>喬山</b>分化最明顯：近四季 EPS 11.6 元、本益比 9.6 倍看似便宜，但配發率僅約四成，股利錨與全貌錨都在現價下方，便宜與否取決於高 EPS 能否維持、股利會否跟上。<b>力山、岱宇</b>本業前三季都虧損，EPS 靠業外撐，力山現價高於三錨中點近一倍、全體最弱；岱宇 11 月營收年增 34% 是轉機訊號，但還沒轉成獲利。</p></div>
-<div class="vbox b"><b>健身房（訂閱制）</b><p><b>世界健身</b>本益比 10.7 倍、季配息，常態殖利率推估 6.8%，比柏文便宜；代價是負債比 87%、流動比 0.26，租賃與會員預收款把槓桿推到全體最高。<b>柏文</b>營益率 17.5%、營收累計 +18.4%、EPS 逐年墊高，品質較好，但現價已接近三錨中點，成長反映在價位裡。兩家的全貌錨都低，是租賃負債與預收款結構的必然，不宜單看 P/B。</p></div>
+<div class="vbox g"><b>便宜且槓桿可控</b><p><b>豐泰、來億-KY</b>各 80 分、槓桿不扣分：豐泰淨負債／EBITDA 僅 0.47 倍、利息保障 23 倍、扣租賃後 FCF +25.7 億；來億淨現金 2.5 億、保障 22 倍、FCF +11.9 億。<b>志強-KY</b> 74 分，淨負債／EBITDA 0.10 倍，但資本支出大於營業現金流、FCF −4.2 億扣 3 分。<b>儒鴻、聚陽</b>淨現金或近乎無淨負債、FCF +76.8／+34.3 億，財務最強，但現價高於三錨中點 33%／14%，是好公司、不是便宜價。</p></div>
+<div class="vbox w"><b>便宜但槓桿風險高</b><p><b>百和</b> P/B 0.68 倍、殖利率 9.9% 看似便宜，但淨負債 102.4 億、淨負債／EBITDA 3.16 倍、利息保障僅 3.1 倍，扣 12 分降至 65 分——便宜要先扣槓桿。<b>世界健身</b>扣 9 分降至 70 分（見右）。<b>鈺齊-KY</b>淨負債／EBITDA 1.16 倍不高，但擴產資本支出 14.5 億遠超營業現金流 4.4 億、FCF −10.6 億，扣 7 分至 63 分。<b>喬山</b>淨負債／EBITDA 2.38 倍扣 5 分至 56 分，惟利息保障 12.8 倍、扣租賃後 FCF +20.5 億，屬可控的通路槓桿。</p></div>
+<div class="vbox b"><b>槓桿警示：寶成與健身房</b><p><b>寶成</b>扣 19 分、由 67 降至 48 分：淨負債 784.9 億、淨負債／EBITDA 3.96 倍、利息保障 2.8 倍，近四季營業現金流 −15.4 億、資本支出 79.7 億、扣租賃後 FCF −123.7 億。P/B 0.35 倍的「便宜」同時背著全體最大淨負債與負 FCF，南山價值未兌現前現金流先承壓。<b>世界健身</b>租賃負債 99.1 億、淨負債／EBITDA 2.86 倍、保障 4.8 倍，扣租賃本金後 FCF 仍 +13.1 億，屬訂閱制可控槓桿但不便宜到可忽略；<b>柏文</b> 2.61 倍、保障 9.0 倍、FCF +13.5 億，扣 5 分至 62 分，槓桿品質優於世界健身。</p></div>
 </div>
 
 <h2>產業位置：品牌庫存週期壓代工，訂閱制抗循環</h2>
@@ -118,7 +119,7 @@ svg{width:100%;height:auto;display:block}
 <div class="kpi"><div class="n">−52%</div><div class="l">豐泰 2026 年股價跌幅（2025 年底 116.5 元 → 55.7 元）；來億同期間 250.5 → 114 元（−54%），代工組全面去評價</div></div>
 <div class="kpi"><div class="n">+15.7%</div><div class="l">鈺齊 2026 年 1–11 月營收年增，代工組最強；但前三季營益率僅 4.7%，訂單回來、毛利未回</div></div>
 <div class="kpi"><div class="n">20.9%</div><div class="l">儒鴻 2026 前三季營業利益率，全體最佳；負債比 17% 全體最低，品質與財務同時最強</div></div>
-<div class="kpi"><div class="n">87%</div><div class="l">世界健身負債比（柏文 79%），健身房租賃負債＋會員預收款的結構性槓桿，全貌錨必須扣</div></div>
+<div class="kpi"><div class="n">−123.7億</div><div class="l">寶成近四季扣租賃本金後 FCF（營業現金流 −15.4 億、資本支出 79.7 億），淨負債 784.9 億／EBITDA 3.96 倍，槓桿扣 19 分</div></div>
 </div>
 <p class="sub" style="margin-top:8px">判讀：運動產業三組的估值邏輯完全不同。代工製造是景氣循環股——品牌（Nike、adidas 等）庫存去化時訂單先被砍、存貨與應收先爆，常態化方法是核心：高點 EPS 不資本化（鈺齊 2022 年底 TTM EPS 16.8 元、志強 2025 年底 7.6 元都不當常態），股利錨用跨景氣常態 EPS × 常態配發率。運動器材看通路庫存與家用需求退潮後的常態獲利，喬山與力山／岱宇已分化成兩個世界。健身房是訂閱制現金流，會員費先收、服務後給，邏輯接近超商；但門市全租，租賃負債與預收款使負債比系統性偏高，全貌錨要用調整淨值（扣租賃槓桿折價）而不是帳面 P/B。客戶集中度（單一品牌占比）逐家未取得核實數字，僅以定性標示，不寫未查證的百分比。</p>
 
@@ -139,7 +140,7 @@ svg{width:100%;height:auto;display:block}
 <label for="fullRange">全貌錨倍數</label>
 <input type="range" id="fullRange" min="0.8" max="1.2" step="0.01" value="1" aria-label="全貌錨倍數">
 <div class="val" id="fullVal">1.00 倍（帶 0.90–1.10 倍；1.00＝報告原假設，逐家調整淨值再乘此倍數）</div>
-<div class="sub">拉動即時重算股利錨、全貌錨、綜合區間、距中點、綜合評分與排序；歷史錨不變。</div>
+<div class="sub">拉動即時重算股利錨、全貌錨、綜合區間、距中點、綜合評分與排序；歷史錨與槓桿扣分固定不變。</div>
 </div>
 <div class="legend">
 <span><i class="sw" style="border-top:3px solid var(--blue)"></i>藍實線＝歷史本益比尺（歷）</span>
@@ -151,7 +152,7 @@ svg{width:100%;height:auto;display:block}
 
 <h2>綜合評分排序（50 分 ≈ 合理）</h2>
 <div class="card" id="scores"></div>
-<p class="sub">公式：三錨位置 25＋估值位階（本益比對歷史，岱宇用 P/B）20＋常態殖利率 20＋獲利品質 15＋財務風險 20。分項與算法收在「明細展開」。</p>
+<p class="sub">公式：三錨位置 25＋估值位階（本益比對歷史，岱宇用 P/B）20＋常態殖利率 20＋獲利品質 15＋財務風險 20，<b>再扣槓桿風險分（上限 20）</b>：依淨負債／EBITDA（含租賃）、利息保障、扣資本支出與租賃本金後 FCF 計扣，滑桿拉動時扣分固定。分項與算法收在「明細展開」，逐家數據在「槓桿與淨現金流」分頁。</p>
 </section>
 
 <section class="panel" id="p-cards"><h2>逐家卡片</h2><div id="cardGrid"></div></section>
@@ -174,7 +175,7 @@ svg{width:100%;height:auto;display:block}
 <p><b>便宜的一群。</b>豐泰常態 EPS 取 5.0 元（2022–2025 年底 TTM 為 10.2／5.4／5.7／5.3 元，2026 年底 TTM 4.2 元），股利 4.1 元、配發率約八成，歷／股兩錨都在 80 元；風險是單一品牌客戶集中（占比未取得核實數字）與越南產能成本。來億財務最穩（負債比 28%、流動比 4.67、業外約為零），2026 股利 9 元含資本公積 2 元，常態只取 7.5 元推估，仍有 6.6% 常態殖利率。百和與志強 P/B 不到 0.8 倍、殖利率近 9%，百和毛利率 30.2% 為製鞋組最佳，但流動比 1.10 偏低；志強 EPS 波動最大，常態假設最敏感。</p>
 <p><b>品質的一群。</b>儒鴻與聚陽是運動紡織／成衣，營益率 20.9%／14.1% 遠高於製鞋代工，獲利平穩度也最好（聚陽年底 TTM EPS 逐年墊高）。代價是價位：儒鴻現價 388 元高於股利錨 280 元與全貌錨 291 元，僅歷史錨 399 元支撐；聚陽 P/B 5.3 倍全體最高。這兩家要用「品質溢價是否值得」判讀，不是用便宜判讀。</p>
 <p><b>寶成要拆開看。</b>製鞋本業營益率 2.5%、前三季營業利益 46.3 億元；業外 102.9 億元（南山人壽等轉投資）占稅前 69%，OCI +660.2 億元把淨值推到每股 69.87 元、P/B 壓到 0.35 倍。常態 EPS 因此下修至 3.4 元推估（低於 TTM 4.72 元）、全貌錨給淨值 0.55 倍折價推估。寶成的便宜是「南山價值折價」，兌現靠南山配息或上市，與製鞋訂單無關；股利 1.3 元、殖利率 5.4% 是目前唯一的現金回報。</p>
-<p><b>存貨／應收品質。</b>品牌砍單時存貨與應收先爆，但本次未取得逐家存貨、應收帳款明細（公開彙總表僅到流動資產總額），全貌錨因此以流動比與負債比做折價推估並標明，未逐項核實者不寫成查證值。流動比最低的百和（1.10）、鈺齊（1.17）折價較深，來億（4.67）、儒鴻（3.90）最輕。</p>
+<p><b>存貨／應收品質。</b>品牌砍單時存貨與應收先爆，全貌錨以流動比與負債比做折價推估並標明；借款、租賃與現金流明細已查證並用於槓桿扣分（見「槓桿與淨現金流」分頁），其中百和淨負債／EBITDA 3.16 倍、寶成 3.96 倍是代工組槓桿最高的兩家。流動比最低的百和（1.10）、鈺齊（1.17）折價較深，來億（4.67）、儒鴻（3.90）最輕。</p>
 </div></details>
 </section>
 
@@ -189,10 +190,10 @@ svg{width:100%;height:auto;display:block}
 <tr><td>世界健身-KY 2762</td><td>87</td><td>21.0%</td><td>10.2%</td><td>5.63</td><td>+7.4%</td><td>87%／0.26</td></tr>
 </table></div></div>
 <details open><summary>器材與健身房判讀</summary><div>
-<p><b>喬山是器材組唯一的現金流股。</b>毛利率 56%（自有品牌＋通路）、營收累計 +12.5%、近四季 EPS 11.6 元，本益比 9.6 倍為全體次低。但配發率僅約四成（股利 4.5 元），股利錨 87 元與全貌錨 87 元都在現價 111 元下方，歷史錨 136 元在上方——三錨分歧本身就是結論：市場在賭高 EPS 維持或配發率提升，兩者都未發生前，股利尺不支持現價。負債比 71% 含通路租賃（推估，未逐項核實）。</p>
+<p><b>喬山是器材組唯一的現金流股。</b>毛利率 56%（自有品牌＋通路）、營收累計 +12.5%、近四季 EPS 11.6 元，本益比 9.6 倍為全體次低。但配發率僅約四成（股利 4.5 元），股利錨 87 元與全貌錨 87 元都在現價 111 元下方，歷史錨 136 元在上方——三錨分歧本身就是結論：市場在賭高 EPS 維持或配發率提升，兩者都未發生前，股利尺不支持現價。負債比 71%，淨負債 160.0 億含通路租賃 30.2 億（2026Q3 財報查證），淨負債／EBITDA 2.38 倍、扣租賃後 FCF +20.5 億，槓桿扣 5 分。</p>
 <p><b>力山與岱宇本業未轉正。</b>兩家前三季營業利益都為負，EPS 靠業外；岱宇近四季 EPS 為負、本益比無意義，股利 0.5 元是資本公積配發而非盈餘，歷史錨改用淨值 0.9 倍推估。岱宇 11 月營收年增 34.0%、累計 +4.2%，是通路庫存去化後的訂單回溫訊號，但毛利率 42% 卻營益率 −0.1%，費用結構未修好前不能用股利尺。力山 11 月營收年減 18.7%，現價高於三錨中點近一倍，全體最弱。</p>
 <p><b>健身房看會員、預收款與租賃負債。</b>兩家都是訂閱制：會員費先收（預收款列負債）、服務後給，現金流領先獲利，邏輯接近超商。柏文營益率 17.5%、營收累計 +18.4%、年底 TTM EPS 自 2023 年 0.8 元墊高至 11.5 元，成長與獲利品質較好；世界健身營收規模較大（87 億 vs 53 億）、季配息、配發紀律強（2026 年共 5.95 元，含資本公積部分，常態取 5.2 元推估），本益比 10.7 倍低於柏文 13.9 倍。</p>
-<p><b>槓桿是健身房的折扣項。</b>門市全租使租賃負債龐大，加上會員預收款，負債比柏文 79%、世界健身 87%，流動比 0.83／0.26。預收款不是還款壓力（是服務義務），但租賃負債是真金白銀的租金承諾；本次未取得逐家租賃負債與預收款明細，全貌錨以淨值倍數折價推估（柏文 3.2 倍、世界健身 2.6 倍，低於帳面 P/B 4.83／3.40 倍）並標明。會員數逐家未取得核實數字，不寫未查證的會員規模；判讀以營收成長與營益率替代。</p>
+<p><b>槓桿是健身房的折扣項。</b>門市全租使租賃負債龐大，加上會員預收款，負債比柏文 79%、世界健身 87%，流動比 0.83／0.26。預收款不是還款壓力（是服務義務），但租賃負債是真金白銀的租金承諾：2026Q3 租賃負債柏文 70.3 億、世界健身 99.1 億，合約負債（會員預收）柏文 13.0 億、世界健身 31.3 億（流動＋非流動），淨負債／EBITDA 2.61／2.86 倍、扣租賃本金後 FCF +13.5／+13.1 億，槓桿扣 5／9 分；全貌錨以淨值倍數折價推估（柏文 3.2 倍、世界健身 2.6 倍，低於帳面 P/B 4.83／3.40 倍）並標明。會員數逐家未取得核實數字，不寫未查證的會員規模；判讀以營收成長與營益率替代。</p>
 </div></details>
 </section>
 
@@ -209,19 +210,36 @@ svg{width:100%;height:auto;display:block}
 </div></details>
 </section>
 
+<section class="panel" id="p-lev">
+<h2>槓桿風險與淨現金流（逐家，2026Q3＋近四季 TTM）</h2>
+<p class="sub">淨負債＝短期借款＋應付短期票券＋一年內到期長期負債＋應付公司債＋長期借款＋租賃負債（流動＋非流動）−現金及約當現金，2026-09-30 合併資產負債表；會員預收款／合約負債是服務義務、不計入淨負債。EBITDA＝近四季營業利益＋折舊＋攤銷；利息保障＝營業利益÷利息費用；FCF＝營業活動現金流−取得不動產廠房及設備，另列再扣租賃本金償還後的淨現金流（租賃本金在籌資活動、未進營業現金流，健身房與喬山尤其要扣）。近四季＝2025 全年−2025 前三季＋2026 前三季，公開資訊觀測站合併財報查證值；倍數與扣分為依公式計算。</p>
+<div class="card"><div class="twrap"><table id="levTable"></table></div></div>
+<details open><summary>怎麼分「便宜且可控」與「便宜但槓桿高」</summary><div>
+<p><b>便宜且槓桿可控：豐泰、來億-KY、志強-KY。</b>豐泰淨負債／EBITDA 0.47 倍、利息保障 23 倍、扣租賃後 FCF +25.7 億，股價腰斬是景氣定價、不是財務定價；來億淨現金、保障 22 倍；志強淨負債僅 1.9 億，唯一扣分來自擴產期 FCF −4.2 億。儒鴻、聚陽財務更強（淨現金／近乎無淨負債、FCF +76.8／+34.3 億），但價位不便宜，歸品質組。</p>
+<p><b>便宜但槓桿風險高：百和、寶成、世界健身。</b>百和短期借款 90.3 億推高淨負債至 102.4 億，3.16 倍與 3.1 倍保障使 9.9% 殖利率要打折，FCF +7.7 億是緩衝；寶成三項全弱（3.96 倍、2.8 倍、FCF −123.7 億），是全體槓桿警示；世界健身租賃負債 99.1 億、2.86 倍、保障 4.8 倍，但扣租賃後 FCF +13.1 億、合約負債 31.3 億是會員預收而非借款，屬「槓桿高但現金流覆蓋」的訂閱制型態，扣分後仍 70 分。</p>
+<p><b>擴產型負 FCF：鈺齊-KY、志強-KY。</b>兩家利息保障 16.2／10.0 倍、槓桿倍數不高，負 FCF 來自資本支出（14.5／16.0 億）超過營業現金流，是產能投資而非償債危機；判讀看新產能訂單能否把 FCF 轉正，扣分因此只扣現金流項。</p>
+<p><b>EBITDA 近零組：力山、岱宇。</b>力山近四季營業虧損、EBITDA 僅 2.4 億，淨負債雖小（2.2 億）但利息保障為負、FCF −4.5 億，扣 11 分至 12 分；岱宇 EBITDA 約 0.1 億、淨負債 28.9 億，倍數無意義直接扣滿格，扣 20 分至 22 分。兩家的問題不是負債總額，是本業現金流還沒回來。</p>
+<p><b>喬山與柏文屬可控槓桿。</b>喬山淨負債 160.0 億、2.38 倍看似高，但保障 12.8 倍、扣租賃後 FCF +20.5 億；柏文租賃 70.3 億、2.61 倍、保障 9.0 倍、FCF +13.5 億。兩家扣 5 分反映倍數，不代表償債壓力。</p>
+</div></details>
+</section>
+
 <section class="panel" id="p-detail">
 <h2>明細展開：方法、口徑與分項</h2>
 <details><summary>三把尺怎麼算（可稽核）</summary><div>
 <p><b>歷史錨（歷）</b>＝常態 EPS × 歷史本益比倍數。倍數取 2021 年中至 2026 年底、每半年一次共 12 個取樣點的證交所本益比中位，再剔除失真值並下修：豐泰取樣中位約 23 倍含低 EPS 年份的高本益比，錨取 16 倍推估；來億 2024 年才上市、取樣僅 6 點且含上市初期 52–69 倍，錨取 14 倍推估；世界健身取樣中位約 28 倍含低 EPS 期，錨取 15 倍推估；喬山取樣含 EPS 近零年份（本益比 56–331 倍），錨取 16 倍推估；柏文取樣含疫情期虧損年份，錨取 18 倍推估。岱宇近四季 EPS 為負、本益比無意義，改用每股淨值 × 0.9 倍推估。常態 EPS 取跨景氣水準：以各年底 TTM EPS（收盤價÷本益比反推）為序列，剔除高點（鈺齊 2022 年底 16.8 元、豐泰 2022 年底 10.2 元）與低點後取中位附近並保守下修，逐家假設見卡片。</p>
-<p><b>股利錨（股）</b>＝常態股利 ÷ 要求殖利率（代工 5.0%、器材 5.5%、健身房 4.5%）。常態股利＝跨景氣常態 EPS × 常態配發率，並與實際配息交叉核對：資本公積配發不視為常態（來億 2026 年 9 元含資本公積 2 元、常態取 7.5 元；世界健身 5.95 元含資本公積、常態取 5.2 元；岱宇 0.5 元全為資本公積、常態取 0.4 元推估）。FCF 交叉驗證：本次未取得逐家現金流量表明細，改以配發率與財務結構驗證——常態配發率多在 65–85%（豐泰約 80%、來億約 75%、志強約 80%、柏文約 70%、世界健身約 76%），且負債比低的來億（28%）、志強（37%）、儒鴻（17%）股利覆蓋較穩；喬山配發率僅約四成，股利錨因此保守；世界健身負債比 87%，股利雖高但槓桿折扣已反映在評分財務風險項。此驗證為推估、非查證的自由現金流，標明未取得明細。</p>
+<p><b>股利錨（股）</b>＝常態股利 ÷ 要求殖利率（代工 5.0%、器材 5.5%、健身房 4.5%）。常態股利＝跨景氣常態 EPS × 常態配發率，並與實際配息交叉核對：資本公積配發不視為常態（來億 2026 年 9 元含資本公積 2 元、常態取 7.5 元；世界健身 5.95 元含資本公積、常態取 5.2 元；岱宇 0.5 元全為資本公積、常態取 0.4 元推估）。FCF 交叉驗證：以近四季查證 FCF 對照（見「槓桿與淨現金流」分頁）——豐泰、來億、儒鴻、聚陽、喬山、柏文、世界健身扣租賃後 FCF 為正且覆蓋股利規模，寶成、鈺齊、志強、力山、岱宇為負，股利錨對後者已屬寬鬆；常態配發率多在 65–85%（豐泰約 80%、來億約 75%、志強約 80%、柏文約 70%、世界健身約 76%），且負債比低的來億（28%）、志強（37%）、儒鴻（17%）股利覆蓋較穩；喬山配發率僅約四成，股利錨因此保守；世界健身負債比 87%，股利雖高但已另扣槓桿分 9 分。</p>
 <p><b>全貌錨（全）</b>＝調整後每股淨值推估：以 2026 Q3 每股淨值乘逐家係數，係數反映存貨／應收品質（以流動比替代，未取得明細）、租賃負債與預收款槓桿、轉投資折價。寶成 0.55 倍（南山 OCI 灌高淨值）、百和 0.85 倍、鈺齊 0.95 倍、志強 0.90 倍、來億 1.10 倍、豐泰 2.20 倍、儒鴻 2.60 倍、聚陽 3.40 倍（資產輕、品牌與客戶關係不在帳上，係數高是必然）、喬山 1.80 倍、力山 0.75 倍、岱宇 0.70 倍、柏文 3.20 倍、世界健身 2.60 倍（健身房係數低於帳面 P/B，反映租賃槓桿）。此尺輸入為推估、非查證值，區間判讀重於點估計。</p>
 <p>區間框＝三錨中點 ±10%。首頁兩支滑桿可自主調整要求殖利率與全貌錨倍數，拉動即時重算三錨、區間、距中點、評分與排序。三錨分歧大（最高／最低 &gt;1.6 倍）代表估值對假設敏感，卡片會標示（喬山、世界健身、柏文、岱宇屬之）。</p>
 </div></details>
 <details><summary>評分公式與分項</summary><div id="scoreDetail"></div></details>
 <details><summary>全體總表（2026-12-31）</summary><div class="twrap"><table id="allTable"></table></div></details>
+<details><summary>槓桿扣分方法（可稽核）</summary><div>
+<p>淨負債（2026-09-30）＝短期借款＋應付短期票券＋一年或一營業週期內到期長期負債＋應付公司債（非流動）＋長期借款（非流動）＋租賃負債流動與非流動 − 現金及約當現金。合約負債（會員預收款、客戶預付款）不計入，因其以提供服務清償而非還款；但租賃負債全額計入，健身房門市租金是真實現金承諾。EBITDA、利息費用、營業現金流、資本支出（取得不動產、廠房及設備）、租賃本金償還均取近四季 TTM（2025 全年 − 2025 前三季 ＋ 2026 前三季），避免單季季節性（喬山 Q4、健身房預收旺季）扭曲。利息保障＝營業利益 ÷ 利息費用（現金流量表調整項，含租賃利息）。FCF＝營業活動淨現金流 − 資本支出；淨現金流再扣租賃本金償還，因 IFRS 16 下租賃本金列籌資活動、不在營業現金流內，不扣會高估健身房與通路型公司的自由現金。</p>
+<p>扣分級距：淨負債／EBITDA ≤1 倍 0 分、1–2 倍扣 2、2–3 倍扣 5、3–4 倍扣 8、&gt;4 倍扣 11、EBITDA ≤1 億（倍數無意義）扣 12；利息保障 ≥8 倍 0 分、5–8 倍扣 2、3–5 倍扣 4、1–3 倍扣 6、&lt;1 倍或營業虧損扣 8；扣租賃後 FCF ≥0 為 0 分、−5 億內扣 3、&lt;−5 億扣 5。三項合計上限 20 分，於原評分（100 分制）直接扣除；滑桿調整殖利率與全貌錨倍數時扣分固定。原「財務風險 20 分」看負債比與流動比的結構面，槓桿扣分看償債現金流面，兩者分工不重複計同一指標。</p>
+</div></details>
 <details><summary>資料來源與口徑</summary><div>
 <p>股價、本益比、P/B、殖利率：2026-12-31 收盤，證交所 OpenAPI（STOCK_DAY_ALL、BWIBBU_ALL），13 家均為上市公司（含柏文、世界健身-KY、來億-KY）。歷史本益比／P/B／收盤價：證交所 BWIBBU_d 半年取樣（2021-06-30 至 2026-12-31 共 12 點，來億與世界健身自 2024 年中起共 6 點），年底 TTM EPS 以收盤價÷本益比反推。財報：2026 Q3 合併財報彙總（證交所 t187ap06_L_ci 綜合損益、t187ap07_L_ci 資產負債、t187ap17_L 營益分析），金額為前三季累計，單位千元換算億元。月營收：2026-11（證交所 t187ap05_L）。股利：證交所 t187ap45_L 股利分派情形，2026 年配發金額含半年配（聚陽、鈺齊）與季配（世界健身）的年內合計，資本公積配發部分已標明。</p>
-<p>未取得／未核實項目：逐家存貨、應收帳款、租賃負債、預收款、現金流量表明細（公開彙總表僅到流動資產／負債總額），全貌錨與 FCF 驗證因此以流動比、負債比、配發率推估並標明；客戶集中度占比、健身房會員數未取得核實數字，僅定性描述。推估值均標明方法，不以舊值冒充查證值。</p>
+<p>槓桿與淨現金流：公開資訊觀測站 13 家 2026Q3 與 2025Q4 合併財務報告（資產負債表借款／租賃／現金科目、現金流量表折舊攤銷／利息費用／營業現金流／取得不動產廠房及設備／租賃本金償還），近四季 TTM 由全年與前三季推算，屬查證值計算；淨負債、EBITDA、保障倍數、FCF 與扣分依上列公式。未取得／未核實項目：逐家存貨、應收帳款明細與客戶集中度占比、健身房會員數未取得核實數字，僅定性描述；全貌錨仍以流動比、負債比推估並標明。推估值均標明方法，不以舊值冒充查證值。</p>
 </div></details>
 </section>
 
@@ -231,21 +249,27 @@ svg{width:100%;height:auto;display:block}
 <script>
 
 var D=[
-{n:"寶成",c:"9904",g:"代工",p:24.15,bv:69.87,pb:0.35,pe:5.12,eps9:3.66,div:1.3,normEps:3.4,histMult:7.3,histPB:false,normDiv:1.3,full:38.4,q:7,r:10,note:"P/B 0.35倍、本益比5.1倍全體最低，但前三季業外102.9億占稅前69%（南山人壽轉投資）、OCI +660億灌高淨值，EPS與淨值都不是製鞋本業。常態EPS下修至3.4元推估，全貌錨為淨值×0.55折價推估。"},
-{n:"豐泰",c:"9910",g:"代工",p:55.7,bv:24.93,pb:2.23,pe:13.36,eps9:2.72,div:4.1,normEps:5.0,histMult:16,histPB:false,normDiv:4.0,full:54.8,q:10,r:13,note:"股價自2025年底116.5元腰斬至55.7元，殖利率7.4%、本益比13.4倍遠低於五年取樣中位約23倍（該中位含低EPS年份，錨取16倍推估）。常態EPS 5元低於2022–2025年底TTM 5.3–10.2元，便宜的前提是品牌訂單不再下修。"},
-{n:"百和",c:"9938",g:"代工",p:30.35,bv:44.50,pb:0.68,pe:11.20,eps9:1.98,div:3.0,normEps:3.6,histMult:12.4,histPB:false,normDiv:2.7,full:37.8,q:10,r:12,note:"鞋材龍頭毛利率30.2%、營益率10.9%為製鞋組最佳，P/B 0.68倍、殖利率9.9%。業外-3.8億拖累稅前（匯損等，未逐項核實），本業比EPS乾淨；流動比1.10偏低是折扣項。"},
-{n:"來億-KY",c:"6890",g:"代工",p:114,bv:96.00,pb:1.19,pe:10.85,eps9:6.68,div:9.0,normEps:10,histMult:14,histPB:false,normDiv:7.5,full:105.6,q:11,r:14,note:"2024年上市後股價自380.5元（2024年底）跌至114元，本益比10.9倍、負債比28%、流動比4.67全體最穩。2026股利9元含資本公積2元，常態股利只取7.5元推估；歷史取樣僅2024年起，錨取14倍推估。"},
-{n:"鈺齊-KY",c:"9802",g:"代工",p:64.9,bv:66.86,pb:0.97,pe:15.27,eps9:2.46,div:5.1,normEps:5.5,histMult:15,histPB:false,normDiv:4.4,full:63.5,q:10,r:12,note:"戶外鞋代工，11月營收年增35%、累計+15.7%為代工組最強，但前三季EPS僅2.46元、營益率4.7%，成長還沒轉成獲利。P/B 0.97倍、殖利率7.9%，便宜與否看毛利率能否回升。"},
-{n:"志強-KY",c:"6768",g:"代工",p:59,bv:74.69,pb:0.79,pe:12.16,eps9:3.40,div:5.16,normEps:5.5,histMult:14,histPB:false,normDiv:4.4,full:67.2,q:10,r:13,note:"P/B 0.79倍、殖利率8.8%、負債比37%，三錨全在現價上方。EPS跨景氣波動大（年底TTM 2.1–8.2元），常態EPS取5.5元、不資本化2025年高點7.6元。"},
-{n:"儒鴻",c:"1476",g:"代工",p:388,bv:112.12,pb:3.46,pe:15.86,eps9:18.70,div:15,normEps:21,histMult:19,histPB:false,normDiv:14,full:291,q:15,r:15,note:"品質全體最佳：營益率20.9%、負債比17%、業外僅占稅前3%，11月營收年增20.7%。但現價高於股利錨與全貌錨約三成，買的是品質與成長、不是便宜；歷史錨399元是唯一支撐。"},
-{n:"聚陽",c:"1477",g:"代工",p:285.5,bv:53.89,pb:5.30,pe:18.84,eps9:11.62,div:15,normEps:15,histMult:18,histPB:false,normDiv:12.5,full:183,q:13,r:14,note:"成衣代工獲利平穩（年底TTM EPS 10.2–16.5元逐年墊高），半年配息、2026年共15元。但P/B 5.3倍全體最高、本益比18.8倍接近歷史中位，現價高於三錨中點14%，合理偏貴。"},
-{n:"喬山",c:"1736",g:"器材",p:111,bv:48.16,pb:2.30,pe:9.57,eps9:5.95,div:4.5,normEps:8.5,histMult:16,histPB:false,normDiv:4.8,full:86.7,q:12,r:10,note:"健身器材龍頭毛利率56%、營收累計+12.5%，近四季EPS 11.6元使本益比僅9.6倍；但配發率僅約四成，股利錨與全貌錨都在現價下方，負債比71%（含通路租賃推估）。便宜與否取決於高EPS能否維持。"},
-{n:"力山",c:"1515",g:"器材",p:23.4,bv:21.93,pb:1.07,pe:15.29,eps9:0.47,div:0.6,normEps:1.0,histMult:12,histPB:false,normDiv:0.6,full:16.4,q:5,r:9,note:"本業前三季虧0.4億，EPS 0.47元全靠業外1.5億；11月營收年減18.7%。現價高於三錨中點近一倍，是全體最貴又最弱，P/B 1.07倍的資產底是唯一支撐。"},
-{n:"岱宇",c:"1598",g:"器材",p:18.8,bv:25.44,pb:0.74,pe:null,eps9:0.81,div:0.5,normEps:0,histMult:0.9,histPB:true,normDiv:0.4,full:17.8,q:4,r:8,note:"本業前三季虧0.1億、近四季EPS為負，本益比無意義，歷史錨改用淨值×0.9倍推估；股利0.5元為資本公積配發、非盈餘。11月營收年增34%是轉機訊號，但還沒轉成獲利。"},
-{n:"柏文",c:"8462",g:"健身",p:160,bv:33.11,pb:4.83,pe:13.93,eps9:8.84,div:7.38,normEps:10.5,histMult:18,histPB:false,normDiv:7.4,full:106,q:13,r:11,note:"健身工廠營益率17.5%、營收累計+18.4%、EPS逐年墊高（年底TTM 0.8→11.5元），訂閱制現金先收。負債比79%、流動比0.83含租賃與預收款，全貌錨因此低；現價接近三錨中點，成長已反映。"},
-{n:"世界健身-KY",c:"2762",g:"健身",p:76.8,bv:22.57,pb:3.40,pe:10.73,eps9:5.63,div:5.95,normEps:6.8,histMult:15,histPB:false,normDiv:5.2,full:58.7,q:11,r:8,note:"季配息、2026年共5.95元（含資本公積，常態取5.2元推估），本益比10.7倍低於柏文。但負債比87%、流動比0.26全體最高槓桿，租賃與預收款結構使全貌錨僅58.7元，便宜要打槓桿折扣。"}
+{n:"寶成",c:"9904",g:"代工",p:24.15,bv:69.87,pb:0.35,pe:5.12,eps9:3.66,div:1.3,normEps:3.4,histMult:7.3,histPB:false,normDiv:1.3,full:38.4,q:7,r:10,nd:784.9,lease:64.5,cash:200.6,ebitda:198.3,nde:3.96,cov:2.8,ocf:-15.4,capex:79.7,fcf:-95.1,fcfL:-123.7,note:"P/B 0.35倍、本益比5.1倍全體最低，但前三季業外102.9億占稅前69%（南山人壽轉投資）、OCI +660億灌高淨值，EPS與淨值都不是製鞋本業。常態EPS下修至3.4元推估，全貌錨為淨值×0.55折價推估。"},
+{n:"豐泰",c:"9910",g:"代工",p:55.7,bv:24.93,pb:2.23,pe:13.36,eps9:2.72,div:4.1,normEps:5.0,histMult:16,histPB:false,normDiv:4.0,full:54.8,q:10,r:13,nd:38.8,lease:5.7,cash:42.3,ebitda:81.8,nde:0.47,cov:23.0,ocf:50.5,capex:24.4,fcf:26.2,fcfL:25.7,note:"股價自2025年底116.5元腰斬至55.7元，殖利率7.4%、本益比13.4倍遠低於五年取樣中位約23倍（該中位含低EPS年份，錨取16倍推估）。常態EPS 5元低於2022–2025年底TTM 5.3–10.2元，便宜的前提是品牌訂單不再下修。"},
+{n:"百和",c:"9938",g:"代工",p:30.35,bv:44.50,pb:0.68,pe:11.20,eps9:1.98,div:3.0,normEps:3.6,histMult:12.4,histPB:false,normDiv:2.7,full:37.8,q:10,r:12,nd:102.4,lease:1.7,cash:41.7,ebitda:32.4,nde:3.16,cov:3.1,ocf:19.8,capex:11.8,fcf:7.9,fcfL:7.7,note:"鞋材龍頭毛利率30.2%、營益率10.9%為製鞋組最佳，P/B 0.68倍、殖利率9.9%。業外-3.8億拖累稅前（匯損等，未逐項核實），本業比EPS乾淨；流動比1.10偏低是折扣項。"},
+{n:"來億-KY",c:"6890",g:"代工",p:114,bv:96.00,pb:1.19,pe:10.85,eps9:6.68,div:9.0,normEps:10,histMult:14,histPB:false,normDiv:7.5,full:105.6,q:11,r:14,nd:-2.5,lease:4.0,cash:52.0,ebitda:43.4,nde:-0.06,cov:22.1,ocf:30.0,capex:17.6,fcf:12.4,fcfL:11.9,note:"2024年上市後股價自380.5元（2024年底）跌至114元，本益比10.9倍、負債比28%、流動比4.67全體最穩。2026股利9元含資本公積2元，常態股利只取7.5元推估；歷史取樣僅2024年起，錨取14倍推估。"},
+{n:"鈺齊-KY",c:"9802",g:"代工",p:64.9,bv:66.86,pb:0.97,pe:15.27,eps9:2.46,div:5.1,normEps:5.5,histMult:15,histPB:false,normDiv:4.4,full:63.5,q:10,r:12,nd:23.4,lease:7.7,cash:16.4,ebitda:20.2,nde:1.16,cov:16.2,ocf:4.4,capex:14.5,fcf:-10.1,fcfL:-10.6,note:"戶外鞋代工，11月營收年增35%、累計+15.7%為代工組最強，但前三季EPS僅2.46元、營益率4.7%，成長還沒轉成獲利。P/B 0.97倍、殖利率7.9%，便宜與否看毛利率能否回升。"},
+{n:"志強-KY",c:"6768",g:"代工",p:59,bv:74.69,pb:0.79,pe:12.16,eps9:3.40,div:5.16,normEps:5.5,histMult:14,histPB:false,normDiv:4.4,full:67.2,q:10,r:13,nd:1.9,lease:12.2,cash:48.8,ebitda:19.1,nde:0.10,cov:10.0,ocf:13.0,capex:16.0,fcf:-3.1,fcfL:-4.2,note:"P/B 0.79倍、殖利率8.8%、負債比37%，三錨全在現價上方。EPS跨景氣波動大（年底TTM 2.1–8.2元），常態EPS取5.5元、不資本化2025年高點7.6元。"},
+{n:"儒鴻",c:"1476",g:"代工",p:388,bv:112.12,pb:3.46,pe:15.86,eps9:18.70,div:15,normEps:21,histMult:19,histPB:false,normDiv:14,full:291,q:15,r:15,nd:-34.6,lease:0.8,cash:41.2,ebitda:89.9,nde:-0.38,cov:128.9,ocf:80.2,capex:3.2,fcf:77.0,fcfL:76.8,note:"品質全體最佳：營益率20.9%、負債比17%、業外僅占稅前3%，11月營收年增20.7%。但現價高於股利錨與全貌錨約三成，買的是品質與成長、不是便宜；歷史錨399元是唯一支撐。"},
+{n:"聚陽",c:"1477",g:"代工",p:285.5,bv:53.89,pb:5.30,pe:18.84,eps9:11.62,div:15,normEps:15,histMult:18,histPB:false,normDiv:12.5,full:183,q:13,r:14,nd:3.8,lease:10.8,cash:20.0,ebitda:54.8,nde:0.07,cov:14.0,ocf:40.2,capex:4.3,fcf:35.9,fcfL:34.3,note:"成衣代工獲利平穩（年底TTM EPS 10.2–16.5元逐年墊高），半年配息、2026年共15元。但P/B 5.3倍全體最高、本益比18.8倍接近歷史中位，現價高於三錨中點14%，合理偏貴。"},
+{n:"喬山",c:"1736",g:"器材",p:111,bv:48.16,pb:2.30,pe:9.57,eps9:5.95,div:4.5,normEps:8.5,histMult:16,histPB:false,normDiv:4.8,full:86.7,q:12,r:10,nd:160.0,lease:30.2,cash:27.6,ebitda:67.3,nde:2.38,cov:12.8,ocf:46.3,capex:17.7,fcf:28.6,fcfL:20.5,note:"健身器材龍頭毛利率56%、營收累計+12.5%，近四季EPS 11.6元使本益比僅9.6倍；但配發率僅約四成，股利錨與全貌錨都在現價下方，負債比71%、淨負債160.0億含通路租賃30.2億（財報查證）。便宜與否取決於高EPS能否維持。"},
+{n:"力山",c:"1515",g:"器材",p:23.4,bv:21.93,pb:1.07,pe:15.29,eps9:0.47,div:0.6,normEps:1.0,histMult:12,histPB:false,normDiv:0.6,full:16.4,q:5,r:9,nd:2.2,lease:0.2,cash:17.9,ebitda:2.4,nde:0.94,cov:-0.6,ocf:1.0,capex:5.5,fcf:-4.4,fcfL:-4.5,note:"本業前三季虧0.4億，EPS 0.47元全靠業外1.5億；11月營收年減18.7%。現價高於三錨中點近一倍，是全體最貴又最弱，P/B 1.07倍的資產底是唯一支撐。"},
+{n:"岱宇",c:"1598",g:"器材",p:18.8,bv:25.44,pb:0.74,pe:null,eps9:0.81,div:0.5,normEps:0,histMult:0.9,histPB:true,normDiv:0.4,full:17.8,q:4,r:8,nd:28.9,lease:0.6,cash:7.6,ebitda:0.1,nde:null,cov:-2.4,ocf:1.1,capex:1.9,fcf:-0.8,fcfL:-1.1,note:"本業前三季虧0.1億、近四季EPS為負，本益比無意義，歷史錨改用淨值×0.9倍推估；股利0.5元為資本公積配發、非盈餘。11月營收年增34%是轉機訊號，但還沒轉成獲利。"},
+{n:"柏文",c:"8462",g:"健身",p:160,bv:33.11,pb:4.83,pe:13.93,eps9:8.84,div:7.38,normEps:10.5,histMult:18,histPB:false,normDiv:7.4,full:106,q:13,r:11,nd:64.3,lease:70.3,cash:15.5,ebitda:24.6,nde:2.61,cov:9.0,ocf:25.5,capex:5.9,fcf:19.6,fcfL:13.5,note:"健身工廠營益率17.5%、營收累計+18.4%、EPS逐年墊高（年底TTM 0.8→11.5元），訂閱制現金先收。負債比79%、流動比0.83含租賃與預收款，全貌錨因此低；現價接近三錨中點，成長已反映。"},
+{n:"世界健身-KY",c:"2762",g:"健身",p:76.8,bv:22.57,pb:3.40,pe:10.73,eps9:5.63,div:5.95,normEps:6.8,histMult:15,histPB:false,normDiv:5.2,full:58.7,q:11,r:8,nd:100.8,lease:99.1,cash:8.0,ebitda:35.3,nde:2.86,cov:4.8,ocf:35.5,capex:9.2,fcf:26.4,fcfL:13.1,note:"季配息、2026年共5.95元（含資本公積，常態取5.2元推估），本益比10.7倍低於柏文。但負債比87%、流動比0.26全體最高槓桿，租賃與預收款結構使全貌錨僅58.7元，便宜要打槓桿折扣。"}
 ];
 var YIELD=5,FULLM=1;
+/* 槓桿扣分（固定，不隨滑桿變動）：淨負債/EBITDA、利息保障、扣租賃本金後FCF */
+function levDeduct(d){
+ var a=(d.ebitda<=1||d.nde==null)?12:d.nde<=1?0:d.nde<=2?2:d.nde<=3?5:d.nde<=4?8:11;
+ var b=d.cov>=8?0:d.cov>=5?2:d.cov>=3?4:d.cov>=1?6:8;
+ var c=d.fcfL>=0?0:d.fcfL>=-5?3:5;
+ return{a:a,b:b,c:c,total:Math.min(20,a+b+c)};}
 function anchors(d){var adj=d.g==="健身"?-0.5:d.g==="器材"?0.5:0;var y=(YIELD+adj)/100;
  return{hist:d.histMult==null?null:(d.histPB?d.bv*d.histMult:d.normEps*d.histMult),
  div:d.normDiv>0?d.normDiv/y:null,full:d.full*FULLM};}
@@ -258,7 +282,8 @@ function compute(){D.forEach(function(d){var a=anchors(d);d.a=a;d.mid=median([a.
  var vs=Math.max(0,Math.min(20,(1.2-ratio)/0.6*20));
  var ny=d.normDiv>0?d.normDiv/d.p*100:0;d.ny=ny;
  var ys=Math.max(0,Math.min(20,ny/6*20));
- d.parts=[pos,vs,ys,d.q,d.r];d.score=Math.round(pos+vs+ys+d.q+d.r);
+ d.lev=levDeduct(d);d.base=Math.round(pos+vs+ys+d.q+d.r);
+ d.parts=[pos,vs,ys,d.q,d.r];d.score=d.base-d.lev.total;
  d.tag=d.score>=70?["相對便宜","g"]:d.score>=45?["合理","w"]:["偏貴／弱","b"];
  if(d.c==="2911")d.tag=["假便宜／價值陷阱","b"];
  if(d.c==="2905")d.tag=["口徑斷裂","w"];
@@ -295,7 +320,8 @@ function renderRanges(){document.getElementById("ranges").innerHTML=sorted.map(f
  return '<div class="rrow"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · 現價 '+d.p+'</div></div><div>'+
  '<div class="rhead"><span class="rprice">'+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元</span><span class="tag '+d.tag[1]+'">'+d.tag[0]+'</span>'+
  '<span class="tag">'+d.g+'</span>'+(spread>1.6?'<span class="tag w">三錨分歧大 '+spread.toFixed(1)+' 倍</span>':"")+
- (present.length<3?'<span class="tag w">錨缺席 '+(3-present.length)+' 把</span>':"")+'</div>'+
+ (present.length<3?'<span class="tag w">錨缺席 '+(3-present.length)+' 把</span>':"")+
+ (d.lev.total>=5?'<span class="tag b">槓桿扣 '+d.lev.total+' 分</span>':d.lev.total>0?'<span class="tag w">槓桿扣 '+d.lev.total+' 分</span>':'<span class="tag g">槓桿不扣分</span>')+'</div>'+
  '<div class="rnote">距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'% · '+d.note+'</div>'+
  '<div class="track"><div class="band" style="left:'+pc(d.mid*.9).toFixed(1)+'%;width:'+(pc(d.mid*1.1)-pc(d.mid*.9)).toFixed(1)+'%"></div>'+
  anch(d.a.hist,"var(--blue)","歷","",0)+
@@ -306,10 +332,10 @@ function renderRanges(){document.getElementById("ranges").innerHTML=sorted.map(f
 function renderScores(){document.getElementById("scores").innerHTML=sorted.map(function(d){
  return '<div class="score"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+d.g+'</div></div>'+
  '<div class="snum">'+d.score+'</div><div class="sbar"><div class="sfill" style="width:'+d.score+'%"></div><div class="smid"></div></div>'+
- '<div class="snote">'+d.note+'</div></div>';}).join("");
-document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨位置/25</th><th>估值位階/20</th><th>常態殖利率/20</th><th>獲利品質/15</th><th>財務風險/20</th><th>總分</th></tr>'+
-sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
-"<p>三錨位置依現價距三錨中點距離計分；估值位階以目前本益比（岱宇用 P/B）對歷史錨倍數的比值換算，比值 0.6 以下滿分、1.2 以上零分；常態殖利率以常態股利÷現價、6% 滿分；獲利品質看營益率、業外占比與獲利平穩度；財務風險看負債比、流動比與租賃／預收款結構。50 分≈合理。</p>";}
+ '<div class="snote">槓桿扣 '+d.lev.total+' 分（淨負債／EBITDA '+(d.nde==null?"EBITDA近零、無意義":d.nde.toFixed(2)+" 倍")+'、利息保障 '+(d.cov<0?"為負":d.cov.toFixed(1)+" 倍")+'、扣租賃後FCF '+d.fcfL.toFixed(1)+' 億）。'+d.note+'</div></div>';}).join("");
+document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨位置/25</th><th>估值位階/20</th><th>常態殖利率/20</th><th>獲利品質/15</th><th>財務風險/20</th><th>槓桿扣分</th><th>總分</th></tr>'+
+sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td>−"+d.lev.total+"</td><td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
+"<p>三錨位置依現價距三錨中點距離計分；估值位階以目前本益比（岱宇用 P/B）對歷史錨倍數的比值換算，比值 0.6 以下滿分、1.2 以上零分；常態殖利率以常態股利÷現價、6% 滿分；獲利品質看營益率、業外占比與獲利平穩度；財務風險看負債比、流動比與租賃／預收款結構。槓桿扣分另計償債現金流能力（上限 20 分，滑桿拉動時固定不變）：淨負債／EBITDA ≤1 倍 0 分、1–2 倍扣 2、2–3 倍扣 5、3–4 倍扣 8、&gt;4 倍扣 11、EBITDA 近零扣 12；利息保障 ≥8 倍 0 分、5–8 倍扣 2、3–5 倍扣 4、1–3 倍扣 6、&lt;1 倍或為負扣 8；扣租賃本金後 FCF 為正 0 分、−5 億內扣 3、更低扣 5。50 分≈合理。</p>";}
 /* 本業/業外 2026前三季（億元，合併財報彙總） */
 var O={
 "9904":{op:46.3,non:102.9,pre:149.2,items:"業外主要為權益法認列南山人壽等轉投資收益（逐項未核實）；另OCI +660.2億進權益、不進EPS",v:"轉投資主導"},
@@ -335,9 +361,13 @@ function renderCards(){document.getElementById("cardGrid").innerHTML=groups.map(
  '<div class="nums"><div><b>'+d.p+'</b><span>收盤 12/31</span></div><div><b>'+(d.pe==null?"—":d.pe.toFixed(1))+'</b><span>本益比（P/B '+d.pb.toFixed(2)+'）</span></div><div><b>'+d.bv.toFixed(1)+'</b><span>每股淨值 Q3</span></div>'+
  '<div><b>'+d.eps9.toFixed(2)+'</b><span>2026前三季 EPS</span></div><div><b>'+d.div+'</b><span>2026 配發股利</span></div><div><b>'+d.ny.toFixed(1)+'%</b><span>常態殖利率（推估）</span></div></div>'+
  '<p>三錨：歷 '+(d.a.hist?fmt(d.a.hist):"缺席")+' · 股 '+(d.a.div?fmt(d.a.div):"缺席")+' · 全 '+fmt(d.a.full)+' 元；區間 '+fmt(d.mid*.9)+'–'+fmt(d.mid*1.1)+' 元，距中點 '+((d.p/d.mid-1)*100).toFixed(0)+'%。</p>'+
+ '<p>槓桿與淨現金流（2026Q3 淨負債、近四季 TTM）：淨負債 '+d.nd.toFixed(1)+' 億（含租賃 '+d.lease.toFixed(1)+' 億、現金 '+d.cash.toFixed(1)+' 億）、淨負債／EBITDA '+(d.nde==null?"EBITDA近零、無意義":d.nde.toFixed(2)+" 倍")+'、利息保障 '+(d.cov<0?"為負（營業虧損）":d.cov.toFixed(1)+" 倍")+'、FCF（營業現金流 '+d.ocf.toFixed(1)+' 億 − 資本支出 '+d.capex.toFixed(1)+' 億）= '+d.fcf.toFixed(1)+' 億、再扣租賃本金後 '+d.fcfL.toFixed(1)+' 億；槓桿扣 '+d.lev.total+' 分。</p>'+
  '<p>本業／業外（2026前三季）：'+(o.op==null?o.items:"營業利益 "+o.op.toFixed(1)+" 億、業外 "+(o.non>=0?"+":"")+o.non.toFixed(1)+" 億（"+o.v+"）。"+o.items+"。")+'</p><p>'+d.note+'</p></div>';}).join("")+"</div>";}).join("");}
-function renderTable(){document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>本益比</th><th>P/B</th><th>淨值</th><th>前三季EPS</th><th>2026股利</th><th>殖利率</th><th>評分</th></tr>"+
-D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+gname[d.g]+"</td><td>"+d.p+"</td><td>"+(d.pe==null?"—":d.pe.toFixed(1))+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.eps9.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+d.score+"</td></tr>"}).join("");}
+function renderTable(){document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>本益比</th><th>P/B</th><th>淨值</th><th>前三季EPS</th><th>2026股利</th><th>殖利率</th><th>淨負債/EBITDA</th><th>扣租賃FCF(億)</th><th>槓桿扣分</th><th>評分</th></tr>"+
+D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+gname[d.g]+"</td><td>"+d.p+"</td><td>"+(d.pe==null?"—":d.pe.toFixed(1))+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.eps9.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+(d.nde==null?"—":d.nde.toFixed(2))+"</td><td>"+d.fcfL.toFixed(1)+"</td><td>−"+d.lev.total+"</td><td>"+d.score+"</td></tr>"}).join("");}
+function renderLev(){document.getElementById("levTable").innerHTML="<tr><th>公司</th><th>淨負債(億)</th><th>含租賃(億)</th><th>現金(億)</th><th>EBITDA TTM(億)</th><th>淨負債/EBITDA</th><th>利息保障</th><th>營業現金流(億)</th><th>資本支出(億)</th><th>FCF(億)</th><th>扣租賃後(億)</th><th>扣分</th><th>評分</th></tr>"+
+sorted.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+d.nd.toFixed(1)+"</td><td>"+d.lease.toFixed(1)+"</td><td>"+d.cash.toFixed(1)+"</td><td>"+d.ebitda.toFixed(1)+"</td><td>"+(d.nde==null?"EBITDA近零":d.nde.toFixed(2)+" 倍")+"</td><td>"+(d.cov<0?"為負":d.cov.toFixed(1)+" 倍")+"</td><td>"+d.ocf.toFixed(1)+"</td><td>"+d.capex.toFixed(1)+"</td><td>"+d.fcf.toFixed(1)+"</td><td>"+d.fcfL.toFixed(1)+"</td><td>−"+d.lev.total+"（"+d.lev.a+"/"+d.lev.b+"/"+d.lev.c+"）</td><td><b>"+d.score+"</b></td></tr>"}).join("")+
+"<tr><td colspan='13' style='text-align:left;color:var(--mut)'>扣分三項依序為淨負債／EBITDA、利息保障、扣租賃後 FCF，上限 20 分；淨負債為負值＝淨現金。排序依扣分後評分。</td></tr>";}
 function renderOpnon(){document.getElementById("opnonRows").innerHTML=D.slice().sort(function(a,b){
  function sh(d){var o=O[d.c];return (o.pre!=null&&o.pre>0)?o.non/o.pre*100:-999;}
  return sh(b)-sh(a);}).map(function(d){
@@ -348,7 +378,7 @@ function renderOpnon(){document.getElementById("opnonRows").innerHTML=D.slice().
  '<div class="rhead"><span class="rprice">'+(o.op==null?"口徑斷裂，不拆解":"本業 "+o.op.toFixed(1)+" 億 · 業外 "+(o.non>=0?"+":"")+o.non.toFixed(1)+" 億")+'</span>'+
  '<span class="tag '+(share==null||share>=30?"b":share>=12?"w":"g")+'">'+(share==null?o.v:"業外占稅前 "+share.toFixed(0)+"% · "+o.v)+'</span></div>'+bar+
  '<div class="rnote">'+(o.pre==null?"":"稅前淨利 "+o.pre.toFixed(1)+" 億。")+o.items+'。</div></div></div>';}).join("");}
-function renderAll(){compute();renderScatter();renderRanges();renderScores();renderCards();renderTable();}
+function renderAll(){compute();renderScatter();renderRanges();renderScores();renderCards();renderTable();renderLev();}
 renderAll();renderOpnon();
 document.getElementById("yieldRange").addEventListener("input",function(){YIELD=parseFloat(this.value);
  document.getElementById("yieldVal").textContent=YIELD.toFixed(1)+"%（代工 "+YIELD.toFixed(1)+"%、器材 "+(YIELD+0.5).toFixed(1)+"%、健身房 "+(YIELD-0.5).toFixed(1)+"%）";renderAll();});

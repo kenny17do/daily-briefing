@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="航運報告">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:,">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -80,24 +87,13 @@ a{color:var(--blue)}
 svg{width:100%;height:auto;display:block}
 @media(max-width:700px){table{font-size:11.5px;table-layout:fixed;width:100%}th,td{padding:7px 3px;white-space:normal}.verdict,.kpis,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.rrow,.orow{grid-template-columns:92px 1fr}.score{grid-template-columns:92px 40px 1fr}h1{font-size:23px}.twrap{overflow-x:auto}}
 </style>
-<link rel="icon" href="data:,">
-<link rel="icon" href="data:,">
-<link rel="icon" href="data:,">
-<link rel="icon" href="data:,">
-<link rel="icon" href="data:,">
-<link rel="icon" href="data:,">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="金融股報告">
-<meta name="theme-color" content="#0b3a6e">
 </head>
-<body><a href="../" style="font-size:14px;font-weight:700;text-decoration:none">← 回主頁</a>
+<body>
+<div style="padding:10px 16px"><a href="../" style="color:#0b5cad;font-weight:700;text-decoration:none">← 回主頁</a>　<a href="../live/" style="color:#0b5cad;font-weight:700;text-decoration:none">產業報告每日版</a></div>
 <div class="wrap">
 <div class="top"><div>
 <h1>台灣航運業比較報告</h1>
-<div class="sub">貨櫃三雄為核心，散裝與航運相關股分類比較 · 財報基準 2026 Q3 · 股價 2026-12-31 收盤 · 運價指數標日期 · 推估標明方法</div>
+<div class="sub">貨櫃三雄為核心，散裝與航運相關股分類比較 · 財報基準 2026 Q3 · 股價 2026-12-31 收盤 · 運價指數標日期 · 已加入槓桿風險與淨現金流扣分 · 推估標明方法</div>
 </div><button class="toggle" id="themeBtn" type="button">深色</button></div>
 
 <div class="tabs" id="tabs">
@@ -112,9 +108,9 @@ svg{width:100%;height:auto;display:block}
 <section class="panel on" id="p-home">
 <h2>結論先行：便宜要分三種</h2>
 <div class="verdict">
-<div class="vbox g"><b>資產真便宜</b><p><b>台航、陽明、台驊、正德</b>（評分 70–81）：股價只有淨值 0.61–0.88 倍，三錨中點高於現價。便宜來自市場不給景氣循環股淨值倍數，不是帳面灌水；但股利錨普遍偏低，代表「便宜」要靠資產與景氣兌現，不是靠配息。</p></div>
-<div class="vbox w"><b>合理、景氣定價</b><p><b>長榮、中櫃、中航、榮運、慧洋、裕民</b>（評分 49–66）：現價落在三錨區間中段或上緣。長榮配息率約五成、殖利率最高，但股價已接近淨值且在 52 週高檔，賺的是景氣延續，不是折價。</p></div>
-<div class="vbox b"><b>假便宜／景氣財</b><p><b>萬海、新興</b>本益比只有 5–6 倍，看似最便宜，但那是景氣高點 EPS 墊出來的：萬海 P/B 已近 1 倍、配發率僅約 27%，股利錨遠低於現價。<b>益航</b> P/B 0.45 倍但近四季虧損，是價值陷阱型便宜——不過前三季本業其實賺 2.4 億元，虧損來自轉投資（權益法 −2.67 億元）。</p></div>
+<div class="vbox g"><b>便宜且槓桿可控</b><p><b>台航、陽明</b>（扣分後 77 分）、<b>台驊、正德</b>（68／65 分）：淨現金或淨負債/EBITDA ≤約 2 倍、利息保障 ≥3 倍、扣資本支出後 FCF 為正。陽明淨現金 1,471 億元最厚；台航現金僅 3 億元、FCF 薄，是這組要盯的一家；正德 11 艘新船 2027 年起交付，槓桿會再上升。</p></div>
+<div class="vbox w"><b>便宜但槓桿風險高</b><p><b>中航、中櫃</b>（各扣 10 分）：中航負債比 52.5%、近四季 FCF −24 億元，擴船靠借錢；中櫃負債比 67.4%（含 IFRS 16 租賃，不含約 52%）、淨負債/EBITDA 約 4.5 倍。折價有一部分是槓桿的補償，不是白送的。<b>裕民</b>負債比 53.8%、淨負債/EBITDA 2.42 倍，長約撐著但 P/B 1.41 倍已貴，扣 6 分後 44 分。</p></div>
+<div class="vbox b"><b>假便宜／景氣財</b><p><b>萬海、新興</b>槓桿其實乾淨（淨現金、利息保障 35／21 倍，幾乎不扣分），問題不在負債，在景氣高點 EPS 與低配發率。<b>益航</b>扣 12 分剩 41 分：利息保障僅約 1.8 倍、近四季虧損，負債比降到 35.5% 是子公司出表後的口徑，不是體質轉好。長榮淨現金 1,024 億元，但未付造船款 71.9 億美元，扣船款與租賃後前三季 FCF 只剩 72 億元，扣 4 分。</p></div>
 </div>
 
 <h2>景氣位置：運價在高檔，供給在路上</h2>
@@ -129,6 +125,13 @@ svg{width:100%;height:auto;display:block}
 <h2>本業／業外：誰的 EPS 是乾淨的</h2>
 <div class="card">
 <p style="margin:0;font-size:14px;line-height:1.75">2026 前三季逐家拆（合併財報）：<b>本業最乾淨</b>是台航（業外 −5%）、長榮（+6%）、中航（−8%），EPS 幾乎全是本業賺的。<b>業外主導</b>的是新興（業外占稅前 47%，賣船利益 13.5 億元）、台驊（39%，股利＋利息＋金融評價）、榮運（39%，處分 7.2 億＋股利 3.8 億）——這三家的帳面 EPS 不能直接資本化，常態 EPS 已下修校正。<b>萬海</b>業外占 20%，金融資產評價利益 61.3 億元是全體最大單一業外項目；但長榮、陽明也不是零業外，利息收入各 55 億、60 億元，只是被利息費用與規模稀釋。逐家明細在「本業／業外」分頁。</p>
+</div>
+
+<h2>槓桿風險與淨現金流（2026 Q3）</h2>
+<div class="card">
+<p style="margin:0 0 8px;font-size:14px;line-height:1.75">航運的負債有兩種：<b>船貸型</b>（船有市值、租金鎖定，負債比高但償債來源確定）與<b>擴張型</b>（新船未交、FCF 為負，靠借錢養成長）。判讀看三項：淨負債/EBITDA、利息保障倍數、扣資本支出（造船預付款與租賃本金計入）後 FCF。三項過關扣 0–3 分；淨負債/EBITDA &gt;3 倍、利息保障 &lt;3 倍或 FCF 為負，重扣。扣分固定，拉滑桿不變。</p>
+<div class="twrap"><table id="levTable"></table></div>
+<p class="sub" style="margin-top:8px">口徑：負債比、淨現金／淨負債、近四季 FCF 為 2026 Q3 合併財報彙整（ToAlpha／公開資訊觀測站）；貨櫃三雄 FCF 為 2026 前三季扣設備＋預付船款＋租賃本金後餘額。利息保障＝前三季營業利益÷利息（財務）費用。淨負債/EBITDA 有公開彙整值者用該值，其餘以淨負債÷年化營業利益加折舊推估，標「推估」。有息負債不含租賃負債，租賃重者（陽明、中櫃）另註。</p>
 </div>
 
 <h2>位置圖：P/B × 近四季 ROE</h2>
@@ -155,7 +158,7 @@ svg{width:100%;height:auto;display:block}
 
 <h2>綜合評分排序（50 分 ≈ 合理）</h2>
 <div class="card" id="scores"></div>
-<p class="sub">公式：三錨位置 25＋P/B 位階 20＋常態殖利率 20＋獲利品質 15＋財務風險 20。分項與算法收在「明細展開」。</p>
+<p class="sub">公式：三錨位置 25＋P/B 位階 20＋常態殖利率 20＋獲利品質 15＋財務風險 20，再扣槓桿風險分（淨負債/EBITDA、利息保障、扣資本支出後 FCF，固定不隨滑桿變）。分項與算法收在「明細展開」。</p>
 </section>
 
 <section class="panel" id="p-cards"><h2>逐家卡片</h2><div id="cardGrid"></div></section>
@@ -224,7 +227,7 @@ svg{width:100%;height:auto;display:block}
 <details><summary>評分公式與分項</summary><div id="scoreDetail"></div></details>
 <details><summary>全體總表（2026-12-31）</summary><div class="twrap"><table id="allTable"></table></div></details>
 <details><summary>資料來源與口徑</summary><div>
-<p>股價、P/B、殖利率：2026-12-31 收盤，證交所公布口徑彙整（愛玩股、FinLab、ToAlpha 轉載）。財報：2026 Q3 合併財報（公開資訊觀測站），貨櫃三雄現金流拆解引自股市基友依財報原值計算。本業／業外拆解：2026 前三季合併綜合損益表（公開資訊觀測站 MOPS 財報全文，陽明、正德、中櫃為 MoneyDJ／券商轉載之損益表彙總，子項查不到處已標明）。運價：SCFI 上海航運交易所 2026-12-25、BDI 2026-12-24。展望：BIMCO、Xeneta、Drewry（陽明法說引用）。每股淨值部分由收盤價÷P/B 反推，四捨五入至小數一位；查不到的歷年數字標「—」，不以舊值冒充。</p>
+<p>股價、P/B、殖利率：2026-12-31 收盤，證交所公布口徑彙整（愛玩股、FinLab、ToAlpha 轉載）。財報：2026 Q3 合併財報（公開資訊觀測站），貨櫃三雄現金流拆解引自股市基友依財報原值計算。本業／業外拆解：2026 前三季合併綜合損益表（公開資訊觀測站 MOPS 財報全文，陽明、正德、中櫃為 MoneyDJ／券商轉載之損益表彙總，子項查不到處已標明）。運價：SCFI 上海航運交易所 2026-12-25、BDI 2026-12-24。展望：BIMCO、Xeneta、Drewry（陽明法說引用）。槓桿與淨現金流：2026 Q3 合併財報彙整（ToAlpha 財務結構頁、stockapy 淨負債/EBITDA 與利息保障），推估值已標明。每股淨值部分由收盤價÷P/B 反推，四捨五入至小數一位；查不到的歷年數字標「—」，不以舊值冒充。</p>
 <p>主要來源：<a href="https://stockbuddyletter.com/container-shipping-evergreen-yangming-wanhai-industry-analysis/">貨櫃三雄現金流比較</a>、<a href="https://www.stockfeel.com.tw/%e9%99%bd%e6%98%8e-2609-2026q4-%e6%b3%95%e8%aa%aa%e6%9c%83/">陽明法說整理</a>、<a href="https://www.istock.tw/stock/2637/competitor">航運族群估值表</a>、<a href="https://finlab.finance/stocks/2603">長榮基本面</a>、<a href="https://www.shippingtribune.com/news/shipping/BIMCO+warns+of+significant+container+shipping+oversupply+in+2027+and+2028">BIMCO 2027–28 展望</a>。</p>
 </div></details>
 </section>
@@ -248,6 +251,23 @@ var D=[
 {n:"中櫃",c:"2613",g:"其他",p:20.35,bv:24.5,pb:.83,eps:1.44,div:1,hist:.85,normEps:1.3,payout:.70,full:.95,q:8,r:15,note:"貨櫃場站穩定收租型，配發率高但成長低，合理偏保守。"},
 {n:"益航",c:"2601",g:"其他",p:4.73,bv:10.5,pb:.45,eps:-2.21,div:0,hist:.50,normEps:0,payout:0,full:.70,q:3,r:6,note:"P/B 0.45倍、近四季EPS −2.21元；前三季本業賺2.4億，虧損來自轉投資−2.67億，價值陷阱型便宜，無股利錨。"}
 ];
+
+/* 槓桿風險：負債比% / 淨負債億元(負=淨現金) / 淨負債EBITDA / 利息保障 / FCF億元 / 扣分 / 說明 */
+var L={
+"2603":{debt:37.9,nd:-1024,nde:"淨現金",ic:16.5,fcf:"72（前三季扣船款租賃）",ded:4,note:"淨現金厚，但未付造船款71.9億美元，擴張承諾最大"},
+"2609":{debt:27.2,nd:-1471,nde:"淨現金",ic:10.8,fcf:"315（前三季扣船款租賃）",ded:2,note:"淨現金1,471億全體最厚；租入船占運力47%，租賃負債另計"},
+"2615":{debt:32.8,nd:-875,nde:"淨現金",ic:35.2,fcf:"237（前三季扣船款租賃）",ded:1,note:"槓桿乾淨，風險在景氣EPS不在負債"},
+"2606":{debt:53.8,nd:207,nde:"2.42",ic:4.5,fcf:"87（近四季）",ded:6,note:"負債比全體次高，長約現金流撐償債"},
+"2637":{debt:39.5,nd:142,nde:"1.40",ic:7.2,fcf:"110（近四季）",ded:3,note:"期租鎖價，船貸型槓桿可控"},
+"2605":{debt:22.0,nd:null,nde:"-0.74",ic:21.4,fcf:"約25（前三季推估）",ded:0,note:"淨現金、利息保障高，槓桿不是問題"},
+"2612":{debt:52.5,nd:89,nde:"約3.7（推估）",ic:3.5,fcf:"-24（近四季）",ded:10,note:"擴船靠借錢，FCF為負、淨負債占市值82%"},
+"2617":{debt:32.1,nd:67,nde:"2.14",ic:7.3,fcf:"6（近四季）",ded:4,note:"現金僅3億元，FCF薄，緩衝小"},
+"2641":{debt:35.9,nd:21,nde:"約1.5（推估）",ic:3.2,fcf:"18（近四季，資本支出近零）",ded:5,note:"11艘新船2027起交付，FCF被低資本支出美化"},
+"2607":{debt:30.3,nd:null,nde:"淨現金（推估）",ic:15.4,fcf:"近四季為負（推估）",ded:3,note:"負債低，但FCF轉負要盯"},
+"2636":{debt:56.5,nd:1,nde:"約0.1（推估）",ic:5.6,fcf:"11（近四季）",ded:3,note:"負債比高是應付帳款，淨負債近零"},
+"2613":{debt:67.4,nd:15,nde:"約4.5（推估）",ic:3.1,fcf:"3（近四季）",ded:10,note:"負債比全體最高，不含IFRS16約52%，租賃型槓桿"},
+"2601":{debt:35.5,nd:null,nde:"—（虧損）",ic:1.8,fcf:"11（出表口徑失真）",ded:12,note:"利息保障<2倍、虧損，負債比下降是子公司出表"}
+};
 var YIELD=5.5,FULLM=1;
 function anchors(d){var y=((d.g==="其他")?YIELD-0.5:YIELD)/100;return{hist:d.bv*d.hist,div:d.normEps>0?d.normEps*d.payout/y:null,full:d.bv*d.full*FULLM};}
 function median(a){a=a.filter(function(x){return x!=null}).sort(function(x,y){return x-y});return a[Math.floor(a.length/2)];}
@@ -257,8 +277,8 @@ function compute(){D.forEach(function(d){var a=anchors(d);d.a=a;d.mid=median([a.
  var pbs=Math.max(0,Math.min(20,(1.5-d.pb)/1.1*20));
  var ny=d.normEps>0?d.normEps*d.payout/d.p*100:0;d.ny=ny;
  var ys=Math.max(0,Math.min(20,ny/6*20));
- d.parts=[pos,pbs,ys,d.q,d.r];d.score=Math.round(pos+pbs+ys+d.q+d.r);
- d.tag=d.score>=70?["相對便宜","g"]:d.score>=45?["合理","w"]:["偏貴","b"];
+ d.parts=[pos,pbs,ys,d.q,d.r];d.base=Math.round(pos+pbs+ys+d.q+d.r);d.ded=L[d.c].ded;d.score=Math.max(0,d.base-d.ded);
+ d.tag=d.score>=65?(d.ded>=8?["便宜但槓桿風險高","w"]:["便宜且槓桿可控","g"]):d.score>=45?(d.ded>=8?["合理但槓桿風險高","w"]:["合理","w"]):["偏貴","b"];
  if(d.c==="2615"||d.c==="2605")d.tag=["假便宜／景氣財","b"];
  if(d.c==="2601")d.tag=["價值陷阱","b"];});sorted=D.slice().sort(function(a,b){return b.score-a.score});}
 compute();
@@ -299,10 +319,10 @@ function renderRanges(){document.getElementById("ranges").innerHTML=sorted.map(f
 function renderScores(){document.getElementById("scores").innerHTML=sorted.map(function(d){
  return '<div class="score"><div><div class="rname">'+d.n+'</div><div class="rmeta">'+d.c+' · '+d.g+'</div></div>'+
  '<div class="snum">'+d.score+'</div><div class="sbar"><div class="sfill" style="width:'+d.score+'%"></div><div class="smid"></div></div>'+
- '<div class="snote">'+d.note+'</div></div>';}).join("");
-document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨位置/25</th><th>P/B位階/20</th><th>常態殖利率/20</th><th>獲利品質/15</th><th>財務風險/20</th><th>總分</th></tr>'+
-sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
-"<p>三錨位置依現價距三錨中點距離計分；P/B 位階以 0.4 倍滿分、1.5 倍零分線性換算；常態殖利率以常態股利÷現價、6% 滿分；獲利品質看營益率、業外占比與獲利平穩度；財務風險看負債比、租賃與造船承諾。50 分≈合理。</p>";}
+ '<div class="snote">原分 '+d.base+' − 槓桿扣分 '+d.ded+'（'+L[d.c].note+'）。'+d.note+'</div></div>';}).join("");
+document.getElementById("scoreDetail").innerHTML='<div class="twrap"><table><tr><th>公司</th><th>三錨/25</th><th>P/B/20</th><th>殖利率/20</th><th>品質/15</th><th>財務/20</th><th>原分</th><th>槓桿扣分</th><th>總分</th></tr>'+
+sorted.map(function(d){return "<tr><td>"+d.n+"</td>"+d.parts.map(function(x){return "<td>"+x.toFixed(1)+"</td>"}).join("")+"<td>"+d.base+"</td><td>-"+d.ded+"</td><td><b>"+d.score+"</b></td></tr>"}).join("")+"</table></div>"+
+"<p>三錨位置依現價距三錨中點距離計分；P/B 位階以 0.4 倍滿分、1.5 倍零分線性換算；常態殖利率以常態股利÷現價、6% 滿分；獲利品質看營益率、業外占比與獲利平穩度；財務風險看負債比、租賃與造船承諾。50 分≈合理。槓桿扣分固定：淨負債/EBITDA &gt;3 倍、利息保障 &lt;3 倍、扣資本支出後 FCF 為負各重扣，淨現金且三項過關扣 0–3 分；拉滑桿只重算三錨與原分，扣分不變。</p>";}
 /* cards */
 var groups=["貨櫃","散裝","其他"];
 function renderCards(){document.getElementById("cardGrid").innerHTML=groups.map(function(g){
@@ -338,7 +358,10 @@ document.getElementById("opnonRows").innerHTML=D.slice().sort(function(a,b){
  '<div class="rhead"><span class="rprice">本業 '+d.o.op.toFixed(1)+' 億 · 業外 '+(d.o.non>=0?"+":"")+d.o.non.toFixed(1)+' 億</span>'+
  '<span class="tag '+(sh==null||sh>=30?"b":sh>=12?"w":"g")+'">'+(sh==null?"稅前為負":"業外占稅前 "+sh.toFixed(0)+"%")+' · '+d.o.v+'</span></div>'+bar+
  '<div class="rnote">稅前淨利 '+d.o.pre.toFixed(1)+' 億。主要業外：'+d.o.items+'。</div></div></div>';}).join("");
-function renderAll(){compute();renderRanges();renderScores();renderCards();
+
+function renderLev(){document.getElementById("levTable").innerHTML="<tr><th>公司</th><th>負債比</th><th>淨負債（億）</th><th>淨負債/EBITDA</th><th>利息保障</th><th>FCF（億）</th><th>扣分</th><th>判讀</th></tr>"+
+sorted.map(function(d){var l=L[d.c];return "<tr><td>"+d.n+" "+d.c+"</td><td>"+l.debt+"%</td><td>"+(l.nd==null?"—":(l.nd<0?"淨現金 "+(-l.nd):l.nd))+"</td><td>"+l.nde+"</td><td>"+l.ic+" 倍</td><td>"+l.fcf+"</td><td><b>-"+l.ded+"</b></td><td style='white-space:normal;text-align:left'>"+l.note+"</td></tr>"}).join("");}
+function renderAll(){compute();renderRanges();renderScores();renderCards();renderLev();
  document.getElementById("allTable").innerHTML="<tr><th>公司</th><th>分類</th><th>收盤</th><th>每股淨值</th><th>P/B</th><th>近四季EPS</th><th>2025股利</th><th>殖利率</th><th>評分</th></tr>"+
  D.map(function(d){return "<tr><td>"+d.n+" "+d.c+"</td><td>"+d.g+"</td><td>"+d.p+"</td><td>"+d.bv.toFixed(1)+"</td><td>"+d.pb.toFixed(2)+"</td><td>"+d.eps.toFixed(2)+"</td><td>"+d.div+"</td><td>"+(d.div/d.p*100).toFixed(2)+"%</td><td>"+d.score+"</td></tr>"}).join("");}
 renderAll();
