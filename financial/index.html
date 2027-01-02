@@ -314,7 +314,12 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
 .pr-val b{font-size:15px}
 .pr-val small{display:block;color:var(--muted);font-size:12px}
 @media(max-width:640px){
- .pr-row{grid-template-columns:1fr auto;gap:4px 10px}
+ /* 名稱欄固定寬、數值欄 minmax(0,1fr)：右欄長說明只能在自己欄內換行，
+    不能用 auto 欄寬把名稱擠成直排（2027-01-02 手機版跑版修正） */
+ .pr-row{grid-template-columns:104px minmax(0,1fr);gap:4px 10px}
+ .pr-row .pn{white-space:nowrap}
+ .pr-val{min-width:0}
+ .pr-val small{overflow-wrap:anywhere}
  .pr-track{grid-column:1/-1;order:3}
  .pr-ctrl input[type=range]{width:120px}
 }
@@ -334,6 +339,7 @@ html[data-theme="dark"] .pr-band{border-color:#5aa9e6}
  #rescore td:nth-child(3){grid-column:1/-1;text-align:left;min-width:0;color:var(--muted);font-size:13px}
 }
 </style>
+<link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
 <link rel="icon" href="data:,">
