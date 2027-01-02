@@ -36,62 +36,93 @@
     font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
     font-variant-numeric: tabular-nums; font-size:16px; line-height:1.5;
   }
-  main { max-width:1024px; margin:0 auto; padding:12px 14px 40px; }
-  button, summary, input[type="range"] { min-height:36px; }
+  main { max-width:1180px; margin:0 auto; padding:0 14px 40px; }
+  button, summary { min-height:44px; }
   button { font:inherit; cursor:pointer; }
   a { color:var(--accent); }
-  .topbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-  .home-link { display:inline-flex; align-items:center; min-height:36px; padding:0 4px; font-weight:700; text-decoration:none; }
+  /* P0：sticky 頂欄，產業分頁單列橫捲 */
+  .topbar { position:sticky; top:0; z-index:60; display:flex; flex-wrap:nowrap; align-items:center; gap:6px;
+    background:var(--bg); padding:8px 0; border-bottom:1px solid var(--border); }
+  .home-link { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 6px; font-weight:800; text-decoration:none; white-space:nowrap; }
   .home-link:hover { text-decoration:underline; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
-  .tab-btn { border:1px solid var(--border); background:var(--surface); color:var(--text);
-    border-radius:999px; padding:8px 16px; font-weight:700; }
+  .tabs { flex:1; min-width:0; display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab-btn { flex:none; border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:999px; padding:8px 18px; font-weight:700; white-space:nowrap; }
   .tab-btn[aria-selected="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-  .theme-btn { margin-left:auto; border:1px solid var(--border); background:var(--surface); color:var(--text);
-    border-radius:999px; padding:8px 12px; font-size:14px; }
-  h1 { font-size:22px; margin:14px 0 2px; }
-  .subtitle { color:var(--dim); font-size:14px; margin:0; }
-  .price-bar { margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
-    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; }
-  .update-btn { border:0; border-radius:999px; padding:10px 20px; font-weight:800;
+  .theme-btn { flex:none; width:44px; height:44px; padding:0; border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:999px; font-size:18px; line-height:1; }
+  .head-line { display:flex; align-items:baseline; gap:10px; margin-top:10px; min-width:0; }
+  h1 { flex:none; font-size:20px; margin:0; }
+  .subtitle { flex:1; min-width:0; color:var(--dim); font-size:13px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* P0：股價狀態單行，說明收合 */
+  .price-bar { position:relative; margin-top:8px; display:flex; flex-wrap:nowrap; align-items:center; gap:8px;
+    background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:6px 8px 6px 14px; }
+  .update-btn { flex:none; border:0; border-radius:999px; padding:8px 18px; font-weight:800;
     background:var(--accent); color:var(--on-accent); }
   .update-btn:disabled { opacity:.6; cursor:default; }
-  .price-status { min-width:0; font-size:14px; }
-  .price-status .main-line { font-weight:700; }
-  .price-status .sub-line { color:var(--dim); font-size:13px; }
-  .price-status .err-line { color:var(--warn-text); font-weight:700; font-size:13px; }
-  .tab-body { margin-top:16px; display:flex; flex-direction:column; gap:16px; }
-  h2 { font-size:18px; margin:0; }
-  .concl-note { color:var(--dim); font-size:13px; margin:2px 0 0; }
-  .detail-link { display:inline-block; padding:6px 0; font-weight:700; }
-  .concl-grid { margin-top:8px; display:grid; gap:8px; }
-  @media (min-width:640px) { .concl-grid { grid-template-columns:repeat(3,1fr); } }
-  .concl-box { border:1px solid var(--border); border-radius:12px; padding:12px; }
+  .price-status { flex:1; min-width:0; font-size:14px; }
+  .price-status .main-line { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .price-details { flex:none; }
+  .price-details summary { display:flex; align-items:center; padding:0 8px; cursor:pointer; list-style:none;
+    font-size:14px; font-weight:700; color:var(--accent); }
+  .price-details summary::-webkit-details-marker { display:none; }
+  .price-panel { position:absolute; right:0; top:calc(100% + 6px); z-index:70;
+    width:min(380px, calc(100vw - 28px)); background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:12px 14px; box-shadow:0 10px 30px rgba(0,0,0,.18); font-size:13.5px; line-height:1.65; }
+  .price-panel .sub-line { color:var(--dim); }
+  .price-panel .err-line { color:var(--warn-text); font-weight:700; margin-top:6px; }
+  .tab-body { margin-top:12px; display:flex; flex-direction:column; gap:12px; }
+  h2 { font-size:17px; margin:0; }
+  .concl-note { color:var(--dim); font-size:13px; line-height:1.6; margin:4px 0 0; }
+  .detail-link { display:inline-flex; align-items:center; min-height:44px; padding:4px 0; font-weight:700; }
+  .concl-grid { display:grid; gap:8px; }
+  @media (min-width:760px) { .concl-grid { grid-template-columns:repeat(3,1fr); } }
+  .concl-box { border:1px solid var(--border); border-radius:14px; padding:10px 12px; }
   .concl-box.good { background:var(--good); } .concl-box.warn { background:var(--warn); } .concl-box.bad { background:var(--bad); }
-  .concl-box .t { font-weight:800; } .concl-box .n { margin-top:4px; font-weight:700; }
-  .concl-box p { margin:4px 0 0; font-size:13.5px; line-height:1.6; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; }
+  .concl-box .t { font-weight:800; } .concl-box .n { margin-top:2px; font-weight:700; }
+  .concl-box p { margin:4px 0 0; font-size:13px; line-height:1.6; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
   .card p.desc { color:var(--dim); font-size:14px; line-height:1.65; margin:4px 0 0; }
   .scatter-note { color:var(--dim); font-size:13px; margin:4px 0 0; }
-  svg.scatter { width:100%; height:auto; display:block; }
-  .sliders { margin-top:12px; display:flex; flex-direction:column; gap:8px; background:var(--chip); border-radius:12px; padding:12px; }
-  .slider-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
-  .slider-row label { min-width:112px; font-weight:700; }
-  .slider-row input[type="range"] { flex:1; min-width:144px; accent-color:var(--now); }
-  .slider-row .val { font-weight:700; color:var(--accent); }
+  svg.scatter { width:100%; max-width:620px; height:auto; display:block; margin:0 auto; }
+  .scatter-pt { cursor:pointer; }
+  .scatter-pt:focus { outline:none; }
+  .scatter-pt:focus circle, .scatter-pt:hover circle { stroke:var(--accent); stroke-width:2; }
+  /* P1：滑桿卡（結論與位置圖之間） */
+  .sliders-card { padding:10px 16px; }
+  .sliders { margin-top:6px; display:flex; flex-direction:column; gap:2px; background:var(--chip); border-radius:12px; padding:6px 12px; }
+  .slider-row { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; min-height:44px; }
+  .slider-row label { min-width:96px; font-weight:700; }
+  .slider-row input[type="range"] { flex:1; min-width:140px; height:44px; accent-color:var(--now); }
+  .slider-row .val { font-weight:700; color:var(--accent); font-size:14px; }
   .reset-btn { align-self:flex-start; border:0; background:none; padding:4px 0; font-size:14px;
     font-weight:700; color:var(--accent); text-decoration:underline; }
-  .legend { margin-top:12px; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13px; color:var(--dim); }
+  .reset-btn:disabled { opacity:.45; cursor:default; text-decoration:none; }
+  .legend { margin-top:10px; display:flex; flex-wrap:wrap; gap:4px 16px; font-size:13px; color:var(--dim); }
   .legend .sw { display:inline-block; vertical-align:middle; margin-right:4px; }
-  .row { border-bottom:1px solid var(--border); padding:12px 0; }
-  .row:last-child { border-bottom:0; }
-  .row-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }
+  /* P1：區間＋評分合併單列 */
+  .sec-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+  .sec-head h2 { flex:1; min-width:180px; }
+  .sort-toggle { display:flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; }
+  .sort-btn { border:0; background:var(--surface); color:var(--text); padding:8px 16px; font-size:14px; white-space:nowrap; }
+  .sort-btn[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); font-weight:800; }
+  .rows-grid { display:grid; gap:0 32px; }
+  @media (min-width:920px) { .rows-grid { grid-template-columns:1fr 1fr; } }
+  .row { border-bottom:1px solid var(--border); padding:12px 0; scroll-margin-top:76px; border-radius:8px; }
+  .row.highlight { background:color-mix(in srgb, var(--accent) 12%, transparent); outline:2px solid var(--accent); outline-offset:-2px; }
+  .row-head { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+  .score-cell { display:inline-flex; align-items:center; gap:8px; }
+  .score-num { font-size:22px; font-weight:800; color:var(--accent); min-width:36px; text-align:right; }
+  .score-bar { position:relative; width:76px; height:8px; border-radius:999px; background:var(--chip); }
+  .score-bar > span.fill { display:block; height:100%; border-radius:999px; }
+  .score-bar > span.tick { position:absolute; top:-3px; width:2px; height:14px; background:var(--dim); opacity:.75; }
   .row-head .name { font-size:16px; font-weight:800; }
   .row-head .meta { font-size:13px; color:var(--dim); }
   .row-head .meta b { color:var(--text); }
-  .row-head .right { margin-left:auto; display:flex; align-items:center; gap:8px; }
-  .row-sub { font-size:13px; color:var(--dim); }
-  .row-note { font-size:13px; color:var(--dim); line-height:1.6; margin:2px 0 0; }
+  .row-head .right { margin-left:auto; display:inline-flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; }
+  .row-sub { font-size:13px; color:var(--dim); margin-top:2px; }
+  .row-note { font-size:13px; color:var(--dim); line-height:1.6; margin:4px 0 0; }
   .pill { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:700; white-space:nowrap; }
   .pill.good { background:var(--good); color:var(--good-text); }
   .pill.warn { background:var(--warn); color:var(--warn-text); }
@@ -113,49 +144,52 @@
   .pr-lab { position:absolute; transform:translateX(-50%); font-size:12px; font-weight:700; line-height:18px; white-space:nowrap; }
   .pr-lab.tk-hist { color:var(--hist); } .pr-lab.tk-div { color:var(--div); } .pr-lab.tk-full { color:var(--full); }
   .foot-note { color:var(--dim); font-size:13px; margin-top:8px; }
-  .score-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; border-bottom:1px solid var(--border); padding:10px 0; }
-  .score-row:last-child { border-bottom:0; }
-  .score-row .name { min-width:96px; font-weight:800; }
-  .score-row .name .code { font-size:12px; font-weight:400; color:var(--dim); }
-  .score-row .score { font-size:20px; font-weight:800; color:var(--accent); }
-  .score-bar { height:8px; min-width:64px; flex:1; overflow:hidden; border-radius:999px; background:var(--chip); }
-  .score-bar > span { display:block; height:100%; border-radius:999px; }
-  .score-row .meta { font-size:13px; color:var(--dim); }
-  .score-row .verdict { width:100%; font-size:13px; color:var(--dim); }
   details.card summary { cursor:pointer; font-weight:800; display:flex; align-items:center; }
-  .detail-list { margin-top:12px; display:flex; flex-direction:column; gap:12px; font-size:14px; line-height:1.65; }
+  .detail-list { margin-top:12px; display:grid; gap:12px 32px; font-size:14px; line-height:1.65; }
+  @media (min-width:920px) { .detail-list { grid-template-columns:1fr 1fr; } }
   .detail-item { border-bottom:1px solid var(--border); padding-bottom:12px; }
-  .detail-item:last-child { border-bottom:0; }
   .detail-item .lines { margin-top:4px; display:grid; gap:2px; font-size:13.5px; }
   .detail-item .dim, .detail-list .dim { color:var(--dim); }
-  .page-foot { margin-top:24px; color:var(--dim); font-size:13px; line-height:1.65; }
+  .page-foot { margin-top:20px; color:var(--dim); font-size:13px; line-height:1.65; }
+  @media (max-width:640px) {
+    .card { padding:12px; } .sliders-card { padding:10px 12px; }
+    .score-bar { width:56px; } .row-head .right { margin-left:0; }
+    .slider-row label { min-width:84px; }
+  }
 </style>
 </head>
 <body>
 <main>
   <div class="topbar">
-    <a class="home-link" href="../">← 回主頁</a>
+    <a class="home-link" href="../" aria-label="回主頁">← 主頁</a>
     <div class="tabs" role="tablist" aria-label="產業分頁">
-      <button type="button" class="tab-btn" id="tab-fin" role="tab" aria-selected="true">金融（13 金控）</button>
-      <button type="button" class="tab-btn" id="tab-ship" role="tab" aria-selected="false">航運（13 家）</button>
-      <button type="button" class="tab-btn" id="tab-retail" role="tab" aria-selected="false">通路零售（13 家）</button>
-      <button type="button" class="tab-btn" id="tab-sports" role="tab" aria-selected="false">運動（13 家）</button>
-      <button type="button" class="tab-btn" id="tab-cons" role="tab" aria-selected="false">營建（13 家）</button>
-      <button type="button" class="tab-btn" id="tab-tele" role="tab" aria-selected="false">電信公用（13 家）</button>
+      <button type="button" class="tab-btn" id="tab-fin" role="tab" aria-selected="true" aria-label="金融（13 金控）">金融</button>
+      <button type="button" class="tab-btn" id="tab-ship" role="tab" aria-selected="false" aria-label="航運（13 家）">航運</button>
+      <button type="button" class="tab-btn" id="tab-retail" role="tab" aria-selected="false" aria-label="通路零售（13 家）">零售</button>
+      <button type="button" class="tab-btn" id="tab-sports" role="tab" aria-selected="false" aria-label="運動（13 家）">運動</button>
+      <button type="button" class="tab-btn" id="tab-cons" role="tab" aria-selected="false" aria-label="營建（13 家）">營建</button>
+      <button type="button" class="tab-btn" id="tab-tele" role="tab" aria-selected="false" aria-label="電信公用（13 家）">電信</button>
     </div>
-    <button type="button" class="theme-btn" id="theme-btn" aria-label="切換深色模式">深色</button>
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="切換深色模式">☾</button>
   </div>
 
-  <h1>產業報告每日版</h1>
-  <p class="subtitle">六個產業各 13 家：按「更新股價」抓最近收盤價，位置圖、三錨區間與評分即時重算。除金融外，評分已扣槓桿風險與淨現金流（固定扣分，滑桿不變）。細節點各分頁的詳細報告。</p>
+  <div class="head-line">
+    <h1>產業報告每日版</h1>
+    <p class="subtitle">六產業各 13 家 · 收盤價重算位置、區間與評分</p>
+  </div>
 
   <div class="price-bar">
     <button type="button" class="update-btn" id="update-btn">更新股價</button>
     <div class="price-status" aria-live="polite">
       <div class="main-line" id="price-main">讀取股價中…</div>
-      <div class="sub-line" id="price-sub">財報假設基準 2026 前三季（金融含自結前 11 月），股價更新不改變假設</div>
-      <div class="err-line" id="price-err" role="status" hidden></div>
     </div>
+    <details class="price-details">
+      <summary>說明</summary>
+      <div class="price-panel">
+        <div class="sub-line" id="price-sub">六個產業各 13 家：按「更新股價」抓最近收盤價，位置圖、三錨區間與評分即時重算。除金融外，評分已扣槓桿風險與淨現金流（固定扣分，滑桿不變）。財報假設基準 2026 前三季（金融含自結前 11 月），股價更新不改變假設。細節點各分頁的詳細報告。</div>
+        <div class="err-line" id="price-err" role="status" hidden></div>
+      </div>
+    </details>
   </div>
 
   <div class="tab-body" id="tab-body"></div>
@@ -193,6 +227,7 @@ var shipMedian = function (a) {
 /* ---------- 狀態 ---------- */
 var state = {
   tab: "fin",
+  sort: "score",     // 合併列排序：score 依評分 / dist 依距中點
   prices: {},        // code -> {price, prevClose}
   priceDate: null,   // 證交所資料日期（西元 YYYY-MM-DD）
   finR: 4.0, finMult: 1.2,
@@ -353,59 +388,70 @@ function legendHtml(bandText, histText, divText, fullText) {
     "<span>" + bandText + "</span></div>";
 }
 
-function scatterHtml(points, xLabel, yLabel, note) {
-  var W = 360, H = 250, L = 34, R = 16, T = 22, B = 34;
+function scatterHtml(points, xLabel, yLabel, note, refs) {
+  var W = 360, H = 252, L = 40, R = 30, T = 30, B = 44;
   var xs = points.map(function (p) { return p.x; });
   var ys = points.map(function (p) { return p.y; });
   var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
   var y0 = Math.min.apply(null, ys.concat([0])), y1 = Math.max.apply(null, ys);
-  var xPad = (x1 - x0) * 0.14 || 1, yPad = (y1 - y0) * 0.18 || 1;
+  var xPad = (x1 - x0) * 0.16 || 1, yPad = (y1 - y0) * 0.2 || 1;
   var X = function (v) { return L + ((v - (x0 - xPad)) / (x1 - x0 + 2 * xPad)) * (W - L - R); };
   var Y = function (v) { return H - B - ((v - (y0 - yPad)) / (y1 - y0 + 2 * yPad)) * (H - T - B); };
   var color = function (c) { return c === "good" ? "var(--good-text)" : c === "warn" ? "var(--warn-text)" : "var(--bad-text)"; };
   var tickVals = function (a, b) { return [0, 1, 2, 3].map(function (i) { return a + ((b - a) * i) / 3; }); };
   var tickFmt = function (v) { return Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(1); };
   var labels = points.map(function (p) {
-    return { label: p.label, cls: p.cls, px: X(p.x), py: Y(p.y), lx: X(p.x), ly: Y(p.y) - 9 };
+    return { label: p.label, code: p.code, cls: p.cls, px: X(p.x), py: Y(p.y),
+      lx: X(p.x), ly: Y(p.y) - 9, hw: p.label.length * 4.8 + 1 };
   });
-  for (var iter = 0; iter < 80; iter++) {
+  for (var iter = 0; iter < 160; iter++) {
     for (var i = 0; i < labels.length; i++) {
       for (var j = i + 1; j < labels.length; j++) {
         var a = labels[i], b = labels[j];
         var dx = b.lx - a.lx, dy = b.ly - a.ly;
-        if (Math.abs(dx) < 44 && Math.abs(dy) < 13) {
-          var push = (13 - Math.abs(dy)) / 2 + 0.5;
-          var dir = dy >= 0 ? 1 : -1;
-          a.ly -= push * dir; b.ly += push * dir;
-          if (Math.abs(dx) < 30) { a.lx -= 1.2; b.lx += 1.2; }
+        var needX = a.hw + b.hw, needY = 11.5;
+        if (Math.abs(dx) < needX && Math.abs(dy) < needY) {
+          var pushY = (needY - Math.abs(dy)) / 2 + 0.4;
+          var dirY = dy >= 0 ? 1 : -1;
+          a.ly -= pushY * dirY; b.ly += pushY * dirY;
+          var pushX = Math.min((needX - Math.abs(dx)) / 2, 3);
+          var dirX = dx >= 0 ? 1 : -1;
+          a.lx -= pushX * dirX * 0.35; b.lx += pushX * dirX * 0.35;
         }
       }
     }
     labels.forEach(function (l) {
-      l.lx = clamp(l.lx, L + 16, W - R - 16);
-      l.ly = clamp(l.ly, T - 8, H - B - 4);
-      l.lx += (l.px - l.lx) * 0.04;
-      l.ly += (l.py - 9 - l.ly) * 0.04;
+      l.lx = clamp(l.lx, L + l.hw - 6, W - R - l.hw + 6);
+      l.ly = clamp(l.ly, T - 14, H - B - 3);
+      l.lx += (l.px - l.lx) * 0.03;
+      l.ly += (l.py - 9 - l.ly) * 0.03;
     });
   }
-  var s = '<svg class="scatter" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="位置圖：橫軸' + xLabel + "，縱軸" + yLabel + '">';
+  var s = '<svg class="scatter" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="位置圖：橫軸' + xLabel + "，縱軸" + yLabel + '。點公司名可跳到該公司列。">';
   tickVals(y0, y1).forEach(function (v) {
     s += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (W - R) + '" y2="' + Y(v) + '" stroke="var(--border)" stroke-dasharray="2 4" opacity="0.6"/>' +
-      '<text x="' + (L - 4) + '" y="' + (Y(v) + 3.5) + '" text-anchor="end" font-size="10" fill="var(--dim)">' + tickFmt(v) + "</text>";
+      '<text x="' + (L - 5) + '" y="' + (Y(v) + 3.5) + '" text-anchor="end" font-size="10" fill="var(--dim)">' + tickFmt(v) + "</text>";
   });
   tickVals(x0, x1).forEach(function (v) {
-    s += '<text x="' + X(v) + '" y="' + (H - B + 14) + '" text-anchor="middle" font-size="10" fill="var(--dim)">' + tickFmt(v) + "</text>";
+    s += '<text x="' + clamp(X(v), L + 8, W - R - 8) + '" y="' + (H - B + 15) + '" text-anchor="middle" font-size="10" fill="var(--dim)">' + tickFmt(v) + "</text>";
+  });
+  (refs || []).forEach(function (r) {
+    if (r.value < x0 - xPad || r.value > x1 + xPad) return;
+    s += '<line x1="' + X(r.value) + '" y1="' + (T - 12) + '" x2="' + X(r.value) + '" y2="' + (H - B) +
+      '" stroke="var(--dim)" stroke-dasharray="4 3" opacity="0.65"/>' +
+      '<text x="' + X(r.value) + '" y="' + (T - 16) + '" text-anchor="middle" font-size="9.5" fill="var(--dim)">' + r.label + "</text>";
   });
   s += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="var(--border)"/>' +
-    '<line x1="' + L + '" y1="' + (T - 10) + '" x2="' + L + '" y2="' + (H - B) + '" stroke="var(--border)"/>' +
-    '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + xLabel + "</text>" +
-    '<text x="2" y="12" font-size="11" fill="var(--dim)">' + yLabel + "</text>";
+    '<line x1="' + L + '" y1="' + (T - 12) + '" x2="' + L + '" y2="' + (H - B) + '" stroke="var(--border)"/>' +
+    '<text x="' + (W - R + 14) + '" y="' + (H - 6) + '" text-anchor="end" font-size="10.5" fill="var(--dim)">' + xLabel + "</text>" +
+    '<text x="2" y="12" font-size="10.5" fill="var(--dim)">' + yLabel + "</text>";
   labels.forEach(function (p) {
-    if (Math.abs(p.ly - (p.py - 9)) > 7) {
+    if (Math.abs(p.ly - (p.py - 9)) > 7 || Math.abs(p.lx - p.px) > 14) {
       s += '<line x1="' + p.px + '" y1="' + p.py + '" x2="' + p.lx + '" y2="' + (p.ly + 3) + '" stroke="var(--dim)" stroke-width="0.7" opacity="0.6"/>';
     }
-    s += '<circle cx="' + p.px + '" cy="' + p.py + '" r="5" fill="' + color(p.cls) + '" opacity="0.85"/>' +
-      '<text x="' + p.lx + '" y="' + p.ly + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text)">' + p.label + "</text>";
+    s += '<g class="scatter-pt" data-code="' + p.code + '" tabindex="0" role="button" aria-label="跳到' + p.label + '列">' +
+      '<circle cx="' + p.px + '" cy="' + p.py + '" r="5" fill="' + color(p.cls) + '" opacity="0.85"/>' +
+      '<text x="' + p.lx + '" y="' + p.ly + '" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text)">' + p.label + "</text></g>";
   });
   s += "</svg><p class=\"scatter-note\">" + note + "</p>";
   return s;
@@ -418,6 +464,39 @@ function conclBoxHtml(title, cls, namesId, text) {
 function setNames(id, list, nameFn) {
   var el = document.getElementById(id);
   if (el) el.textContent = list.length ? list.map(nameFn).join("、") : "（目前無）";
+}
+
+/* ---------- P1 合併列：評分＋區間同一列 ---------- */
+function sortedCalcs(calcs) {
+  var arr = calcs.slice();
+  if (state.sort === "dist") arr.sort(function (a, b) { return a.dist - b.dist; });
+  else arr.sort(function (a, b) { return b.score - a.score; });
+  return arr;
+}
+function sortToggleHtml() {
+  return '<div class="sort-toggle" role="group" aria-label="排序方式">' +
+    '<button type="button" class="sort-btn" data-sort="score" aria-pressed="' + (state.sort === "score") + '">依評分</button>' +
+    '<button type="button" class="sort-btn" data-sort="dist" aria-pressed="' + (state.sort === "dist") + '">依距中點</button></div>';
+}
+function scoreBarHtml(score, cls, thresholds, colorLo) {
+  var lo = colorLo === undefined ? thresholds[0] : colorLo;
+  var barColor = score >= thresholds[1] ? "var(--good-text)" : score >= lo ? "var(--warn-text)" : "var(--bad-text)";
+  var ticks = (thresholds || []).map(function (t) {
+    return '<span class="tick" style="left:' + t + '%" title="' + t + ' 分門檻"></span>';
+  }).join("");
+  return '<span class="score-cell"><span class="score-num">' + score + '</span>' +
+    '<span class="score-bar" role="img" aria-label="評分 ' + score + ' 分"><span class="fill" style="width:' +
+    clamp(score, 0, 100) + '%;background:' + barColor + '"></span>' + ticks + "</span></span>";
+}
+function companyRowHtml(o) {
+  return '<div class="row" id="row-' + o.code + '"><div class="row-head">' +
+    scoreBarHtml(o.score, o.cls, o.thresholds, o.colorLo) +
+    '<span class="name">' + o.name + "</span>" +
+    '<span class="meta">' + o.code + (o.grp ? " · " + o.grp : "") + " · 現價 <b>" + fmtPrice(o.price) + "</b>" + chgHtml(o.code) + "</span>" +
+    '<span class="right"><b>' + fmt(o.lo) + "–" + fmt(o.hi) + ' 元</b><span class="pill ' + o.cls + '">' + o.tag + "</span></span></div>" +
+    '<div class="row-sub">' + o.meta + "</div>" +
+    rangeChartHtml(o.lo, o.hi, o.price, o.ticks, !!o.hatch, o.aria) +
+    (o.note ? '<p class="row-note">' + o.note + "</p>" : "") + "</div>";
 }
 
 /* ---------- 金融股分頁 ---------- */
@@ -435,10 +514,7 @@ function finSkeleton() {
       conclBoxHtml("假便宜與偏貴，別被帳面騙", "bad", "fin-names-bad",
         "台新新光、玉山商譽撐起淨值，帳面便宜是假的；富邦、元大品質好但價格已反映。") +
     "</div></section>" +
-  '<section aria-label="位置圖" class="card"><h2>位置圖：評分 × 常態殖利率</h2><div id="fin-scatter"></div></section>' +
-  '<section aria-label="股價區間推估" class="card">' +
-    "<h2>股價區間推估：13 家金控，現價落在哪</h2>" +
-    '<p class="desc">三把尺交叉估價——歷史 P/B、股利、全貌淨值（扣 AC、扣商譽、加 CSM）——取中位數帶當綜合區間；股利只算常態部分，一次性 FVOCI 處分增額只加一次。斜紋帶＝商譽墊高、帳面口徑不可比（台新新光、玉山），位置不代表便宜。區間是推估、不是目標價。</p>' +
+  '<section aria-label="假設滑桿" class="card sliders-card"><h2>假設滑桿（即時重算）</h2>' +
     '<div class="sliders">' +
       '<div class="slider-row"><label for="fin-r">要求殖利率</label>' +
       '<input id="fin-r" type="range" min="3" max="5" step="0.1" value="' + state.finR + '" aria-label="要求殖利率">' +
@@ -446,21 +522,22 @@ function finSkeleton() {
       '<div class="slider-row"><label for="fin-mult">全貌淨值倍數</label>' +
       '<input id="fin-mult" type="range" min="0.8" max="1.6" step="0.1" value="' + state.finMult + '" aria-label="全貌淨值倍數">' +
       '<span class="val" id="fin-mult-val"></span></div>' +
-      '<button type="button" class="reset-btn" id="fin-reset" hidden>回到報告假設（4.0%／1.2 倍）</button>' +
+      '<button type="button" class="reset-btn" id="fin-reset" >回到報告假設（4.0%／1.2 倍）</button>' +
     "</div>" +
+  '</section>' +
+  '<section aria-label="位置圖" class="card"><h2>位置圖：評分 × 常態殖利率</h2><div id="fin-scatter"></div></section>' +
+  '<section aria-label="區間與評分" class="card">' +
+    '<div class="sec-head"><h2>區間與評分：13 家金控，現價落在哪</h2>' + sortToggleHtml() + "</div>" +
+    '<p class="desc">三把尺交叉估價——歷史 P/B、股利、全貌淨值（扣 AC、扣商譽、加 CSM）——取中位數帶當綜合區間；股利只算常態部分，一次性 FVOCI 處分增額只加一次。斜紋帶＝商譽墊高、帳面口徑不可比（台新新光、玉山），位置不代表便宜。區間是推估、不是目標價。評分權重：三錨位置 25、全貌 P/B 30、常態殖利率 15、歷史位階/ROE 15、風險品質 15；前三項隨股價與滑桿重算，後兩項維持報告基準（校準使基準價下總分與原報告一致）。</p>' +
     legendHtml("框＝綜合區間（中位數帶）") +
-    '<div id="fin-rows"></div>' +
+    '<div class="rows-grid" id="fin-rows"></div>' +
     '<p class="foot-note">每條線是該把尺估價的中點，線下同色小字標明是哪把尺與其價位，和現價對照即是價差；某家少一條線＝該尺缺席（合庫、元大無歷史錨；台新新光、玉山全貌錨不進中位數）。</p>' +
   "</section>" +
-  '<section aria-label="綜合評分排序" class="card"><h2>綜合評分排序（即時重算）</h2>' +
-    '<p class="desc">權重：三錨位置 25、全貌 P/B 30、常態殖利率 15、歷史位階/ROE 15、風險品質 15。前三項隨股價與滑桿重算，後兩項維持報告基準（校準使基準價下總分與原報告一致）。</p>' +
-    '<div id="fin-scores"></div></section>' +
   '<details class="card"><summary>明細展開：逐家三錨與假設</summary><div class="detail-list" id="fin-detail"></div></details>';
 }
 
 function updateFin() {
   var calcs = FIN.map(function (co) { return finCompute(co, priceOf(co.code, co.price), state.finR, state.finMult); });
-  var byDist = calcs.slice().sort(function (a, b) { return a.dist - b.dist; });
   var byScore = calcs.slice().sort(function (a, b) { return b.score - a.score; });
   var nameFn = function (c) { return c.co.name + " " + c.score; };
   setNames("fin-names-good", byScore.filter(function (c) { return c.score >= 60; }), nameFn);
@@ -469,37 +546,28 @@ function updateFin() {
 
   document.getElementById("fin-scatter").innerHTML = scatterHtml(
     calcs.map(function (c) {
-      return { x: c.score, y: c.ny, label: c.co.name, cls: c.score >= 60 ? "good" : c.score >= 35 ? "warn" : "bad" };
+      return { x: c.score, y: c.ny, label: c.co.name, code: c.co.code, cls: c.score >= 60 ? "good" : c.score >= 35 ? "warn" : "bad" };
     }),
     "綜合評分（越右越便宜）→", "常態殖利率 %",
-    "右上最好。常態殖利率＝常態股利÷現價（一次性處分增額不計入）；評分隨股價與下方滑桿即時重算。"
+    "右上最好；虛線為 35／60 分門檻。常態殖利率＝常態股利÷現價（一次性處分增額不計入）；評分隨股價與上方滑桿即時重算。點公司名跳到該列。",
+    [{ value: 35, label: "35" }, { value: 60, label: "60" }]
   );
 
-  document.getElementById("fin-rows").innerHTML = byDist.map(function (c) {
+  document.getElementById("fin-rows").innerHTML = sortedCalcs(calcs).map(function (c) {
     var ticks = [];
     if (c.aHist) ticks.push({ ch: "歷", cls: "hist", value: (c.aHist[0] + c.aHist[1]) / 2 });
     ticks.push({ ch: "股", cls: "div", value: (c.aDiv[0] + c.aDiv[1]) / 2 });
     if (c.aFull) ticks.push({ ch: "全", cls: "full", value: (c.aFull[0] + c.aFull[1]) / 2 });
-    return '<div class="row"><div class="row-head">' +
-      '<span class="name">' + c.co.name + "</span>" +
-      '<span class="meta">' + c.co.code + " · 現價 <b>" + fmtPrice(c.price) + "</b>" + chgHtml(c.co.code) + "</span>" +
-      '<span class="right"><b>' + fmt(c.lo) + "–" + fmt(c.hi) + ' 元</b><span class="pill ' + c.cls + '">' + c.verdict + "</span></span></div>" +
-      '<div class="row-sub">距中點 ' + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "%" +
-      (c.spread >= 1.5 ? " · 三錨分歧大（中點最高/最低 " + fmt(c.spread) + " 倍）" : "") +
-      (c.co.warn ? " · " + c.co.warn : "") + "</div>" +
-      rangeChartHtml(c.lo, c.hi, c.price, ticks, !!c.co.hatch,
-        c.co.name + "綜合區間 " + fmt(c.lo) + " 到 " + fmt(c.hi) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.verdict) +
-      "</div>";
-  }).join("");
-
-  document.getElementById("fin-scores").innerHTML = byScore.map(function (c) {
-    var barColor = c.score >= 60 ? "var(--good-text)" : c.score >= 35 ? "var(--warn-text)" : "var(--bad-text)";
-    return '<div class="score-row"><span class="name">' + c.co.name + ' <span class="code">' + c.co.code + "</span></span>" +
-      '<span class="score">' + c.score + "</span>" +
-      '<span class="score-bar"><span style="width:' + c.score + "%;background:" + barColor + '"></span></span>' +
-      '<span class="meta">現價 ' + fmtPrice(c.price) + " · P/B " + fmt(c.pb, 2) + " · 全貌 P/B " + fmt(c.fullPb, 2) +
-      " · 常態殖利率 " + fmt(c.ny, 2) + "%</span>" +
-      '<span class="verdict">' + c.co.verdict + "</span></div>";
+    return companyRowHtml({
+      code: c.co.code, name: c.co.name, price: c.price, lo: c.lo, hi: c.hi,
+      tag: c.verdict, cls: c.cls, score: c.score, thresholds: [35, 60], ticks: ticks, hatch: !!c.co.hatch,
+      meta: "距中點 " + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
+        " · 全貌 P/B " + fmt(c.fullPb, 2) + " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
+        (c.spread >= 1.5 ? " · 三錨分歧大（中點最高/最低 " + fmt(c.spread) + " 倍）" : "") +
+        (c.co.warn ? " · " + c.co.warn : ""),
+      note: c.co.verdict,
+      aria: c.co.name + "綜合區間 " + fmt(c.lo) + " 到 " + fmt(c.hi) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.verdict + "，評分 " + c.score
+    });
   }).join("");
 
   document.getElementById("fin-detail").innerHTML = byScore.map(function (c) {
@@ -516,7 +584,7 @@ function updateFin() {
 
   document.getElementById("fin-r-val").textContent = fmt(state.finR) + "%（帶 " + fmt(state.finR - 0.5) + "–" + fmt(state.finR + 0.5) + "%）";
   document.getElementById("fin-mult-val").textContent = fmt(state.finMult) + " 倍（帶 " + fmt(state.finMult - 0.2) + "–" + fmt(state.finMult + 0.2) + " 倍）";
-  document.getElementById("fin-reset").hidden = (state.finR === 4.0 && state.finMult === 1.2);
+  document.getElementById("fin-reset").disabled = (state.finR === 4.0 && state.finMult === 1.2);
 }
 
 /* ---------- 航運分頁 ---------- */
@@ -534,10 +602,7 @@ function shipSkeleton() {
       conclBoxHtml("偏貴／假便宜／價值陷阱", "bad", "ship-names-bad",
         "裕民負債比 53.8%、淨負債／EBITDA 2.42 倍，長約撐著但 P/B 1.41 倍已貴，扣 6 分剩 44 分。萬海、新興槓桿乾淨（幾乎不扣分），問題在景氣高點 EPS 與低配發率；益航扣 12 分剩 41 分，利息保障僅約 1.8 倍、近四季虧損。") +
     "</div></section>" +
-  '<section aria-label="位置圖" class="card"><h2>位置圖：P/B × 近四季 ROE</h2><div id="ship-scatter"></div></section>' +
-  '<section aria-label="股價區間推估" class="card">' +
-    "<h2>股價區間推估（三把尺）</h2>" +
-    '<p class="desc">股利錨用跨景氣常態 EPS × 常態配發率÷要求殖利率，不用景氣高點 EPS；景氣財與處分利益只進淨值、不重複資本化。本業/業外已逐家拆解校正常態 EPS（新興業外占稅前 47%、台驊與榮運各 39%、萬海 20%）。評分再扣槓桿風險分（淨負債／EBITDA、利息保障、扣資本支出後 FCF），扣分固定、拉滑桿不變。</p>' +
+  '<section aria-label="假設滑桿" class="card sliders-card"><h2>假設滑桿（即時重算）</h2>' +
     '<div class="sliders">' +
       '<div class="slider-row"><label for="ship-yld">要求殖利率</label>' +
       '<input id="ship-yld" type="range" min="4" max="7" step="0.1" value="' + state.shipYld + '" aria-label="要求殖利率">' +
@@ -545,10 +610,15 @@ function shipSkeleton() {
       '<div class="slider-row"><label for="ship-mult">全貌淨值倍數</label>' +
       '<input id="ship-mult" type="range" min="0.8" max="1.2" step="0.01" value="' + state.shipMult + '" aria-label="全貌淨值倍數">' +
       '<span class="val" id="ship-mult-val"></span></div>' +
-      '<button type="button" class="reset-btn" id="ship-reset" hidden>回到報告假設（5.5%／1.00 倍）</button>' +
+      '<button type="button" class="reset-btn" id="ship-reset" >回到報告假設（5.5%／1.00 倍）</button>' +
     "</div>" +
+  '</section>' +
+  '<section aria-label="位置圖" class="card"><h2>位置圖：P/B × 近四季 ROE</h2><div id="ship-scatter"></div></section>' +
+  '<section aria-label="區間與評分" class="card">' +
+    '<div class="sec-head"><h2>區間與評分（三把尺）</h2>' + sortToggleHtml() + "</div>" +
+    '<p class="desc">股利錨用跨景氣常態 EPS × 常態配發率÷要求殖利率，不用景氣高點 EPS；景氣財與處分利益只進淨值、不重複資本化。本業/業外已逐家拆解校正常態 EPS（新興業外占稅前 47%、台驊與榮運各 39%、萬海 20%）。評分再扣槓桿風險分（淨負債／EBITDA、利息保障、扣資本支出後 FCF），扣分固定、拉滑桿不變。</p>' +
     legendHtml("框＝三錨中點 ±10%") +
-    '<div id="ship-rows"></div>' +
+    '<div class="rows-grid" id="ship-rows"></div>' +
   "</section>" +
   '<details class="card"><summary>明細展開：逐家三錨、假設與評分分項</summary><div class="detail-list" id="ship-detail"></div></details>';
 }
@@ -562,26 +632,25 @@ function updateShip() {
   setNames("ship-names-bad", byScore.filter(function (c) { return c.cls === "bad"; }), nameFn);
 
   document.getElementById("ship-scatter").innerHTML = scatterHtml(
-    calcs.map(function (c) { return { x: c.pb, y: c.roe, label: c.co.n, cls: c.cls }; }),
+    calcs.map(function (c) { return { x: c.pb, y: c.roe, label: c.co.n, code: c.co.c, cls: c.cls }; }),
     "P/B（越左越便宜）→", "ROE %",
-    "左上＝便宜又賺得多（但高 ROE 可能正是景氣高點）；右下＝貴又賺得少。P/B 隨股價移動，ROE 為報告基準。"
+    "左上＝便宜又賺得多（但高 ROE 可能正是景氣高點）；右下＝貴又賺得少。P/B 隨股價移動，ROE 為報告基準。點公司名跳到該列。"
   );
 
-  document.getElementById("ship-rows").innerHTML = byScore.map(function (c) {
+  document.getElementById("ship-rows").innerHTML = sortedCalcs(calcs).map(function (c) {
     var ticks = [{ ch: "歷", cls: "hist", value: c.aHist }];
     if (c.aDiv !== null) ticks.push({ ch: "股", cls: "div", value: c.aDiv });
     ticks.push({ ch: "全", cls: "full", value: c.aFull });
-    return '<div class="row"><div class="row-head">' +
-      '<span class="name">' + c.co.n + "</span>" +
-      '<span class="meta">' + c.co.c + " · " + c.co.g + " · 現價 <b>" + fmtPrice(c.price) + "</b>" + chgHtml(c.co.c) + "</span>" +
-      '<span class="right"><b>' + fmt(c.lo) + "–" + fmt(c.hi) + ' 元</b><span class="pill ' + c.cls + '">' + c.tag + " " + c.score + "</span></span></div>" +
-      '<div class="row-sub">距中點 ' + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
-      " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
-      (c.spread >= 1.5 ? " · 三錨分歧大（最高/最低 " + fmt(c.spread) + " 倍）" : "") +
-      (c.co.levType ? " · " + c.co.levType + "，" + (c.co.lev === 0 ? "槓桿不扣分" : "槓桿扣 " + Math.abs(c.co.lev) + " 分") : "") + "</div>" +
-      rangeChartHtml(c.lo, c.hi, c.price, ticks, false,
-        c.co.n + "三錨中點 " + fmt(c.mid) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.tag) +
-      '<p class="row-note">' + c.co.note + "</p></div>";
+    return companyRowHtml({
+      code: c.co.c, name: c.co.n, grp: c.co.g, price: c.price, lo: c.lo, hi: c.hi,
+      tag: c.tag, cls: c.cls, score: c.score, thresholds: [45, 65], ticks: ticks,
+      meta: "距中點 " + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
+        " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
+        (c.spread >= 1.5 ? " · 三錨分歧大（最高/最低 " + fmt(c.spread) + " 倍）" : "") +
+        (c.co.levType ? " · " + c.co.levType + "，" + (c.co.lev === 0 ? "槓桿不扣分" : "槓桿扣 " + Math.abs(c.co.lev) + " 分") : ""),
+      note: c.co.note,
+      aria: c.co.n + "三錨中點 " + fmt(c.mid) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.tag + "，評分 " + c.score
+    });
   }).join("");
 
   document.getElementById("ship-detail").innerHTML = byScore.map(function (c) {
@@ -603,7 +672,7 @@ function updateShip() {
     fmt(state.shipYld) + "%（帶 " + fmt(state.shipYld - 0.5) + "–" + fmt(state.shipYld + 0.5) + "%，物流承攬低 0.5%）";
   document.getElementById("ship-mult-val").textContent =
     fmt(state.shipMult, 2) + " 倍（帶 " + fmt(state.shipMult - 0.1, 2) + "–" + fmt(state.shipMult + 0.1, 2) + " 倍）";
-  document.getElementById("ship-reset").hidden = (state.shipYld === 5.5 && state.shipMult === 1.0);
+  document.getElementById("ship-reset").disabled = (state.shipYld === 5.5 && state.shipMult === 1.0);
 }
 
 /* ---------- 通路零售／運動／營建／電信公用：沿用各報告三錨與評分公式 ---------- */
@@ -744,10 +813,7 @@ function sectorSkeleton(key) {
     '<div class="concl-grid">' +
       cfg.boxes.map(function (b, i) { return conclBoxHtml(b[0], b[1], key + "-names-" + i, b[2]); }).join("") +
     "</div></section>" +
-  '<section aria-label="位置圖" class="card"><h2>位置圖：現價÷三錨中點 × 常態殖利率</h2><div id="' + key + '-scatter"></div></section>' +
-  '<section aria-label="股價區間推估" class="card">' +
-    "<h2>股價區間推估（三把尺）</h2>" +
-    '<p class="desc">' + cfg.desc + "</p>" +
+  '<section aria-label="假設滑桿" class="card sliders-card"><h2>假設滑桿（即時重算）</h2>' +
     '<div class="sliders">' +
       '<div class="slider-row"><label for="' + key + '-yld">要求殖利率</label>' +
       '<input id="' + key + '-yld" type="range" min="' + cfg.yldMin + '" max="' + cfg.yldMax + '" step="0.1" value="' + state.secYld[key] + '" aria-label="要求殖利率">' +
@@ -755,10 +821,15 @@ function sectorSkeleton(key) {
       '<div class="slider-row"><label for="' + key + '-mult">全貌錨倍數</label>' +
       '<input id="' + key + '-mult" type="range" min="0.8" max="1.2" step="0.01" value="' + state.secMult[key] + '" aria-label="全貌錨倍數">' +
       '<span class="val" id="' + key + '-mult-val"></span></div>' +
-      '<button type="button" class="reset-btn" id="' + key + '-reset" hidden>回到報告假設（' + fmt(cfg.yldDef) + '%／1.00 倍）</button>' +
+      '<button type="button" class="reset-btn" id="' + key + '-reset" >回到報告假設（' + fmt(cfg.yldDef) + '%／1.00 倍）</button>' +
     "</div>" +
+  '</section>' +
+  '<section aria-label="位置圖" class="card"><h2>位置圖：現價÷三錨中點 × 常態殖利率</h2><div id="' + key + '-scatter"></div></section>' +
+  '<section aria-label="區間與評分" class="card">' +
+    '<div class="sec-head"><h2>區間與評分（三把尺）</h2>' + sortToggleHtml() + "</div>" +
+    '<p class="desc">' + cfg.desc + "</p>" +
     legendHtml(cfg.tele ? "框＝三錨最低–最高" : "框＝三錨中點 ±10%", cfg.histLegend, cfg.divLegend, cfg.fullLegend) +
-    '<div id="' + key + '-rows"></div>' +
+    '<div class="rows-grid" id="' + key + '-rows"></div>' +
   "</section>" +
   '<details class="card"><summary>明細展開：逐家三錨、假設與評分分項</summary><div class="detail-list" id="' + key + '-detail"></div></details>';
 }
@@ -777,28 +848,27 @@ function updateSector(key) {
   setNames(key + "-names-2", byScore.filter(function (c) { return c.score < loT; }), nameFn);
 
   document.getElementById(key + "-scatter").innerHTML = scatterHtml(
-    calcs.map(function (c) { return { x: c.price / c.mid, y: c.ny, label: c.name, cls: c.cls }; }),
+    calcs.map(function (c) { return { x: c.price / c.mid, y: c.ny, label: c.name, code: c.code, cls: c.cls }; }),
     "現價 ÷ 三錨中點（倍，越左越便宜）→", "常態殖利率 %",
-    "左上＝便宜又高殖利率；右下＝貴又低殖利率。常態殖利率＝常態股利÷現價，隨股價與下方滑桿即時重算。"
+    "左上＝便宜又高殖利率；右下＝貴又低殖利率。常態殖利率＝常態股利÷現價，隨股價與上方滑桿即時重算。點公司名跳到該列。"
   );
 
-  document.getElementById(key + "-rows").innerHTML = byScore.map(function (c) {
+  document.getElementById(key + "-rows").innerHTML = sortedCalcs(calcs).map(function (c) {
     var ticks = [];
     if (c.aHist !== null) ticks.push({ ch: "歷", cls: "hist", value: c.aHist });
     if (c.aDiv !== null) ticks.push({ ch: "股", cls: "div", value: c.aDiv });
     ticks.push({ ch: "全", cls: "full", value: c.aFull });
-    return '<div class="row"><div class="row-head">' +
-      '<span class="name">' + c.name + "</span>" +
-      '<span class="meta">' + c.code + " · " + c.grp + " · 現價 <b>" + fmtPrice(c.price) + "</b>" + chgHtml(c.code) + "</span>" +
-      '<span class="right"><b>' + fmt(c.lo) + "–" + fmt(c.hi) + ' 元</b><span class="pill ' + c.cls + '">' + c.tag + " " + c.score + "</span></span></div>" +
-      '<div class="row-sub">距中點 ' + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
-      " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
-      (c.spread >= 1.6 ? " · 三錨分歧大（最高/最低 " + fmt(c.spread) + " 倍）" : "") +
-      (c.missing ? " · 錨缺席 " + c.missing + " 把" : "") +
-      (c.co.levType ? " · " + c.co.levType + "，" + (c.co.lev === 0 ? "槓桿不扣分" : "槓桿扣 " + Math.abs(c.co.lev) + " 分") : "") + "</div>" +
-      rangeChartHtml(c.lo, c.hi, c.price, ticks, false,
-        c.name + "三錨中點 " + fmt(c.mid) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.tag) +
-      '<p class="row-note">' + c.note + "</p></div>";
+    return companyRowHtml({
+      code: c.code, name: c.name, grp: c.grp, price: c.price, lo: c.lo, hi: c.hi,
+      tag: c.tag, cls: c.cls, score: c.score, thresholds: cfg.tele ? [55, 68] : [45, 70], colorLo: cfg.tele ? 42 : undefined, ticks: ticks,
+      meta: "距中點 " + (c.dist >= 0 ? "+" : "") + fmt(c.dist, 0) + "% · P/B " + fmt(c.pb, 2) +
+        " · 常態殖利率 " + fmt(c.ny, 2) + "%" +
+        (c.spread >= 1.6 ? " · 三錨分歧大（最高/最低 " + fmt(c.spread) + " 倍）" : "") +
+        (c.missing ? " · 錨缺席 " + c.missing + " 把" : "") +
+        (c.co.levType ? " · " + c.co.levType + "，" + (c.co.lev === 0 ? "槓桿不扣分" : "槓桿扣 " + Math.abs(c.co.lev) + " 分") : ""),
+      note: c.note,
+      aria: c.name + "三錨中點 " + fmt(c.mid) + " 元，現價 " + fmtPrice(c.price) + " 元，" + c.tag + "，評分 " + c.score
+    });
   }).join("");
 
   document.getElementById(key + "-detail").innerHTML = byScore.map(function (c) {
@@ -829,7 +899,7 @@ function updateSector(key) {
   document.getElementById(key + "-yld-val").textContent = fmt(state.secYld[key]) + "%（" + cfg.adjNote + "）";
   document.getElementById(key + "-mult-val").textContent =
     fmt(state.secMult[key], 2) + " 倍（帶 " + fmt(state.secMult[key] - 0.1, 2) + "–" + fmt(state.secMult[key] + 0.1, 2) + " 倍）";
-  document.getElementById(key + "-reset").hidden = (state.secYld[key] === cfg.yldDef && state.secMult[key] === 1.0);
+  document.getElementById(key + "-reset").disabled = (state.secYld[key] === cfg.yldDef && state.secMult[key] === 1.0);
 }
 
 
@@ -877,14 +947,47 @@ function renderTab() {
   }
 }
 TAB_KEYS.forEach(function (k) {
-  document.getElementById("tab-" + k).addEventListener("click", function () { state.tab = k; renderTab(); });
+  document.getElementById("tab-" + k).addEventListener("click", function () { state.tab = k; renderTab(); window.scrollTo(0, 0); });
 });
+function updateCurrent() {
+  if (state.tab === "fin") updateFin();
+  else if (state.tab === "ship") updateShip();
+  else updateSector(state.tab);
+}
+document.addEventListener("click", function (e) {
+  var sb = e.target.closest ? e.target.closest(".sort-btn") : null;
+  if (sb) {
+    state.sort = sb.getAttribute("data-sort");
+    document.querySelectorAll(".sort-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-sort") === state.sort ? "true" : "false");
+    });
+    updateCurrent();
+    return;
+  }
+  var pt = e.target.closest ? e.target.closest(".scatter-pt") : null;
+  if (pt) highlightRow(pt.getAttribute("data-code"));
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  var pt = e.target.closest ? e.target.closest(".scatter-pt") : null;
+  if (pt) { e.preventDefault(); highlightRow(pt.getAttribute("data-code")); }
+});
+function highlightRow(code) {
+  var row = document.getElementById("row-" + code);
+  if (!row) return;
+  document.querySelectorAll(".row.highlight").forEach(function (r) { r.classList.remove("highlight"); });
+  row.classList.add("highlight");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(function () { row.classList.remove("highlight"); }, 2600);
+}
+
 
 /* ---------- 深色模式：跟隨系統，可手動切換（本次開啟有效） ---------- */
 var themeBtn = document.getElementById("theme-btn");
 function applyTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeBtn.textContent = dark ? "淺色" : "深色";
+  themeBtn.textContent = dark ? "☀" : "☾";
+  themeBtn.setAttribute("aria-label", dark ? "切換淺色模式" : "切換深色模式");
 }
 applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
 themeBtn.addEventListener("click", function () {
@@ -968,13 +1071,13 @@ function updatePrices() {
       timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
     }).format(new Date());
     if (twseOk) {
-      mainEl.textContent = "股價：" + (state.priceDate || "最近交易日") + " 最近收盤價（證交所 OpenAPI，非盤中即時）";
+      mainEl.textContent = "股價 " + (state.priceDate || "最近交易日") + " 收盤 · 證交所";
     } else if (state.priceDate) {
-      mainEl.textContent = "股價：" + state.priceDate + " 最近收盤價（證交所 OpenAPI，非盤中即時）";
+      mainEl.textContent = "股價 " + state.priceDate + " 收盤 · 證交所";
     } else {
-      mainEl.textContent = "尚未抓到股價，顯示報告基準價（2026-12-31 封關）";
+      mainEl.textContent = "尚未抓到股價 · 顯示基準價 2026-12-31";
     }
-    subEl.textContent = "財報假設基準 2026 前三季（金融含自結前 11 月），股價更新不改變假設 · 抓取於 " + now;
+    subEl.textContent = "最近收盤價（證交所 OpenAPI，非盤中即時）。六個產業各 13 家，位置圖、三錨區間與評分隨收盤價重算；除金融外，評分已扣槓桿風險與淨現金流（固定扣分，滑桿不變）。財報假設基準 2026 前三季（金融含自結前 11 月），股價更新不改變假設 · 抓取於 " + now;
     var errs = [];
     if (!twseOk) {
       errs.push("證交所抓取失敗" + (twseErr && twseErr.message ? "（" + twseErr.message + "）" : "") +
